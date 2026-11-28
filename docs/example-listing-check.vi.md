@@ -33,9 +33,9 @@ sang tab con **Theo lịch** và nhấp **Lịch mới**.
 
 **Mô tả** (copy khối này, và thay tên nhóm bằng của bạn):
 
-> Check every listing in this store for items that are inactive or suppressed,
-> or that are missing a main image or required attributes. List them by SKU with
-> the cause and a suggested action, and send the result to the "Ops group" bot.
+> Kiểm tra mọi listing trong gian hàng này xem có item nào inactive hoặc
+> suppressed, hoặc thiếu ảnh chính hay thuộc tính bắt buộc không. Liệt kê theo
+> SKU kèm nguyên nhân và hành động gợi ý, và gửi kết quả vào bot "Ops group".
 
 Để nguyên "this store" trong mô tả: mỗi tác vụ Fan out tạo ra được gắn
 với một gian hàng, nên đó là gian hàng AI sẽ đọc.

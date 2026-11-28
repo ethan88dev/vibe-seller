@@ -69,11 +69,10 @@ dùng chung không gắn với gian hàng nào), chuyển sang tab con **Theo l�
 
 **Mô tả** (copy khối này, và thay tên nhóm bằng của bạn):
 
-> Review the last 24 hours of mail in the mailbox and sort it into "needs a
-> reply", "supplier / platform notices" and "no action", with one suggested next
-> step per message. Send that digest to the "Ops group" bot. For anything that
-> needs a reply, draft it only - never send; leave the draft in the task for me
-> to read.
+> Xem lại thư 24 giờ qua trong hộp thư và chia thành "cần trả lời", "thông báo
+> nhà cung cấp / nền tảng" và "không cần làm gì", mỗi thư một gợi ý bước tiếp.
+> Gửi bản tin đó vào bot "Ops group". Với thư cần trả lời, chỉ soạn nháp - không
+> bao giờ gửi; để bản nháp trong tác vụ cho tôi đọc.
 
 **Tần suất**: mỗi 1 ngày; **Vào lúc**: 09:00; **Múi giờ**: chọn
 múi bạn làm việc — lịch chạy theo múi đó, bất kể server

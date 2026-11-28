@@ -36,9 +36,9 @@ Schedule for {store}".
 
 **Mô tả** (copy khối này, và thay tên nhóm bằng của bạn):
 
-> Export last month's sales report for this store, save it as CSV per marketplace
-> in the task files, then send the CSVs plus a monthly summary (revenue, orders,
-> refunds, anything unusual) to the "Ops group" bot.
+> Xuất báo cáo doanh số tháng trước của gian hàng này, lưu thành CSV theo
+> marketplace trong file tác vụ, rồi gửi các CSV cùng tóm tắt tháng (doanh thu,
+> đơn hàng, hoàn tiền, bất thường gì) vào bot "Ops group".
 
 **Tần suất**: mỗi 1 tháng; **Ngày trong tháng**: 1; **Vào lúc**: 09:30;
 **Múi giờ**: múi bạn làm việc — lịch chạy theo múi đó. Báo cáo
@@ -123,9 +123,9 @@ muốn. Trước tiên xác nhận bạn vào được console bằng trình duy
 nhờ trong cùng tác vụ làm lại bước đó.
 
 **Tôi muốn cả bộ cuối tháng, không chỉ báo cáo doanh số**
-Nói "this month's full report set" trong mô tả. Báo cáo giao dịch, báo cáo
+Nói rõ "bộ báo cáo đầy đủ của tháng này" trong mô tả. Báo cáo giao dịch, báo cáo
 quảng cáo, hoàn trả và phí lưu kho rồi được giao theo marketplace trong thư mục riêng
 của chúng, và server kiểm lần chạy đối chiếu với danh sách báo cáo gian hàng này
 lẽ ra phải có: chỗ thiếu được trả về một lần để sửa, và thứ vẫn không lấy được
-được nêu trong kết quả. Nếu bạn chỉ muốn một file, đừng nói "full set" — nó sẽ không
+được nêu trong kết quả. Nếu bạn chỉ muốn một file, đừng nói "bộ đầy đủ" — nó sẽ không
 bị giữ theo toàn bộ danh sách.

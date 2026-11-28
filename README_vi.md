@@ -27,9 +27,9 @@
 
 🔥 *Tin mới* 🔥
 
-- [Tháng 11/2026] **Cho AI dùng WeCom / Feishu / DingTalk**: nhấp Kết nối, quét mã hoặc ủy quyền, và AI viết tài liệu và bảng tính, gửi tin nhắn và lên lịch sự kiện: [**chi tiết**](https://docs.vibe-sellers.com/en/workplace-cli/)
-- [Tháng 11/2026] **Thiết lập MCP**: điều khiển Vibe Seller từ công cụ AI bạn đang dùng — Claude, Codex, WorkBuddy, Qoder: [**chi tiết**](https://docs.vibe-sellers.com/en/mcp/)
-- [Tháng 11/2026] **Quảng cáo Amazon qua Ads API**: cùng một tác vụ tối ưu quảng cáo giảm từ 147 phút xuống 11 phút, ít cần can thiệp hơn: [**chi tiết**](https://docs.vibe-sellers.com/en/ads-api/)
+- [Tháng 11/2026] **Cho AI dùng WeCom / Feishu / DingTalk**: nhấp Kết nối, quét mã hoặc ủy quyền, và AI viết tài liệu và bảng tính, gửi tin nhắn và lên lịch sự kiện: [**chi tiết**](https://docs.vibe-sellers.com/vi/workplace-cli/)
+- [Tháng 11/2026] **Thiết lập MCP**: điều khiển Vibe Seller từ công cụ AI bạn đang dùng — Claude, Codex, WorkBuddy, Qoder: [**chi tiết**](https://docs.vibe-sellers.com/vi/mcp/)
+- [Tháng 11/2026] **Quảng cáo Amazon qua Ads API**: cùng một tác vụ tối ưu quảng cáo giảm từ 147 phút xuống 11 phút, ít cần can thiệp hơn: [**chi tiết**](https://docs.vibe-sellers.com/vi/ads-api/)
 
 ---
 
@@ -91,7 +91,7 @@ token so với một agent phải tự mò từng trang từ đầu.
   store profile đã đăng nhập qua CDP — không phải Playwright trên Chrome nguyên bản,
   không phải nhấp theo tọa độ UI — nên rủi ro risk-control thấp và các lần chạy
   ổn định. Tải xuống, thiết lập và cách chọn:
-  [Trình duyệt](https://docs.vibe-sellers.com/en/browsers/).
+  [Trình duyệt](https://docs.vibe-sellers.com/vi/browsers/).
 - **Đa LLM theo thiết kế.** Xây trên Claude Code CLI, nên
   mọi nhà cung cấp tương thích Anthropic đều dùng được — **Claude, DeepSeek, Kimi,
   MiniMax, GLM, Qwen**. Chuyển đổi trong Cài đặt, không cần sửa code. Key của bạn,
@@ -109,7 +109,7 @@ token so với một agent phải tự mò từng trang từ đầu.
   bạn đã dạy nó. Lần chạy sau đi theo chúng, nên càng ngày càng mượt;
   quy tắc dùng chung cho các gian hàng nằm trong tri thức chung. Tất cả đều là
   markdown thuần trên máy bạn, có thể đọc và chỉnh sửa — xem
-  [Tri thức & Skill](https://docs.vibe-sellers.com/en/knowledge/).
+  [Tri thức & Skill](https://docs.vibe-sellers.com/vi/knowledge/).
 
 ## Cài đặt
 
@@ -127,20 +127,20 @@ vibe-seller start
 ```
 
 Hình ảnh từng bước, nâng cấp và gỡ cài đặt, WSL2 và cài từ source:
-[Cài đặt](https://docs.vibe-sellers.com/en/install/).
+[Cài đặt](https://docs.vibe-sellers.com/vi/install/).
 
 ## Bắt đầu nhanh
 
 Sau khi cài đặt, ba bước để chạy tác vụ đầu tiên; hướng dẫn
-có hình minh họa là [Bắt đầu nhanh](https://docs.vibe-sellers.com/en/quickstart/):
+có hình minh họa là [Bắt đầu nhanh](https://docs.vibe-sellers.com/vi/quickstart/):
 
 1. **Thiết lập AI**: trong **Cài đặt → AI**, nhấp **Thêm model**, chọn một
    nhà cung cấp, dán API key và nhấp **Tạo**. Chưa có key? DeepSeek
    là lựa chọn đầu tiên dễ nhất; cách lấy key từ từng nhà cung cấp:
-   [Cấu hình model AI](https://docs.vibe-sellers.com/en/llm-keys/);
+   [Cấu hình model AI](https://docs.vibe-sellers.com/vi/llm-keys/);
 2. **Thêm gian hàng**: nhấp **+ Gian hàng mới**. Nếu gian hàng của bạn dùng Ziniao,
    Yuehulian, BitBrowser, AdsPower hoặc Wenmai, chọn trình duyệt đó; nếu không thì chọn Chrome. Dùng Ziniao? Tài khoản chính của nó phải cấp quyền trước; xem
-   [Ziniao: Điều kiện tiên quyết](https://docs.vibe-sellers.com/en/ziniao/#prerequisites-developer-mode-and-webdriver-login);
+   [Ziniao: Điều kiện tiên quyết](https://docs.vibe-sellers.com/vi/ziniao/#prerequisites-developer-mode-and-webdriver-login);
 3. **Tạo tác vụ**: chọn gian hàng, nhấp **+ Tác vụ mới**, nói điều bạn
    muốn trong một câu, ví dụ “Xuất báo cáo doanh số 7 ngày qua”, và
    nhấp **Tạo & Chạy**.
@@ -157,11 +157,11 @@ Một vài việc nhà bán thường dùng:
 
 | Tác vụ | Điều gì xảy ra | Ví dụ |
 |---|---|---|
-| **Điều chỉnh quảng cáo** | Đọc Campaign Manager, tìm chiến dịch chi tiêu thấp/vượt mức, đề xuất thay đổi bid / ngân sách, áp dụng khi bạn duyệt. | [Phân tích ACOS quảng cáo và áp dụng sửa chữa](https://docs.vibe-sellers.com/en/example-ads-acos/) |
-| **Kiểm tra listing** | Duyệt toàn bộ catalog của gian hàng, gắn cờ sản phẩm bị suppressed / hết hàng / không hoạt động. | [Kiểm tra listing hàng tuần](https://docs.vibe-sellers.com/en/example-listing-check/) |
-| **Hóa đơn & báo cáo** | Thu thập chứng từ thuế, báo cáo kinh doanh, báo cáo quảng cáo; file tải về được lưu trữ lên Google Drive. | [Báo cáo doanh số hàng tháng](https://docs.vibe-sellers.com/en/example-daily-report/) |
-| **Xử lý email** | Phân loại tin nhắn người mua, chuyển tiếp tin quan trọng vào nhóm chat, soạn thảo trả lời. | [Tổng hợp email hàng ngày gửi WeCom](https://docs.vibe-sellers.com/en/example-email-wecom/) |
-| **Từ công cụ AI khác** | Ra lệnh trong Codex, Claude và tương tự — Vibe Seller lấy dữ liệu từ Seller Central, AI của công cụ đó phân tích. | [Xuất dữ liệu tài chính gian hàng Ziniao bằng Codex](https://docs.vibe-sellers.com/en/example-mcp/) |
+| **Điều chỉnh quảng cáo** | Đọc Campaign Manager, tìm chiến dịch chi tiêu thấp/vượt mức, đề xuất thay đổi bid / ngân sách, áp dụng khi bạn duyệt. | [Phân tích ACOS quảng cáo và áp dụng sửa chữa](https://docs.vibe-sellers.com/vi/example-ads-acos/) |
+| **Kiểm tra listing** | Duyệt toàn bộ catalog của gian hàng, gắn cờ sản phẩm bị suppressed / hết hàng / không hoạt động. | [Kiểm tra listing hàng tuần](https://docs.vibe-sellers.com/vi/example-listing-check/) |
+| **Hóa đơn & báo cáo** | Thu thập chứng từ thuế, báo cáo kinh doanh, báo cáo quảng cáo; file tải về được lưu trữ lên Google Drive. | [Báo cáo doanh số hàng tháng](https://docs.vibe-sellers.com/vi/example-daily-report/) |
+| **Xử lý email** | Phân loại tin nhắn người mua, chuyển tiếp tin quan trọng vào nhóm chat, soạn thảo trả lời. | [Tổng hợp email hàng ngày gửi WeCom](https://docs.vibe-sellers.com/vi/example-email-wecom/) |
+| **Từ công cụ AI khác** | Ra lệnh trong Codex, Claude và tương tự — Vibe Seller lấy dữ liệu từ Seller Central, AI của công cụ đó phân tích. | [Xuất dữ liệu tài chính gian hàng Ziniao bằng Codex](https://docs.vibe-sellers.com/vi/example-mcp/) |
 | **Đăng listing** | Tạo listing mới từ mẫu — tiêu đề, bullet, ảnh, nội dung A+, biến thể. | |
 | **Kiểm tra tồn kho** | Lấy mức tồn kho; SKU sắp hết hàng được đẩy vào nhóm chat tự động. | |
 | **Thiết lập kho / inbound** | Tạo inbound shipment, phân bổ SKU sang FBA / FBN, in nhãn thùng. | |
@@ -171,19 +171,19 @@ Một vài việc nhà bán thường dùng:
 Một lần chạy điều chỉnh quảng cáo mất ≈ 3–5 phút và tốn khoảng 0,15 USD tiền token LLM
 (DeepSeek, tối đa 10 chiến dịch; nhiều chiến dịch hơn tốn hơn). Mỗi ví dụ có
 mô tả để sao chép, ảnh chụp cài đặt và kết quả hoàn thành — xem
-[Tất cả ví dụ](https://docs.vibe-sellers.com/en/examples/).
+[Tất cả ví dụ](https://docs.vibe-sellers.com/vi/examples/).
 
 ## Tài liệu
 
 | | |
 |---|---|
-| **Bắt đầu** | [Cài đặt](https://docs.vibe-sellers.com/en/install/) · [Bắt đầu nhanh](https://docs.vibe-sellers.com/en/quickstart/) · [Cấu hình model AI](https://docs.vibe-sellers.com/en/llm-keys/) · [Khái niệm cốt lõi](https://docs.vibe-sellers.com/en/concepts/) |
-| **Trình duyệt** | [Tổng quan trình duyệt](https://docs.vibe-sellers.com/en/browsers/) · [Trình duyệt gian hàng & trình duyệt phụ](https://docs.vibe-sellers.com/en/store-and-aux-browser/) · [Ziniao: Thiết lập & lỗi thường gặp](https://docs.vibe-sellers.com/en/ziniao/) · [Yuehulian: Hướng dẫn thiết lập](https://docs.vibe-sellers.com/en/yuehulian/) |
-| **Tích hợp** | [Tổng quan](https://docs.vibe-sellers.com/en/integrations/) · [Thiết lập MCP](https://docs.vibe-sellers.com/en/mcp/) · [Amazon Ads API](https://docs.vibe-sellers.com/en/ads-api/) · [Email](https://docs.vibe-sellers.com/en/email/) · [Chat bot](https://docs.vibe-sellers.com/en/chat-bots/) · [WeCom / Feishu / DingTalk](https://docs.vibe-sellers.com/en/workplace-cli/) · [TickTick / Dida365](https://docs.vibe-sellers.com/en/ticktick/) · [Google Workspace](https://docs.vibe-sellers.com/en/google-workspace/) |
-| **Ví dụ** | [Tất cả ví dụ](https://docs.vibe-sellers.com/en/examples/) · [Tổng hợp email hàng ngày gửi WeCom](https://docs.vibe-sellers.com/en/example-email-wecom/) · [Phân tích ACOS quảng cáo và áp dụng sửa chữa](https://docs.vibe-sellers.com/en/example-ads-acos/) · [Kiểm tra listing hàng tuần](https://docs.vibe-sellers.com/en/example-listing-check/) · [Báo cáo doanh số hàng tháng](https://docs.vibe-sellers.com/en/example-daily-report/) · [Xuất dữ liệu tài chính gian hàng Ziniao bằng Codex](https://docs.vibe-sellers.com/en/example-mcp/) |
-| **Hướng dẫn sử dụng** | [Gian hàng & Trình duyệt](https://docs.vibe-sellers.com/en/stores/) · [Tác vụ](https://docs.vibe-sellers.com/en/using-tasks/) · [Lịch trình](https://docs.vibe-sellers.com/en/schedules/) · [Tri thức & Skill](https://docs.vibe-sellers.com/en/knowledge/) |
-| **FAQ** | [Chi phí & Chọn model](https://docs.vibe-sellers.com/en/faq-cost/) · [Đăng nhập & Tài khoản](https://docs.vibe-sellers.com/en/faq-login/) · [Triển khai & Dữ liệu](https://docs.vibe-sellers.com/en/faq-data/) · [Tất cả câu hỏi](https://docs.vibe-sellers.com/en/faq/) |
-| **Cộng đồng** | [Cộng đồng & Phản hồi](https://docs.vibe-sellers.com/en/community/): nhóm WeChat, Slack, và cách báo lỗi hoặc đề xuất tính năng |
+| **Bắt đầu** | [Cài đặt](https://docs.vibe-sellers.com/vi/install/) · [Bắt đầu nhanh](https://docs.vibe-sellers.com/vi/quickstart/) · [Cấu hình model AI](https://docs.vibe-sellers.com/vi/llm-keys/) · [Khái niệm cốt lõi](https://docs.vibe-sellers.com/vi/concepts/) |
+| **Trình duyệt** | [Tổng quan trình duyệt](https://docs.vibe-sellers.com/vi/browsers/) · [Trình duyệt gian hàng & trình duyệt phụ](https://docs.vibe-sellers.com/vi/store-and-aux-browser/) · [Ziniao: Thiết lập & lỗi thường gặp](https://docs.vibe-sellers.com/vi/ziniao/) · [Yuehulian: Hướng dẫn thiết lập](https://docs.vibe-sellers.com/vi/yuehulian/) |
+| **Tích hợp** | [Tổng quan](https://docs.vibe-sellers.com/vi/integrations/) · [Thiết lập MCP](https://docs.vibe-sellers.com/vi/mcp/) · [Amazon Ads API](https://docs.vibe-sellers.com/vi/ads-api/) · [Email](https://docs.vibe-sellers.com/vi/email/) · [Chat bot](https://docs.vibe-sellers.com/vi/chat-bots/) · [WeCom / Feishu / DingTalk](https://docs.vibe-sellers.com/vi/workplace-cli/) · [TickTick / Dida365](https://docs.vibe-sellers.com/vi/ticktick/) · [Google Workspace](https://docs.vibe-sellers.com/vi/google-workspace/) |
+| **Ví dụ** | [Tất cả ví dụ](https://docs.vibe-sellers.com/vi/examples/) · [Tổng hợp email hàng ngày gửi WeCom](https://docs.vibe-sellers.com/vi/example-email-wecom/) · [Phân tích ACOS quảng cáo và áp dụng sửa chữa](https://docs.vibe-sellers.com/vi/example-ads-acos/) · [Kiểm tra listing hàng tuần](https://docs.vibe-sellers.com/vi/example-listing-check/) · [Báo cáo doanh số hàng tháng](https://docs.vibe-sellers.com/vi/example-daily-report/) · [Xuất dữ liệu tài chính gian hàng Ziniao bằng Codex](https://docs.vibe-sellers.com/vi/example-mcp/) |
+| **Hướng dẫn sử dụng** | [Gian hàng & Trình duyệt](https://docs.vibe-sellers.com/vi/stores/) · [Tác vụ](https://docs.vibe-sellers.com/vi/using-tasks/) · [Lịch trình](https://docs.vibe-sellers.com/vi/schedules/) · [Tri thức & Skill](https://docs.vibe-sellers.com/vi/knowledge/) |
+| **FAQ** | [Chi phí & Chọn model](https://docs.vibe-sellers.com/vi/faq-cost/) · [Đăng nhập & Tài khoản](https://docs.vibe-sellers.com/vi/faq-login/) · [Triển khai & Dữ liệu](https://docs.vibe-sellers.com/vi/faq-data/) · [Tất cả câu hỏi](https://docs.vibe-sellers.com/vi/faq/) |
+| **Cộng đồng** | [Cộng đồng & Phản hồi](https://docs.vibe-sellers.com/vi/community/): nhóm WeChat, Slack, và cách báo lỗi hoặc đề xuất tính năng |
 | **Nhà phát triển (tiếng Anh)** | [Hướng dẫn nhà phát triển](https://docs.vibe-sellers.com/en/dev-guide/) · [Kiến trúc tác vụ](https://docs.vibe-sellers.com/en/tasks/) · [Kiến trúc trình duyệt](https://docs.vibe-sellers.com/en/browser/) · [Hệ thống con](https://docs.vibe-sellers.com/en/subsystems/) · [Agent bên ngoài (MCP API)](https://docs.vibe-sellers.com/en/agents/) · [Dịch vụ Windows + WSL2](https://docs.vibe-sellers.com/en/windows-setup/) · [Dịch vụ macOS](https://docs.vibe-sellers.com/en/macos-setup/) |
 
 Kiến trúc nằm trong [`DESIGN.md`](https://github.com/zpoint/vibe-seller/blob/main/DESIGN.md);
@@ -196,20 +196,20 @@ Ngoài trình duyệt, agent có thể gọi trực tiếp các dịch vụ bên
 này — mọi thứ được kết nối trong **Cài đặt → Tích hợp**,
 không cần code:
 
-- **MCP** — điều khiển Vibe Seller từ công cụ AI bạn đang dùng — Claude, Codex, WorkBuddy, Qoder, Hermes Agent, Pi: tạo tác vụ, theo dõi, trả lời câu hỏi, duyệt kế hoạch. [Hướng dẫn thiết lập](https://docs.vibe-sellers.com/en/mcp/)
-    - Chiều ngược lại: kết nối một dịch vụ MCP bên ngoài như Xiyou Insight vào Vibe Seller, và AI trong tác vụ của bạn dùng trực tiếp công cụ của nó. [Thêm MCP server tùy chỉnh](https://docs.vibe-sellers.com/en/mcp-custom/)
-- **Amazon Ads API** — tác vụ quảng cáo Amazon gọi API thay vì nhấp chuột qua seller console; trong thử nghiệm của chúng tôi, cùng một tác vụ quảng cáo giảm từ 147 phút xuống 11. [Thiết lập và so sánh thực đo](https://docs.vibe-sellers.com/en/ads-api/)
-- **Email** (IMAP/SMTP) — đọc hộp thư gian hàng đã liên kết, phân loại và tóm tắt, soạn và gửi trả lời (có thể tắt gửi theo từng hộp thư). Hoạt động với 163 / QQ / Gmail và nhiều hơn nữa. [Hướng dẫn thiết lập](https://docs.vibe-sellers.com/en/email/)
-- **Bot nhóm chat** (WeCom / DingTalk / Feishu / Slack) — cho AI đăng kết quả, báo cáo và nhắc nhở thẳng vào nhóm; bot WeCom cũng gửi được file. [Hướng dẫn thiết lập](https://docs.vibe-sellers.com/en/chat-bots/)
-- **WeCom / Feishu / DingTalk** — với chương trình chính thức của từng nhà cung cấp, AI viết tài liệu và bảng tính, gửi tin nhắn, lên lịch sự kiện và tạo việc cần làm; kết nối bằng quét mã hoặc ủy quyền. [Hướng dẫn thiết lập](https://docs.vibe-sellers.com/en/workplace-cli/)
-- **TickTick / Dida365** — tự động tạo việc cần làm (theo dõi, tracking đơn hàng, kiểm tra định kỳ). [Hướng dẫn thiết lập](https://docs.vibe-sellers.com/en/ticktick/)
-- **Google Workspace** — với chương trình chính thức của Google, AI đọc và gửi Gmail, chỉnh sửa Sheets và Docs, tải lên Drive và lên lịch sự kiện Calendar; nhấp Kết nối và đăng nhập bằng Google. [Hướng dẫn thiết lập](https://docs.vibe-sellers.com/en/google-workspace/)
+- **MCP** — điều khiển Vibe Seller từ công cụ AI bạn đang dùng — Claude, Codex, WorkBuddy, Qoder, Hermes Agent, Pi: tạo tác vụ, theo dõi, trả lời câu hỏi, duyệt kế hoạch. [Hướng dẫn thiết lập](https://docs.vibe-sellers.com/vi/mcp/)
+    - Chiều ngược lại: kết nối một dịch vụ MCP bên ngoài như Xiyou Insight vào Vibe Seller, và AI trong tác vụ của bạn dùng trực tiếp công cụ của nó. [Thêm MCP server tùy chỉnh](https://docs.vibe-sellers.com/vi/mcp-custom/)
+- **Amazon Ads API** — tác vụ quảng cáo Amazon gọi API thay vì nhấp chuột qua seller console; trong thử nghiệm của chúng tôi, cùng một tác vụ quảng cáo giảm từ 147 phút xuống 11. [Thiết lập và so sánh thực đo](https://docs.vibe-sellers.com/vi/ads-api/)
+- **Email** (IMAP/SMTP) — đọc hộp thư gian hàng đã liên kết, phân loại và tóm tắt, soạn và gửi trả lời (có thể tắt gửi theo từng hộp thư). Hoạt động với 163 / QQ / Gmail và nhiều hơn nữa. [Hướng dẫn thiết lập](https://docs.vibe-sellers.com/vi/email/)
+- **Bot nhóm chat** (WeCom / DingTalk / Feishu / Slack) — cho AI đăng kết quả, báo cáo và nhắc nhở thẳng vào nhóm; bot WeCom cũng gửi được file. [Hướng dẫn thiết lập](https://docs.vibe-sellers.com/vi/chat-bots/)
+- **WeCom / Feishu / DingTalk** — với chương trình chính thức của từng nhà cung cấp, AI viết tài liệu và bảng tính, gửi tin nhắn, lên lịch sự kiện và tạo việc cần làm; kết nối bằng quét mã hoặc ủy quyền. [Hướng dẫn thiết lập](https://docs.vibe-sellers.com/vi/workplace-cli/)
+- **TickTick / Dida365** — tự động tạo việc cần làm (theo dõi, tracking đơn hàng, kiểm tra định kỳ). [Hướng dẫn thiết lập](https://docs.vibe-sellers.com/vi/ticktick/)
+- **Google Workspace** — với chương trình chính thức của Google, AI đọc và gửi Gmail, chỉnh sửa Sheets và Docs, tải lên Drive và lên lịch sự kiện Calendar; nhấp Kết nối và đăng nhập bằng Google. [Hướng dẫn thiết lập](https://docs.vibe-sellers.com/vi/google-workspace/)
 
 Một tác vụ có thể kết hợp trình duyệt + gọi dịch vụ. ví dụ *“Tìm tất cả
 SKU bán chậm trên các gian hàng”* → trình duyệt lấy tồn kho →
 tạo Google Sheet → đăng tóm tắt vào chat → thả todo "xem lại giá
 tuần sau" vào TickTick. Bắt đầu tại
-[Tổng quan tích hợp](https://docs.vibe-sellers.com/en/integrations/).
+[Tổng quan tích hợp](https://docs.vibe-sellers.com/vi/integrations/).
 
 ## Nền tảng
 
@@ -222,7 +222,7 @@ agent mở trang quản trị và storefront của gian hàng theo cách bạn l
 Amazon và Noon có nhiều công cụ tích hợp nhất:
 
 - **Amazon** (mọi marketplace): Skill tích hợp cho quảng cáo, báo cáo, listing, FBA inbound,
-  hóa đơn và hình ảnh sản phẩm, cộng thêm kết nối [Amazon Ads API](https://docs.vibe-sellers.com/en/ads-api/) để công việc quảng cáo
+  hóa đơn và hình ảnh sản phẩm, cộng thêm kết nối [Amazon Ads API](https://docs.vibe-sellers.com/vi/ads-api/) để công việc quảng cáo
   đi qua API — nhanh và ổn định hơn;
 - **Noon**: Skill tích hợp cho quảng cáo, xuất báo cáo, listing và FBN;
 - **Qianniu**: Skill tích hợp cho quảng cáo và listing.
@@ -231,7 +231,7 @@ Các nền tảng khác không có Skill riêng, và agent vẫn làm việc tr�
 qua trình duyệt của gian hàng. Vài lần chạy đầu có thể cần thử thêm; các đường dẫn
 thành công đi vào tri thức của gian hàng đó, nên lần chạy sau đi theo chúng và ổn định dần
 sau vài lần. Bạn cũng có thể viết các bước của riêng mình thành Skill và import (xem
-[Import Skill có sẵn](https://docs.vibe-sellers.com/en/knowledge/#import-an-existing-skill)), hoặc hoàn thiện nó và
+[Import Skill có sẵn](https://docs.vibe-sellers.com/vi/knowledge/#nhập-skill-có-sẵn)), hoặc hoàn thiện nó và
 đóng góp cho dự án (xem *Đóng góp* bên dưới).
 
 ## Đóng góp
@@ -253,4 +253,4 @@ Code / Cursor / coding agent của bạn làm. Phía Python theo phong cách Goo
 
 <img alt="Nhóm người dùng WeChat của Vibe Seller" src="docs/images/wecom_group_qr.png" width="200" />
 
-Gặp vấn đề hoặc có ý tưởng? Xem [Cộng đồng & Phản hồi](https://docs.vibe-sellers.com/en/community/).
+Gặp vấn đề hoặc có ý tưởng? Xem [Cộng đồng & Phản hồi](https://docs.vibe-sellers.com/vi/community/).

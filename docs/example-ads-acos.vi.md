@@ -51,9 +51,9 @@ không có chế độ thực thi để chọn.
 
 **Mô tả** (copy khối này, và thay 30% bằng ngưỡng của bạn):
 
-> Analyse this store's Amazon ads for the last 30 days and list every targeting
-> and search term with ACOS above 30%, with its spend, orders and why it is a
-> problem, then propose a fix (lower bid / add negative / pause) and apply it.
+> Phân tích quảng cáo Amazon của gian hàng này trong 30 ngày qua và liệt kê mọi
+> targeting và search term có ACOS trên 30%, kèm spend, orders và lý do nó là
+> vấn đề, rồi đề xuất cách xử lý (giảm bid / thêm negative / tạm dừng) và áp dụng.
 
 ![Dialog Tác vụ mới: gian hàng này đã chọn, mô tả đã điền](images/example-ads-task_en.png)
 

@@ -23,11 +23,11 @@ tương tự.
 
 Mở chat mới và dán câu này, với tên gian hàng của bạn:
 
-> Use Vibe Seller to open Store A and download the last 3 monthly transaction
-> reports (Monthly Transaction under Payments). Once they're downloaded, fetch
-> the files and, per month, total sales, each Amazon fee (referral, FBA
-> fulfilment, storage, advertising), refunds and net payout; show each fee as a
-> share of sales and point out which fee grew the most, and in which month.
+> Dùng Vibe Seller mở gian hàng A và tải 3 báo cáo giao dịch tháng gần nhất
+> (Monthly Transaction trong Payments). Tải xong thì lấy file về và, theo tháng,
+> tổng doanh số, từng loại phí Amazon (referral, FBA fulfilment, lưu kho, quảng
+> cáo), hoàn tiền và payout ròng; cho biết mỗi loại phí chiếm bao nhiêu phần
+> trăm doanh số và chỉ ra khoản phí nào tăng nhiều nhất, ở tháng nào.
 
 ## 2. Điều gì xảy ra khi nó chạy
 
@@ -63,7 +63,7 @@ tất cả bằng **Tải tất cả (ZIP)**.
 
 **Nó trả lời nhưng không thực sự tạo tác vụ?**
 
-Nó trả lời từ kiến thức sẵn có. Nói rõ "create a Vibe Seller task" (tạo tác vụ Vibe Seller).
+Nó trả lời từ kiến thức sẵn có. Nói rõ "tạo một tác vụ Vibe Seller".
 
 **Thiếu báo cáo của một tháng — lấy thế nào?**
 
