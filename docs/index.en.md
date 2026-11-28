@@ -11,7 +11,8 @@ description: AI automation framework for cross-border sellers — locally deploy
 
 <p align="center">
   <a href="/en/">English</a> ·
-  <a href="/">中文</a>
+  <a href="/">中文</a> ·
+  <a href="/vi/">Tiếng Việt</a>
 </p>
 
 <p align="center">

@@ -101,7 +101,7 @@ export function OnboardingGuide({ guide }: { guide: GuideController }) {
   // Same code path as the sidebar's LanguageSwitcher: the choice is
   // saved (per origin) and reported; it never stamps the flag and
   // never advances the step.
-  const setLang = (lang: 'zh' | 'en') => {
+  const setLang = (lang: 'zh' | 'en' | 'vi') => {
     void i18n.changeLanguage(lang)
     saveLanguagePreference(lang)
     sendEvent(FrontendEvent.GUIDE_LANGUAGE_SWITCHED, { to: lang })
@@ -150,6 +150,11 @@ export function OnboardingGuide({ guide }: { guide: GuideController }) {
                 onClick={() => setLang('en')}
                 className={i18n.language === 'en' ? 'font-bold text-gray-900' : 'text-gray-400 hover:text-gray-600'}
               >English</button>
+              <span className="text-gray-300">|</span>
+              <button
+                onClick={() => setLang('vi')}
+                className={i18n.language === 'vi' ? 'font-bold text-gray-900' : 'text-gray-400 hover:text-gray-600'}
+              >Tiếng Việt</button>
             </div>
             <button
               onClick={guide.dismiss}
