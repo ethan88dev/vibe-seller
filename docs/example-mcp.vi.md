@@ -1,27 +1,27 @@
 ---
-description: "Example: export a Ziniao store's financial data with Codex and analyse it — one sentence in Codex — Vibe Seller opens Store A in Ziniao and downloads the last 3 monthly transaction reports; Codex fetches them, works out sales, each fee, refunds and net payout per month, and finds the fee that grew the most."
+description: "Ví dụ: xuất dữ liệu tài chính của gian hàng Ziniao bằng Codex và phân tích — một câu trong Codex — Vibe Seller mở gian hàng A trong Ziniao và tải 3 báo cáo giao dịch tháng gần nhất; Codex lấy chúng, tính doanh số, từng loại phí, hoàn tiền và payout ròng mỗi tháng, và tìm khoản phí tăng nhiều nhất."
 ---
 
-# Export a Ziniao store's financial data with Codex and analyse it
+# Xuất dữ liệu tài chính của gian hàng Ziniao bằng Codex và phân tích
 
-At month-end you want to know how much Store A actually made over the last few
-months and where the money went. One sentence in Codex does it: Vibe Seller
-signs in to Seller Central with Store A's Ziniao browser and downloads the last
-3 monthly transaction reports; Codex takes the reports, works out sales, each
-fee, refunds and net payout per month, and tells you which fee grew the most.
+Cuối tháng bạn muốn biết gian hàng A thực sự kiếm được bao nhiêu trong vài
+tháng qua và tiền đi đâu. Một câu trong Codex là xong: Vibe Seller
+đăng nhập Seller Central bằng trình duyệt Ziniao của gian hàng A và tải
+3 báo cáo giao dịch tháng gần nhất; Codex lấy các báo cáo, tính doanh số, từng
+loại phí, hoàn tiền và payout ròng mỗi tháng, và cho bạn biết khoản phí nào tăng nhiều nhất.
 
-About 5 minutes to set up. Claude, WorkBuddy, Qoder and the other tools work the
-same way.
+Khoảng 5 phút để cài đặt. Claude, WorkBuddy, Qoder và các công cụ khác hoạt động
+tương tự.
 
-## Before you start
+## Trước khi bắt đầu
 
-- Store A is bound to a Ziniao browser and can sign in to Seller Central (see
-  [Stores and browsers](stores.md));
-- Codex is connected to Vibe Seller (see [Connect Codex](mcp-codex.md)).
+- Gian hàng A đã liên kết với trình duyệt Ziniao và đăng nhập được Seller Central (xem
+  [Gian hàng và trình duyệt](stores.md));
+- Codex đã kết nối với Vibe Seller (xem [Kết nối Codex](mcp-codex.md)).
 
-## 1. Say it in Codex
+## 1. Nói trong Codex
 
-Start a new chat and paste this, with your own store name:
+Mở chat mới và dán câu này, với tên gian hàng của bạn:
 
 > Use Vibe Seller to open Store A and download the last 3 monthly transaction
 > reports (Monthly Transaction under Payments). Once they're downloaded, fetch
@@ -29,55 +29,54 @@ Start a new chat and paste this, with your own store name:
 > fulfilment, storage, advertising), refunds and net payout; show each fee as a
 > share of sales and point out which fee grew the most, and in which month.
 
-## 2. What happens while it runs
+## 2. Điều gì xảy ra khi nó chạy
 
-1. **Creates the task**: Codex finds Store A in Vibe Seller and creates a task
-   on that store;
-2. **Downloads the reports**: the task signs in to Seller Central with Store A's
-   Ziniao browser, opens **Payments → Reports Repository**, picks each month and
-   downloads the 3 monthly transaction reports into the task's files. Finding
-   the report, picking the month and downloading are already covered by the
-   built-in reports skill — you don't have to teach it;
-3. **Waits**: Codex waits in the chat until the task finishes. If the task needs
-   an answer from you or a plan approved, the question shows up in the chat;
-4. **Fetches the files and analyses them**: when the task is done, Codex pulls
-   the 3 reports, reads every transaction, totals them by month and gives you a
-   comparison table and its findings in the chat.
+1. **Tạo tác vụ**: Codex tìm gian hàng A trong Vibe Seller và tạo tác vụ
+   trên gian hàng đó;
+2. **Tải báo cáo**: tác vụ đăng nhập Seller Central bằng
+   trình duyệt Ziniao của gian hàng A, mở **Payments → Reports Repository**, chọn từng tháng và
+   tải 3 báo cáo giao dịch tháng vào file của tác vụ. Việc tìm
+   báo cáo, chọn tháng và tải đã được skill báo cáo tích hợp sẵn xử lý — bạn không phải dạy nó;
+3. **Chờ**: Codex chờ trong chat cho đến khi tác vụ xong. Nếu tác vụ cần
+   câu trả lời từ bạn hoặc plan được duyệt, câu hỏi hiện trong chat;
+4. **Lấy file và phân tích**: khi tác vụ xong, Codex kéo
+   3 báo cáo, đọc mọi giao dịch, tổng hợp theo tháng và đưa bạn
+   bảng so sánh cùng kết luận trong chat.
 
-![Demo: driving Vibe Seller from Codex — waits sped up](images/mcp_codex_demo_en.gif)
+![Demo: điều khiển Vibe Seller từ Codex — phần chờ đã tua nhanh](images/mcp_codex_demo_en.gif)
 
-## 3. Keep analysing
+## 3. Phân tích tiếp
 
-Codex already has the reports, so for a different angle just keep asking in the
-same chat — no new task needed:
+Codex đã có các báo cáo, nên muốn góc nhìn khác cứ hỏi tiếp trong
+cùng chat — không cần tác vụ mới:
 
-- “Which SKUs spent the most on ads?”
-- “Group the refunds by reason.”
-- “Put it in an Excel workbook, one sheet per month.”
+- "SKU nào tốn tiền quảng cáo nhất?"
+- "Nhóm hoàn tiền theo lý do."
+- "Đưa vào Excel workbook, một sheet mỗi tháng."
 
-The task also shows up on the Vibe Seller **Tasks** page, just like one you
-created by hand. Open it to see the run and the result; the **Generated Files**
-panel at the bottom holds the 3 downloaded reports — download one, or take
-everything with **Download All (ZIP)**.
+Tác vụ cũng hiện trên trang **Tác vụ** của Vibe Seller, y hệt tác vụ bạn
+tạo thủ công. Mở nó để xem quá trình chạy và kết quả; bảng **File đã tạo**
+ở dưới chứa 3 báo cáo đã tải — tải từng cái, hoặc lấy
+tất cả bằng **Tải tất cả (ZIP)**.
 
 ## FAQ
 
-**It answered, but didn't actually create a task?**
+**Nó trả lời nhưng không thực sự tạo tác vụ?**
 
-It answered from its own knowledge. Say “create a Vibe Seller task” explicitly.
+Nó trả lời từ kiến thức sẵn có. Nói rõ "create a Vibe Seller task" (tạo tác vụ Vibe Seller).
 
-**One month's report is missing — how do I get it?**
+**Thiếu báo cáo của một tháng — lấy thế nào?**
 
-In the same chat, ask Codex to send a follow-up to the **same task**, e.g.
-“download the August report too”; the task continues from its last result.
-Don't **Re-run** — that clears the task's workspace and the reports already
-downloaded go with it.
+Trong cùng chat, nhờ Codex gửi tin nhắn tiếp vào **cùng tác vụ**, vd
+"tải thêm báo cáo tháng 8"; tác vụ tiếp tục từ kết quả cuối của nó.
+Đừng **Chạy lại** — việc đó xóa workspace của tác vụ và các báo cáo đã
+tải đi cùng nó.
 
-**Can the AI skip my confirmation and change my store directly?**
+**AI có thể bỏ qua xác nhận của tôi và thay đổi gian hàng trực tiếp không?**
 
-No. It can only work by creating tasks, and plan approval and the other checks
-are exactly the same as in the web UI.
+Không. Nó chỉ làm việc bằng cách tạo tác vụ, và duyệt plan cùng các kiểm tra
+khác y hệt như trong web UI.
 
-**Can't connect, or getting 401?**
+**Không kết nối được, hoặc bị 401?**
 
-See [MCP setup · Troubleshooting](mcp.md#troubleshooting).
+Xem [Cài đặt MCP · Xử lý sự cố](mcp.md#troubleshooting).

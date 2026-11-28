@@ -1,213 +1,213 @@
 ---
-description: Move Amazon ad work from clicking the seller console in a browser to the Amazon Ads API — measured comparison, step-by-step binding, what happens after binding, troubleshooting (incl. unbinding).
+description: Chuyển việc quảng cáo Amazon từ nhấp seller console trong trình duyệt sang Amazon Ads API — so sánh đo lường, liên kết từng bước, điều gì xảy ra sau liên kết, xử lý sự cố (kể cả gỡ liên kết).
 ---
 
-# Amazon Ads API setup
+# Cài đặt Amazon Ads API
 
-Once bound, the agent's Amazon ad work stops clicking through the seller console in a browser and goes **straight to the Ads API** — steadier for tuning and bulk operations. **Amazon stores only, for now. Each store authorizes separately.**
+Khi đã liên kết, việc quảng cáo Amazon của agent ngừng nhấp qua seller console trong trình duyệt và đi **thẳng qua Ads API** — ổn định hơn cho tinh chỉnh và thao tác hàng loạt. **Hiện chỉ gian hàng Amazon. Mỗi gian hàng ủy quyền riêng.**
 
-Where each integration is configured and how they divide up: see the [Integrations overview](integrations.en.md).
+Mỗi tích hợp được cấu hình ở đâu và chúng phân chia ra sao: xem [Tổng quan tích hợp](integrations.md).
 
-## What binding buys you
+## Liên kết cho bạn gì
 
-|  | Browser path (unbound) | Ads API (bound) |
+|  | Đường trình duyệt (chưa liên kết) | Ads API (đã liên kết) |
 |---|---|---|
-| How work runs | The agent clicks through the ad console in the store's browser | The agent calls the API — no browser |
-| Stability | Depends on pages; redesigns and slow loads break it | Plain API calls; bulk operations stay steady |
-| History | Only what the page shows right now | Historical bids and states, negatives, before/after of every change (no Amazon report carries these) |
-| Change log | None | The service records every write and its outcome |
+| Việc chạy thế nào | Agent nhấp qua console quảng cáo trong trình duyệt gian hàng | Agent gọi API — không trình duyệt |
+| Ổn định | Phụ thuộc trang; redesign và tải chậm làm hỏng | Gọi API thuần; thao tác hàng loạt ổn định |
+| Lịch sử | Chỉ những gì trang hiện ngay lúc đó | Bid và trạng thái lịch sử, negative, trước/sau của mọi thay đổi (không báo cáo Amazon nào có những thứ này) |
+| Nhật ký thay đổi | Không | Service ghi lại mọi lần ghi và kết quả của nó |
 
-In our test the same ad task went from **147 minutes to 11**, with far fewer errors and far less need for a person to step in.
+Trong thử nghiệm của chúng tôi, cùng một tác vụ quảng cáo giảm từ **147 phút xuống 11**, với ít lỗi hơn nhiều và ít cần người can thiệp hơn nhiều.
 
-You never pick the path per task — the routing follows the **store's binding state**: authorized stores go over the API, unbound ones stay on the browser.
+Bạn không bao giờ chọn đường cho từng tác vụ — việc định tuyến theo **trạng thái liên kết của gian hàng**: gian hàng đã ủy quyền đi qua API, gian hàng chưa liên kết vẫn đi trình duyệt.
 
-## Measured comparison
+## So sánh đo lường
 
-One store (Store A, AE marketplace), one report-only ad-optimization task, one model (MiniMax-M3.1-Flash) — run once over the Ads API and once through the browser:
+Một gian hàng (Gian hàng A, marketplace AE), một tác vụ tối ưu quảng cáo chỉ-báo-cáo, một model (MiniMax-M3.1-Flash) — chạy một lần qua Ads API và một lần qua trình duyệt:
 
-| Metric | Ads API path | Browser path | Ratio |
+| Chỉ số | Đường Ads API | Đường trình duyệt | Tỷ lệ |
 |---|---|---|---|
-| Total time (task created → done) | **11.1 min** | 147 min | 13× |
-| Net execution (excl. user-wait & external pause) | **11.0 min** | 90.5 min | 8.2× |
-| Assistant turns | **130** | 710 | 5.5× |
-| Tool calls (of which browser / ads API) | 69 (0 / **21**) | 361 (**123** browser commands / 0) | 5.2× |
-| Tokens (in / out / cache-read) | 0.68M / 0.19M / 15.4M | 2.34M / 0.99M / **151.6M** | cache-read 9.8× |
-| Estimated model cost | **≈ 0.45 USD** | ≈ 3.2 USD | 7× |
-| Campaign coverage | every campaign (incl. zero-spend/paused) | same complete list, all drilled | **equal** |
-| Report output | one 24 KB report | 103 KB report + PDF (full per-target / per-term tables) | richer |
-| Interruptions | none | 1 operator question (breakeven-ACOS) + 1 model-quota pause (36 min) | |
+| Tổng thời gian (tạo tác vụ → xong) | **11,1 phút** | 147 phút | 13× |
+| Thực thi thuần (không tính chờ-user & tạm dừng ngoài) | **11,0 phút** | 90,5 phút | 8,2× |
+| Lượt assistant | **130** | 710 | 5,5× |
+| Gọi công cụ (trong đó trình duyệt / ads API) | 69 (0 / **21**) | 361 (**123** lệnh trình duyệt / 0) | 5,2× |
+| Token (vào / ra / cache-read) | 0,68M / 0,19M / 15,4M | 2,34M / 0,99M / **151,6M** | cache-read 9,8× |
+| Chi phí model ước tính | **≈ 0,45 USD** | ≈ 3,2 USD | 7× |
+| Bao phủ campaign | mọi campaign (kể cả zero-spend/paused) | cùng danh sách đầy đủ, tất cả đều drill | **ngang nhau** |
+| Đầu ra báo cáo | một báo cáo 24 KB | báo cáo 103 KB + PDF (bảng đầy đủ theo target / theo term) | giàu hơn |
+| Gián đoạn | không | 1 câu hỏi người vận hành (breakeven-ACOS) + 1 tạm dừng hạn ngạch model (36 phút) | |
 
-Cost is estimated at MiniMax-M3.1-Flash's official pay-as-you-go prices at
-the time of the run. On a MiniMax subscription plan, the run uses plan quota
-instead of being billed per token.
+Chi phí ước tính theo giá trả-theo-dùng chính thức của MiniMax-M3.1-Flash tại
+thời điểm chạy. Trên gói subscription MiniMax, lần chạy dùng hạn ngạch gói
+thay vì tính phí theo token.
 
-This was a heavy run: the store has 20-plus campaigns and about 450 search
-terms, and the task drilled into every campaign and every term over the past
-14 days. Cost grows roughly with the number of campaigns and terms; for a
-typical store with 10 campaigns or fewer, one API-path run comes to roughly
-0.20 USD estimated the same way (less on a token plan, just a few cents).
+Đây là lần chạy nặng: gian hàng có hơn 20 campaign và khoảng 450 search
+term, và tác vụ drill vào mọi campaign và mọi term trong 14 ngày
+qua. Chi phí tăng gần tương ứng số campaign và term; với
+gian hàng thông thường có 10 campaign trở xuống, một lần chạy đường-API khoảng
+0,20 USD ước tính cùng cách (ít hơn trên token plan, chỉ vài xu).
 
-![One ad-optimization task: where the time goes](images/ads_time_en.png)
+![Một tác vụ tối ưu quảng cáo: thời gian đi đâu](images/ads_time_en.png)
 
-The browser path loses time in two places: **28 minutes opening and waiting for pages**, against 13.8 seconds for all 21 API calls; and because it reads the console page by page, it takes 5.5× the turns, so **LLM time grows from 10.6 to 62.1 minutes** too.
+Đường trình duyệt mất thời gian ở hai chỗ: **28 phút mở và chờ trang**, so với 13,8 giây cho cả 21 lần gọi API; và vì nó đọc console từng trang một, nó tốn gấp 5,5× số lượt, nên **thời gian LLM cũng tăng từ 10,6 lên 62,1 phút**.
 
-## Prerequisites and binding (4 steps)
+## Điều kiện tiên quyết và liên kết (4 bước)
 
-### Prerequisites
+### Điều kiện tiên quyết
 
-- A vibe-seller **admin** account (authorize / unbind are admin-only).
-- An Amazon store (only Amazon is supported so far).
-- **That store's Amazon Seller Central login** — the consent has to be completed inside the store's own browser environment (the Ziniao window, or whatever browser the store uses).
-- **Nothing to type or configure**: no API key, client id or secret. The first time the Integrations page opens, this machine registers itself with the ads service and keeps the returned key encrypted locally; the whole Amazon consent round trip happens on the service's own domain.
+- Tài khoản **admin** vibe-seller (ủy quyền / gỡ chỉ dành cho admin).
+- Một gian hàng Amazon (hiện chỉ Amazon được hỗ trợ).
+- **Đăng nhập Amazon Seller Central của gian hàng đó** — việc consent phải hoàn tất bên trong môi trường trình duyệt của chính gian hàng (cửa sổ Ziniao, hoặc trình duyệt gian hàng đang dùng).
+- **Không có gì để gõ hay cấu hình**: không API key, client id hay secret. Lần đầu trang Tích hợp mở, máy này tự đăng ký với ads service và giữ key trả về dưới dạng mã hóa cục bộ; toàn bộ vòng consent Amazon diễn ra trên tên miền của chính service.
 
-### 1. Open the panel
+### 1. Mở bảng
 
-`Settings → Integrations` → the **Vibe Seller Ads API** card. The table lists every store, one row each, with its authorization status.
+`Cài đặt → Tích hợp` → thẻ **Vibe Seller Ads API**. Bảng liệt kê mọi gian hàng, một hàng mỗi cái, kèm trạng thái ủy quyền.
 
-### 2. Click Authorize, copy the link
+### 2. Nhấp Ủy quyền, copy link
 
-Click **Authorize** next to the store:
+Nhấp **Ủy quyền** cạnh gian hàng:
 
-![Click Authorize next to a store](images/ads_panel_en.png)
+![Nhấp Ủy quyền cạnh một gian hàng](images/ads_panel_en.png)
 
-The link section opens and the link is **copied to the clipboard automatically**:
+Phần link mở ra và link được **copy vào clipboard tự động**:
 
-![The authorization link](images/ads_link_en.png)
+![Link ủy quyền](images/ads_link_en.png)
 
-The link is short-lived — the page shows how many minutes are left. Expired: click Authorize / Re-authorize for a fresh one.
+Link tồn tại ngắn — trang hiện còn bao nhiêu phút. Hết hạn: nhấp Ủy quyền / Ủy quyền lại để lấy link mới.
 
-### 3. Complete the Amazon consent in the store's browser
+### 3. Hoàn tất consent Amazon trong trình duyệt của gian hàng
 
-Open the copied link **in Ziniao (or the browser this store uses)**, sign in as **this store's** Amazon seller, and approve.
+Mở link đã copy **trong Ziniao (hoặc trình duyệt gian hàng này dùng)**, đăng nhập là seller Amazon của **gian hàng này**, và duyệt.
 
-> ⚠ Check the seller account you are signed in to is this store's — otherwise the wrong account gets bound to it. The consent binds whichever account is signed in there, and a wrong one looks exactly like a success.
+> ⚠ Kiểm tra tài khoản seller bạn đang đăng nhập là của gian hàng này — nếu không tài khoản sai sẽ bị liên kết vào nó. Consent liên kết bất cứ tài khoản nào đang đăng nhập ở đó, và tài khoản sai trông y hệt thành công.
 
-Sign in as the store's seller, approve, and wait for the success page. The consent page is on listwizard.cloud — the service-provider domain Vibe Seller registered with Amazon.
+Đăng nhập là seller của gian hàng, duyệt, và chờ trang thành công. Trang consent nằm trên listwizard.cloud — tên miền nhà cung cấp dịch vụ mà Vibe Seller đã đăng ký với Amazon.
 
-If Ziniao refuses to show the page, saying it "may contain content that does not comply with laws, regulations and policies", see [Ziniao blocks the consent page](#ziniao-blocked).
+Nếu Ziniao từ chối hiển thị trang, nói nó "có thể chứa nội dung không tuân thủ luật và quy định", xem [Ziniao chặn trang consent](#ziniao-blocked).
 
-### 4. Come back and click Done authorizing
+### 4. Quay lại và nhấp Xong ủy quyền
 
-![Done authorizing](images/ads_done_en.png)
+![Xong ủy quyền](images/ads_done_en.png)
 
-A green "✓ Store A authorized" means it worked — the marketplaces it covers are listed after it. If you get "No authorization for this store yet", the Amazon consent isn't finished: complete it in the store's browser, wait for the success page, and click again.
+"✓ Store A authorized" màu xanh nghĩa là thành công — các marketplace nó bao phủ liệt kê ngay sau. Nếu bạn thấy "No authorization for this store yet", consent Amazon chưa xong: hoàn tất nó trong trình duyệt của gian hàng, chờ trang thành công, và nhấp lại.
 
-![Demo: bind the Ads API](images/ads_bind_en.gif)
+![Demo: liên kết Ads API](images/ads_bind_en.gif)
 
-### After binding: ad tasks run over the Ads API
+### Sau liên kết: tác vụ quảng cáo chạy qua Ads API
 
-Once bound, **just create ad tasks on that store as usual** — e.g. “Take a look at Store A's ads for the last week and give me some optimization suggestions”. A task on a bound store automatically gets its data through the Ads API; an unbound store keeps going through the browser. Nothing to choose or specify — the store's binding state decides, automatically.
+Khi đã liên kết, **cứ tạo tác vụ quảng cáo trên gian hàng đó như thường** — vd "Xem quảng cáo tuần qua của gian hàng A và đưa tôi vài gợi ý tối ưu". Tác vụ trên gian hàng đã liên kết tự lấy dữ liệu qua Ads API; gian hàng chưa liên kết vẫn đi qua trình duyệt. Không có gì để chọn hay chỉ định — trạng thái liên kết của gian hàng quyết định, tự động.
 
-**A freshly bound store needs about 30 minutes to sync its history** — history questions answer "syncing" until then and are fine afterwards; live data is unaffected.
+**Gian hàng mới liên kết cần khoảng 30 phút để đồng bộ lịch sử** — câu hỏi lịch sử trả lời "đang đồng bộ" cho đến lúc đó và bình thường sau đó; dữ liệu trực tiếp không bị ảnh hưởng.
 
-![Demo: create an ad task after binding and read the report (sped up)](images/ads_task_en.gif)
+![Demo: tạo tác vụ quảng cáo sau liên kết và đọc báo cáo (đã tua nhanh)](images/ads_task_en.gif)
 
-![The finished report](images/ads_task_result_en.png)
+![Báo cáo hoàn thành](images/ads_task_result_en.png)
 
-## Troubleshooting
+## Xử lý sự cố
 
-<details markdown="1" id="ziniao-blocked"><summary><b>Ziniao says the page "may contain content that does not comply with laws, regulations and policies" (您所访问的网页可能涉及不符合相关法律法规和政策的内容)</b></summary>
+<details markdown="1" id="ziniao-blocked"><summary><b>Ziniao nói trang "có thể chứa nội dung không tuân thủ luật và quy định" (您所访问的网页可能涉及不符合相关法律法规和政策的内容)</b></summary>
 
-![Ziniao blocking the consent page](images/ads_ziniao_blocked.png)
+![Ziniao chặn trang consent](images/ads_ziniao_blocked.png)
 
-The consent page's domain, listwizard.cloud, is still going through its ICP filing, and Ziniao blocks it until the filing is done. Ask Ziniao's human support to allowlist the domain:
+Tên miền của trang consent, listwizard.cloud, vẫn đang trong quá trình đăng ký ICP, và Ziniao chặn nó cho đến khi xong. Hãy nhờ hỗ trợ người thật của Ziniao allowlist tên miền:
 
-1. In the Ziniao client, click **客服** (Support) at the bottom left, then **在线咨询** (online chat; staffed 9:00–22:00 China time).
+1. Trong client Ziniao, nhấp **客服** (Support) ở dưới bên trái, rồi **在线咨询** (chat trực tuyến; có người 9:00–22:00 giờ Trung Quốc).
 
-    ![Ziniao's support center: 客服 at the bottom left, then 在线咨询](images/ziniao_support.png){ width="640" }
+    ![Trung tâm hỗ trợ Ziniao: 客服 ở dưới bên trái, rồi 在线咨询](images/ziniao_support.png){ width="640" }
 
-2. For the topic, pick **紫鸟购买/使用教程** (buying / using Ziniao).
+2. Chủ đề, chọn **紫鸟购买/使用教程** (mua / dùng Ziniao).
 
-    ![Pick the 紫鸟购买/使用教程 topic](images/ziniao_support_type.png){ width="420" }
+    ![Chọn chủ đề 紫鸟购买/使用教程](images/ziniao_support_type.png){ width="420" }
 
-3. In the chat, send **人工** (human agent), then click **联系人工客服** (contact a human agent).
+3. Trong chat, gửi **人工** (người thật), rồi nhấp **联系人工客服** (liên hệ người thật).
 
-    ![Send 人工, then click 联系人工客服](images/ziniao_support_human.png){ width="640" }
+    ![Gửi 人工, rồi nhấp 联系人工客服](images/ziniao_support_human.png){ width="640" }
 
-4. Send the agent this line, as is ("https://listwizard.cloud/ is the ERP service we use, but it can't be reached — please allowlist it"):
+4. Gửi agent dòng này, nguyên văn ("https://listwizard.cloud/ là dịch vụ ERP chúng tôi dùng, nhưng không truy cập được — xin hãy allowlist"):
 
     ```text
     https://listwizard.cloud/ 是我们使用的ERP服务，但是无法访问，帮我们加白
     ```
 
-    ![What to send the agent (illustration)](images/ziniao_support_message.png){ width="640" }
+    ![Nội dung gửi agent (minh họa)](images/ziniao_support_message.png){ width="640" }
 
-5. Once it is allowlisted, go back to Vibe Seller, click **Authorize** again and open the new link in Ziniao. The link is short-lived: if it has timed out, click **Authorize** once more to generate a new one.
+5. Khi đã được allowlist, quay lại Vibe Seller, nhấp **Ủy quyền** lần nữa và mở link mới trong Ziniao. Link tồn tại ngắn: nếu hết giờ, nhấp **Ủy quyền** thêm lần nữa để tạo link mới.
 
-The page's own 申请人工加白 (request a manual allowlist) button may come back rejected — go to Ziniao's human support instead.
-
-</details>
-
-<details markdown="1"><summary><b>How do I choose which store uses the Ads API?</b></summary>
-
-You don't — it's automatic. The path follows the **store's binding state**: a store bound to the Ads API gets its ad data through the API, an unbound store keeps going through the browser. Just create tasks as usual.
+Nút 申请人工加白 (yêu cầu allowlist thủ công) của chính trang có thể bị từ chối — hãy tới hỗ trợ người thật của Ziniao thay thế.
 
 </details>
 
-<details markdown="1" id="ads-service-unreachable"><summary><b>The panel opens with a red "Could not reach the ads service …"</b></summary>
+<details markdown="1"><summary><b>Chọn gian hàng nào dùng Ads API thế nào?</b></summary>
 
-This machine cannot reach the ads service (firewall / proxy / the service is briefly down). Reopen the page once connectivity is back — every open re-runs the sync and registration.
-
-</details>
-
-<details markdown="1" id="not-yet-authorized"><summary><b>"Done authorizing" says "No authorization for this store yet"</b></summary>
-
-The Amazon consent hasn't finished, or you clicked before the success page. Finish the consent in the store's browser, then click again.
-
-If Ziniao showed a "does not comply with laws, regulations and policies" page instead of the success page, see [Ziniao blocks the consent page](#ziniao-blocked).
+Bạn không chọn — nó tự động. Đường đi theo **trạng thái liên kết của gian hàng**: gian hàng liên kết với Ads API lấy dữ liệu quảng cáo qua API, gian hàng chưa liên kết vẫn đi qua trình duyệt. Cứ tạo tác vụ như thường.
 
 </details>
 
-<details markdown="1"><summary><b>A task says the store isn't bound, or its authorization died</b></summary>
+<details markdown="1" id="ads-service-unreachable"><summary><b>Bảng mở với lỗi đỏ "Could not reach the ads service …"</b></summary>
 
-Click Authorize / Re-authorize in Settings → Integrations.
-
-</details>
-
-<details markdown="1"><summary><b>A task says the store has to be re-authorized</b></summary>
-
-The grant the service held is dead (password changed, or the authorization was revoked on Amazon's side). A **person** re-authorizes in Settings — the agent cannot do it for you.
+Máy này không chạm được ads service (firewall / proxy / service tạm thời sập). Mở lại trang khi kết nối trở lại — mỗi lần mở chạy lại đồng bộ và đăng ký.
 
 </details>
 
-<details markdown="1"><summary><b>A task says Amazon is rate-limiting</b></summary>
+<details markdown="1" id="not-yet-authorized"><summary><b>"Xong ủy quyền" báo "No authorization for this store yet"</b></summary>
 
-Wait and try again later rather than burning the quota on retries.
+Consent Amazon chưa xong, hoặc bạn nhấp trước trang thành công. Hoàn tất consent trong trình duyệt của gian hàng, rồi nhấp lại.
 
-</details>
-
-<details markdown="1"><summary><b>A freshly bound store answers "syncing"</b></summary>
-
-The first history pull takes ~30 minutes; ask again later. Live data is unaffected.
+Nếu Ziniao hiện trang "không tuân thủ luật và quy định" thay vì trang thành công, xem [Ziniao chặn trang consent](#ziniao-blocked).
 
 </details>
 
-<details markdown="1"><summary><b>One store advertising on several marketplaces</b></summary>
+<details markdown="1"><summary><b>Tác vụ nói gian hàng chưa liên kết, hoặc ủy quyền đã chết</b></summary>
 
-Numbers are kept per marketplace (e.g. `US` / `AE`). Say which marketplace you mean when you ask — nothing gets guessed, so marketplace A's numbers never get read as marketplace B's.
-
-</details>
-
-<details markdown="1"><summary><b>The link won't open / has expired</b></summary>
-
-Link lifetime is whatever the page shows (not long), and the link must be opened **inside the store's own browser environment** (the Ziniao window, or the store's browser) — not your everyday browser, or you may bind the wrong seller account. Expired links: click Authorize again.
+Nhấp Ủy quyền / Ủy quyền lại trong Cài đặt → Tích hợp.
 
 </details>
 
-<details markdown="1"><summary><b>How do I unbind a store?</b></summary>
+<details markdown="1"><summary><b>Tác vụ nói gian hàng phải ủy quyền lại</b></summary>
 
-Click **Revoke** on the store's row; an inline confirm section spells out the consequences:
-
-![Revoke authorization](images/ads_unbind_en.png)
-
-- After revoking, the ads service stops working on this store's ads for this machine and agents **fall back to the browser**. You can authorize again at any time.
-- "Also delete this store's ad history" is **off by default** — history is kept so a later re-authorization carries on where it stopped. Check it to delete the history too (it is kept for other machines if another vibe-seller has authorized the same Amazon ads account).
-- Once no store remains authorized, the ads API skill is removed from the workspace.
+Grant service nắm đã chết (đổi mật khẩu, hoặc ủy quyền bị thu hồi phía Amazon). Một **con người** ủy quyền lại trong Cài đặt — agent không làm thay bạn được.
 
 </details>
 
-<details markdown="1"><summary><b>Security</b></summary>
+<details markdown="1"><summary><b>Tác vụ nói Amazon đang rate-limit</b></summary>
 
-Vibe Seller never stores your Amazon password. The OAuth consent happens on the ads service's own domain; this machine keeps one encrypted installation key, which no HTTP endpoint ever returns.
+Chờ và thử lại sau thay vì đốt hạn ngạch vào retry.
+
+</details>
+
+<details markdown="1"><summary><b>Gian hàng mới liên kết trả lời "đang đồng bộ"</b></summary>
+
+Lần kéo lịch sử đầu mất ~30 phút; hỏi lại sau. Dữ liệu trực tiếp không bị ảnh hưởng.
+
+</details>
+
+<details markdown="1"><summary><b>Một gian hàng quảng cáo trên nhiều marketplace</b></summary>
+
+Số liệu được giữ theo marketplace (vd `US` / `AE`). Nói rõ bạn muốn marketplace nào khi hỏi — không gì được đoán, nên số của marketplace A không bao giờ bị đọc nhầm thành của marketplace B.
+
+</details>
+
+<details markdown="1"><summary><b>Link không mở được / đã hết hạn</b></summary>
+
+Thời hạn link là thứ trang hiển thị (không dài), và link phải được mở **bên trong môi trường trình duyệt của chính gian hàng** (cửa sổ Ziniao, hoặc trình duyệt của gian hàng) — không phải trình duyệt hàng ngày của bạn, nếu không bạn có thể liên kết nhầm tài khoản seller. Link hết hạn: nhấp Ủy quyền lần nữa.
+
+</details>
+
+<details markdown="1"><summary><b>Gỡ liên kết gian hàng thế nào?</b></summary>
+
+Nhấp **Thu hồi** trên hàng của gian hàng; phần xác nhận inline nêu rõ hậu quả:
+
+![Thu hồi ủy quyền](images/ads_unbind_en.png)
+
+- Sau khi thu hồi, ads service ngừng làm việc trên quảng cáo của gian hàng này cho máy này và agent **quay về trình duyệt**. Bạn ủy quyền lại bất cứ lúc nào.
+- "Cũng xóa lịch sử quảng cáo của gian hàng này" **mặc định tắt** — lịch sử được giữ để lần ủy quyền lại sau tiếp tục từ chỗ dừng. Tick nó để xóa cả lịch sử (nó được giữ cho các máy khác nếu một vibe-seller khác đã ủy quyền cùng tài khoản quảng cáo Amazon).
+- Khi không còn gian hàng nào được ủy quyền, skill ads API bị gỡ khỏi workspace.
+
+</details>
+
+<details markdown="1"><summary><b>Bảo mật</b></summary>
+
+Vibe Seller không bao giờ lưu mật khẩu Amazon của bạn. Consent OAuth diễn ra trên tên miền của chính ads service; máy này giữ một installation key mã hóa, thứ không endpoint HTTP nào trả về.
 
 </details>

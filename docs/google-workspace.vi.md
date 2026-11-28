@@ -1,249 +1,249 @@
 ---
-description: Let the AI use Google Workspace — click Connect in Vibe Seller, create a Google sign-in key once in Google Cloud, sign in with your Google account, and the AI reads and sends Gmail, edits Sheets and Docs, uploads to Drive and adds Calendar events. Includes the FAQ.
+description: Cho AI dùng Google Workspace — nhấp Kết nối trong Vibe Seller, tạo key đăng nhập Google một lần trong Google Cloud, đăng nhập bằng tài khoản Google, và AI đọc gửi Gmail, sửa Sheets và Docs, tải lên Drive và thêm sự kiện Calendar. Kèm FAQ.
 ---
 
 # Google Workspace
 
-Once connected, the AI works in your Google account for you: it reads and
-sends Gmail, reads and edits Google Sheets and Docs, uploads files to
-Google Drive and adds Calendar events. You install nothing yourself:
-Vibe Seller downloads Google's official Google Workspace program and
-keeps it on the latest version every day.
+Khi đã kết nối, AI làm việc trong tài khoản Google của bạn: nó đọc và
+gửi Gmail, đọc và sửa Google Sheets và Docs, tải file lên
+Google Drive và thêm sự kiện Calendar. Bạn không cần tự cài gì:
+Vibe Seller tải chương trình Google Workspace chính thức của Google và
+giữ nó ở phiên bản mới nhất mỗi ngày.
 
-The whole Vibe Seller connects **one** Google account, and every task on
-the team uses it, so **a dedicated work account is best**. Only an admin
-can connect, sign in again or disable it.
+Toàn bộ Vibe Seller kết nối **một** tài khoản Google, và mọi tác vụ trong
+team dùng nó, nên **tài khoản công việc riêng là tốt nhất**. Chỉ admin
+được kết nối, đăng nhập lại hoặc tắt.
 
-## Connect it
+## Kết nối
 
-You need a Google account and a Vibe Seller admin account. The first time
-takes about 10 minutes; step 2 is done only once.
+Bạn cần tài khoản Google và tài khoản admin Vibe Seller. Lần đầu
+mất khoảng 10 phút; bước 2 chỉ làm một lần.
 
-### 1. Click Connect
+### 1. Nhấp Kết nối
 
-Open **Settings → Integrations** in Vibe Seller and click **Connect**
-under "Google Workspace". The first time, Vibe Seller downloads Google's
-official program (about 6 MB), usually in seconds.
+Mở **Cài đặt → Tích hợp** trong Vibe Seller và nhấp **Kết nối**
+dưới "Google Workspace". Lần đầu, Vibe Seller tải chương trình
+chính thức của Google (khoảng 6 MB), thường trong vài giây.
 
-![The Connect button on the Google Workspace row](images/gws_connect_en.png)
+![Nút Kết nối trên hàng Google Workspace](images/gws_connect_en.png)
 
-### 2. Create your Google sign-in key (once)
+### 2. Tạo key đăng nhập Google của bạn (một lần)
 
-Google needs a sign-in key from your own Google Cloud project before
-anything can sign in to your account. It is free and needs no credit
-card. Settings lists every step, each with an **Open** link to the right
-page in Google Cloud:
+Google cần một key đăng nhập từ Google Cloud project của chính bạn trước khi
+bất cứ thứ gì đăng nhập vào tài khoản của bạn. Nó miễn phí và không cần thẻ
+tín dụng. Cài đặt liệt kê từng bước, mỗi bước một link **Mở** tới đúng
+trang trong Google Cloud:
 
-![One-time setup: six steps and the "Choose the downloaded file" button](images/gws_setup_en.png)
+![Cài đặt một lần: sáu bước và nút "Chọn file đã tải"](images/gws_setup_en.png)
 
-Open every link **with the Google account you want to connect**.
+Mở mọi link **bằng tài khoản Google bạn muốn kết nối**.
 
-**2.1 Create a project.** Any name, for example "vibe-seller"; click
-**Create**. Then click the project name at the top left and make sure
-the new project is selected: if you have used Google Cloud before, it
-sometimes stays on an earlier project, and the next steps would change
-that one instead.
+**2.1 Tạo project.** Tên nào cũng được, ví dụ "vibe-seller"; nhấp
+**Create**. Rồi nhấp tên project ở trên bên trái và đảm bảo
+project mới đang được chọn: nếu bạn từng dùng Google Cloud, đôi khi
+nó vẫn ở project cũ, và các bước tiếp theo sẽ thay đổi
+project đó thay vì project mới.
 
-![New project named vibe-seller; click Create](images/gcp_1_project.png)
+![Project mới tên vibe-seller; nhấp Create](images/gcp_1_project.png)
 
-**2.2 Turn on the five Google services** (Gmail, Drive, Sheets, Docs,
-Calendar). Check that the page names your new project, click **Next**,
-then **Enable**, and wait a few seconds for the confirmation.
+**2.2 Bật năm dịch vụ Google** (Gmail, Drive, Sheets, Docs,
+Calendar). Kiểm tra trang ghi tên project mới của bạn, nhấp **Next**,
+rồi **Enable**, và chờ vài giây cho xác nhận.
 
-![Confirm the project, click Next](images/gcp_2a_confirm.png)
+![Xác nhận project, nhấp Next](images/gcp_2a_confirm.png)
 
-![The five services; click Enable](images/gcp_2b_enable.png)
+![Năm dịch vụ; nhấp Enable](images/gcp_2b_enable.png)
 
-**2.3 Set up Google Auth Platform.** Click **Get started**, then fill in:
+**2.3 Cài đặt Google Auth Platform.** Nhấp **Get started**, rồi điền:
 
-![Google Auth Platform not configured yet; click Get started](images/gcp_3a_getstarted.png)
+![Google Auth Platform chưa cấu hình; nhấp Get started](images/gcp_3a_getstarted.png)
 
-- App name: anything, for example "Vibe Seller" (Google shows it when you
-  sign in); User support email: pick your email from the list. Click
+- App name: gì cũng được, ví dụ "Vibe Seller" (Google hiện nó khi bạn
+  đăng nhập); User support email: chọn email của bạn từ danh sách. Nhấp
   **Next**.
 
-    ![App name and user support email](images/gcp_3b_appinfo.png)
+    ![App name và user support email](images/gcp_3b_appinfo.png)
 
-- Audience: choose **External**, click **Next**.
+- Audience: chọn **External**, nhấp **Next**.
 
     ![Audience: External](images/gcp_3c_external.png)
 
-- Contact information: type your email and **press Enter** — it turns
-  into a small tag — then click **Next**.
+- Contact information: gõ email của bạn và **nhấn Enter** — nó biến
+  thành tag nhỏ — rồi nhấp **Next**.
 
-    ![The contact email as a tag after Enter (email blurred)](images/gcp_3d_contact.png)
+    ![Email liên hệ thành tag sau khi Enter (email đã làm mờ)](images/gcp_3d_contact.png)
 
-- Tick the agreement, click **Continue**, then **Create**.
+- Tick đồng ý, nhấp **Continue**, rồi **Create**.
 
-    ![Tick the agreement, click Continue, then Create](images/gcp_3e_finish.png)
+    ![Tick đồng ý, nhấp Continue, rồi Create](images/gcp_3e_finish.png)
 
-**2.4 Add your account as a test user.** In the left menu open
-**Audience**, find **Test users**, click **Add users**, type the Google
-account you want to connect, **press Enter** and click **Save**. Check
-that the account now shows in the test users list; if it doesn't, it
-wasn't saved — add it again.
+**2.4 Thêm tài khoản của bạn làm test user.** Trong menu trái mở
+**Audience**, tìm **Test users**, nhấp **Add users**, gõ tài khoản
+Google bạn muốn kết nối, **nhấn Enter** và nhấp **Save**. Kiểm tra
+tài khoản giờ hiện trong danh sách test users; nếu không, nghĩa là
+chưa được lưu — thêm lại.
 
-![Add users under Test users](images/gcp_4a_testusers.png)
+![Add users dưới Test users](images/gcp_4a_testusers.png)
 
-![Type the account, press Enter, click Save (email blurred)](images/gcp_4b_adduser.png)
+![Gõ tài khoản, nhấn Enter, nhấp Save (email đã làm mờ)](images/gcp_4b_adduser.png)
 
-**2.5 Create the client and download the key file.** In the left menu
-open **Clients**, click **Create client**, choose **Desktop app** as the
-application type (any name) and click **Create**.
+**2.5 Tạo client và tải file key.** Trong menu trái
+mở **Clients**, nhấp **Create client**, chọn **Desktop app** làm
+application type (tên nào cũng được) và nhấp **Create**.
 
-![Application type Desktop app; click Create](images/gcp_5b_desktop.png)
+![Application type Desktop app; nhấp Create](images/gcp_5b_desktop.png)
 
-In the window that opens, **click Download JSON right away**: once the
-window is closed, Google no longer lets you download that file, and you
-would have to create a new client.
+Trong cửa sổ mở ra, **nhấp Download JSON ngay lập tức**: khi cửa sổ
+đóng, Google không còn cho tải file đó nữa, và bạn
+sẽ phải tạo client mới.
 
-![OAuth client created; click Download JSON (client ID and secret blurred)](images/gcp_5c_download.png)
+![OAuth client đã tạo; nhấp Download JSON (client ID và secret đã làm mờ)](images/gcp_5c_download.png)
 
-**2.6 Choose the file.** Back in Vibe Seller, click **Choose the
-downloaded file** and pick the file you just downloaded (its name starts
-with "client_secret").
+**2.6 Chọn file.** Quay lại Vibe Seller, nhấp **Chọn file đã
+tải** và chọn file bạn vừa tải (tên nó bắt đầu
+bằng "client_secret").
 
-### 3. Sign in with Google
+### 3. Đăng nhập bằng Google
 
-A Google sign-in link appears in Settings. Click it, and on the page that
-opens:
+Link đăng nhập Google xuất hiện trong Cài đặt. Nhấp nó, và trên trang
+mở ra:
 
-1. Choose the Google account to connect.
+1. Chọn tài khoản Google để kết nối.
 
-    ![Choose the account (account blurred)](images/gws_google_choose.png)
+    ![Chọn tài khoản (tài khoản đã làm mờ)](images/gws_google_choose.png)
 
-2. Google says "Google hasn't verified this app": that is the app you
-   created in step 2. Click **Continue**.
+2. Google nói "Google hasn't verified this app": đó là app bạn
+   tạo ở bước 2. Nhấp **Continue**.
 
-    ![Google hasn't verified this app; click Continue](images/gws_google_unverified.png)
+    ![Google hasn't verified this app; nhấp Continue](images/gws_google_unverified.png)
 
-3. Click **Continue** again.
+3. Nhấp **Continue** lần nữa.
 
-    ![Sign in to Vibe Seller; click Continue (account blurred)](images/gws_google_signin.png)
+    ![Đăng nhập vào Vibe Seller; nhấp Continue (tài khoản đã làm mờ)](images/gws_google_signin.png)
 
-4. Tick **Select all** and click **Continue**. A service left unticked is
-   one the AI can't use.
+4. Tick **Select all** và nhấp **Continue**. Dịch vụ nào không tick là
+   dịch vụ AI không dùng được.
 
-    ![Tick Select all, click Continue](images/gws_google_scopes.png)
+    ![Tick Select all, nhấp Continue](images/gws_google_scopes.png)
 
-5. Once you see "Success!", close that page.
+5. Khi thấy "Success!", đóng trang đó.
 
-    ![Signed in](images/gws_google_success.png)
+    ![Đã đăng nhập](images/gws_google_success.png)
 
-![The sign-in link (red box) and the address box below it (shown here during "Sign in again"; account blurred)](images/gws_signin_en.png)
+![Link đăng nhập (ô đỏ) và ô địa chỉ bên dưới nó (ảnh chụp trong "Đăng nhập lại"; tài khoản đã làm mờ)](images/gws_signin_en.png)
 
-### 4. Done
+### 4. Xong
 
-Back in Settings, the Google Workspace row shows "Signed in. Finishing the
-setup…", then "Signed in as … · The AI can use it" a few seconds later.
+Quay lại Cài đặt, hàng Google Workspace hiện "Đã đăng nhập. Đang hoàn tất
+cài đặt…", rồi "Signed in as … · AI có thể dùng" vài giây sau.
 
-![Signed in; the AI can use it (account blurred)](images/gws_done_en.png)
+![Đã đăng nhập; AI có thể dùng (tài khoản đã làm mờ)](images/gws_done_en.png)
 
-!!! tip "Opened Vibe Seller from another computer?"
+!!! tip "Mở Vibe Seller từ máy tính khác?"
 
-    After you sign in, Google sends the browser back to an address on
-    **the computer that runs Vibe Seller**. If you opened Settings on
-    another computer (your laptop, say), that browser shows "This site
-    can't be reached" after the last **Continue**. That is expected: copy
-    the **whole address** from its address bar (it starts with
-    `http://localhost:`), paste it into the box under the sign-in link and
-    click **Send**. It works exactly as if you had signed in on that
-    computer.
+    Sau khi bạn đăng nhập, Google đưa trình duyệt quay về một địa chỉ trên
+    **máy tính chạy Vibe Seller**. Nếu bạn mở Cài đặt trên
+    máy khác (laptop chẳng hạn), trình duyệt đó hiện "This site
+    can't be reached" sau **Continue** cuối. Điều đó là bình thường: copy
+    **toàn bộ địa chỉ** từ thanh địa chỉ của nó (bắt đầu bằng
+    `http://localhost:`), dán vào ô dưới link đăng nhập và
+    nhấp **Gửi**. Nó hoạt động y hệt như bạn đã đăng nhập trên máy
+    đó.
 
-    ![The box for the address](images/gws_paste_en.png)
+    ![Ô cho địa chỉ](images/gws_paste_en.png)
 
-## Try it
+## Thử nó
 
-Create a task in any store, for example "Read my Google Doc 'New listing
-plan', check my calendar this week for anything about WIDGET-006, then
-create a Google Doc 'WIDGET-006 launch checklist' listing what to do each
-day, and send me the link." The AI sends you the link to the new Doc when
-it is done:
+Tạo tác vụ trong gian hàng bất kỳ, ví dụ "Đọc Google Doc 'New listing
+plan' của tôi, kiểm tra lịch tuần này xem có gì về WIDGET-006 không, rồi
+tạo Google Doc 'WIDGET-006 launch checklist' liệt kê việc cần làm mỗi
+ngày, và gửi tôi link." AI gửi bạn link tới Doc mới khi
+xong:
 
-![The Google Doc the AI created: a day-by-day launch checklist (demo data)](images/gws_demo_doc.png)
+![Google Doc AI tạo: checklist ra mắt theo ngày (dữ liệu demo)](images/gws_demo_doc.png)
 
-## What the AI can do
+## AI làm được gì
 
-The AI acts as the Google account you connected, following Google's
-official skills:
+AI hành động như tài khoản Google bạn đã kết nối, theo
+skill chính thức của Google:
 
-- **Gmail**: read mail, sort the inbox, reply, forward, send new mail.
-- **Google Drive**: find, download and upload files, organize folders.
-- **Google Sheets / Docs**: read, create and edit.
-- **Google Calendar**: see events and create new ones.
+- **Gmail**: đọc mail, phân loại hộp thư, trả lời, forward, gửi mail mới.
+- **Google Drive**: tìm, tải xuống và tải lên file, sắp xếp thư mục.
+- **Google Sheets / Docs**: đọc, tạo và sửa.
+- **Google Calendar**: xem sự kiện và tạo sự kiện mới.
 
-The AI only sends mail, shares files or changes documents when the task
-asks for it. Other Google services (Chat, Classroom…) are not authorized,
-so the AI cannot use them.
+AI chỉ gửi mail, chia sẻ file hay thay đổi tài liệu khi tác vụ
+yêu cầu. Các dịch vụ Google khác (Chat, Classroom…) không được ủy quyền,
+nên AI không dùng được.
 
 ## FAQ
 
-<details markdown="1" id="access-blocked"><summary><b>Google says "Access blocked"?</b></summary>
+<details markdown="1" id="access-blocked"><summary><b>Google báo "Access blocked"?</b></summary>
 
-The Google account you signed in with is not a test user of your app, or
-step 2.4 didn't save. In Google Cloud, open **Audience** in the left menu
-and check the account is in the **Test users** list, then click
-**Connect** in Settings (or **Sign in again** if it is connected).
+Tài khoản Google bạn đăng nhập không phải test user của app, hoặc
+bước 2.4 chưa lưu. Trong Google Cloud, mở **Audience** trong menu trái
+và kiểm tra tài khoản có trong danh sách **Test users**, rồi nhấp
+**Kết nối** trong Cài đặt (hoặc **Đăng nhập lại** nếu đã kết nối).
 </details>
 
-<details markdown="1" id="sign-in-expired"><summary><b>The row says "Sign-in expired"?</b></summary>
+<details markdown="1" id="sign-in-expired"><summary><b>Hàng báo "Sign-in expired"?</b></summary>
 
-![Sign-in expired; click Sign in again](images/gws_expired_en.png)
+![Sign-in expired; nhấp Đăng nhập lại](images/gws_expired_en.png)
 
-The AI can't use Google Workspace until you click **Sign in again** and
-repeat step 3 — about a minute.
+AI không dùng được Google Workspace cho đến khi bạn nhấp **Đăng nhập lại** và
+lặp lại bước 3 — khoảng một phút.
 
-The usual cause: the app you created in step 2 is in "Testing", and
-Google ends sign-ins to apps in Testing after 7 days. Removing Vibe
-Seller's access under your Google Account's third-party connections does
-the same.
+Nguyên nhân thường gặp: app bạn tạo ở bước 2 đang ở "Testing", và
+Google kết thúc đăng nhập vào app ở Testing sau 7 ngày. Gỡ quyền truy cập của Vibe
+Seller trong third-party connections của Google Account cũng
+gây điều tương tự.
 </details>
 
 <details markdown="1" id="key-for-a-website"><summary><b>"That key is for a website"?</b></summary>
 
-The client was created as a **Web application**. In Google Cloud, open
-**Clients**, create a new client with application type **Desktop app**,
-download its JSON from the window that opens and choose that file.
+Client đã được tạo dạng **Web application**. Trong Google Cloud, mở
+**Clients**, tạo client mới với application type **Desktop app**,
+tải JSON từ cửa sổ mở ra và chọn file đó.
 </details>
 
-<details markdown="1"><summary><b>Closed the window before downloading the JSON?</b></summary>
+<details markdown="1"><summary><b>Đóng cửa sổ trước khi tải JSON?</b></summary>
 
-Google offers the download only in the window shown when the client is
-created. Under **Clients**, create another **Desktop app** client and
-click **Download JSON** in its window this time. You can delete the
-unused client.
+Google chỉ cho tải trong cửa sổ hiện khi client được
+tạo. Dưới **Clients**, tạo thêm client **Desktop app** và
+nhấp **Download JSON** trong cửa sổ của nó lần này. Bạn có thể xóa
+client không dùng.
 </details>
 
-<details markdown="1"><summary><b>The AI says a Google service is not enabled?</b></summary>
+<details markdown="1"><summary><b>AI nói một dịch vụ Google chưa được bật?</b></summary>
 
-That service was missed in step 2.2, or the steps after 2.1 went to
-another project. Open the step-2 link in Settings again, check that the
-page names your project and that all five services are enabled; it takes
-a few minutes, and you don't need to sign in again.
+Dịch vụ đó bị bỏ sót ở bước 2.2, hoặc các bước sau 2.1 đã đi vào
+project khác. Mở link bước 2 trong Cài đặt lần nữa, kiểm tra
+trang ghi tên project của bạn và cả năm dịch vụ đều bật; mất
+vài phút, và bạn không cần đăng nhập lại.
 </details>
 
-<details markdown="1"><summary><b>Use another Google account, or another sign-in key?</b></summary>
+<details markdown="1"><summary><b>Dùng tài khoản Google khác, hoặc key đăng nhập khác?</b></summary>
 
-Another account: click **Sign in again** on the Google Workspace row and
-sign in with it (add it as a test user first). Another key: click
-**Change sign-in key**, choose the new file, then sign in once more.
+Tài khoản khác: nhấp **Đăng nhập lại** trên hàng Google Workspace và
+đăng nhập bằng nó (thêm nó làm test user trước). Key khác: nhấp
+**Đổi key đăng nhập**, chọn file mới, rồi đăng nhập lại.
 </details>
 
-<details markdown="1"><summary><b>I installed gws myself and signed in before. Is that still used?</b></summary>
+<details markdown="1"><summary><b>Tôi đã tự cài gws và đăng nhập trước đây. Cái đó còn được dùng không?</b></summary>
 
-The earlier Google Workspace switch in Settings → Integrations used the
-gws tool you installed and signed in to yourself. Now Vibe Seller uses
-its own copy of the official program with its own sign-in. It **never
-reads or changes** your own copy or its sign-in, and the AI no longer
-uses it. If that switch was on before you upgraded, the Google
-Workspace row asks you to connect once more; follow the steps above.
-Your own copy keeps working in your terminal as before.
+Công tắc Google Workspace trước đây trong Cài đặt → Tích hợp dùng
+công cụ gws bạn tự cài và đăng nhập. Giờ Vibe Seller dùng
+bản sao riêng của chương trình chính thức với đăng nhập riêng. Nó **không bao giờ
+đọc hay thay đổi** bản sao của bạn hay đăng nhập của nó, và AI không còn
+dùng nó. Nếu công tắc đó bật trước khi bạn nâng cấp, hàng Google
+Workspace yêu cầu bạn kết nối thêm lần nữa; làm theo các bước trên.
+Bản sao của bạn vẫn hoạt động trong terminal như trước.
 </details>
 
-<details markdown="1"><summary><b>Does this computer need to reach Google?</b></summary>
+<details markdown="1"><summary><b>Máy này có cần truy cập được Google không?</b></summary>
 
-Yes. Downloading the official program, signing in and the AI's use of
-Google services all need the computer running Vibe Seller to reach
-GitHub and Google. If you normally need a proxy for that, turn it on
-first.
+Có. Tải chương trình chính thức, đăng nhập và việc AI dùng
+dịch vụ Google đều cần máy chạy Vibe Seller chạm được
+GitHub và Google. Nếu bạn thường cần proxy cho việc đó, hãy bật nó
+trước.
 </details>

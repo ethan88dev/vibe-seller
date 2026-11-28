@@ -1,67 +1,67 @@
 ---
-description: "Examples: five complete seller scenarios, step by step — where to click, what to paste, and what the finished run looks like. A daily inbox digest to WeCom, an ad ACOS analysis whose fixes you approve, a listing sweep across every store, a monthly sales report, and exporting a Ziniao store's financial data with Codex for analysis."
+description: "Ví dụ: năm kịch bản seller hoàn chỉnh, từng bước — nhấp ở đâu, dán gì, và kết quả chạy trông ra sao. Bản tin hộp thư hàng ngày gửi về nhóm WeCom, phân tích ACOS quảng cáo với các sửa bạn duyệt, quét listing trên mọi gian hàng, báo cáo doanh số hàng tháng, và xuất dữ liệu tài chính của gian hàng Ziniao bằng Codex để phân tích."
 ---
 
-# Examples
+# Ví dụ
 
-Each example is something sellers do again and again. The pages take you from
-where to click to what the finished run looks like, with a screenshot of every
-screen and task descriptions you can copy and paste. You don't have to read the
-rest of the docs first.
+Mỗi ví dụ là việc seller làm đi làm lại. Các trang đưa bạn từ
+chỗ nhấp đến kết quả chạy hoàn chỉnh, với ảnh chụp từng
+màn hình và mô tả tác vụ bạn có thể copy và dán. Bạn không cần đọc
+phần còn lại của tài liệu trước.
 
-Before you start, this machine needs a working AI profile and at least one
-store. If it doesn't have those yet, go through the [Quickstart](quickstart.md)
-first.
+Trước khi bắt đầu, máy này cần một AI profile hoạt động và ít nhất một
+gian hàng. Nếu chưa có, hãy qua [Bắt đầu nhanh](quickstart.md)
+trước.
 
-## The five examples
+## Năm ví dụ
 
-- [Check the mailbox every day and send what matters to the WeCom group](example-email-wecom.md)
-  No more digging through the inbox first thing: mail that needs a reply,
-  supplier and platform notices, and noise, sorted into three buckets, each with
-  one suggested next step, in the group at 09:00. About 10 minutes to set up.
+- [Kiểm tra hộp thư mỗi ngày và gửi những gì quan trọng vào nhóm WeCom](example-email-wecom.md)
+  Không còn đào hộp thư mỗi sáng: thư cần trả lời,
+  thông báo từ nhà cung cấp và nền tảng, và thư rác, chia ba nhóm, mỗi nhóm kèm
+  một gợi ý bước tiếp, vào nhóm lúc 09:00. Khoảng 10 phút để cài đặt.
 
-- [Analyse ad ACOS, get optimisation advice for anything above 30%, and apply it](example-ads-acos.md)
-  One task under the store: a list of everything over your ACOS line, with spend,
-  orders and a proposal per row. "And apply it" in the description is not enough —
-  it shows you the list and touches the ad account only after you reply. About 15
-  minutes to set up.
+- [Phân tích ACOS quảng cáo, nhận gợi ý tối ưu cho mọi thứ trên 30%, và áp dụng](example-ads-acos.md)
+  Một tác vụ dưới gian hàng: danh sách mọi thứ vượt ngưỡng ACOS của bạn, kèm spend,
+  orders và đề xuất mỗi hàng. "Và áp dụng" trong mô tả là chưa đủ —
+  nó cho bạn xem danh sách và chỉ động vào tài khoản quảng cáo sau khi bạn trả lời. Khoảng 15
+  phút để cài đặt.
 
-- [Sweep every store's listings once a week](example-listing-check.md)
-  One trigger, one task per store: inactive and suppressed items, missing main
-  images and missing required attributes, listed by store, then merged into one
-  cross-store list. About 5 minutes to set up.
+- [Quét listing của mọi gian hàng mỗi tuần](example-listing-check.md)
+  Một trigger, một tác vụ mỗi gian hàng: item inactive và suppressed, thiếu ảnh
+  chính và thiếu thuộc tính bắt buộc, liệt kê theo gian hàng, rồi gộp thành một
+  danh sách xuyên-gian-hàng. Khoảng 5 phút để cài đặt.
 
-- [Export last month's sales report every month and post it to the group](example-daily-report.md)
-  On the 1st of each month it exports the previous calendar month's sales data,
-  keeps the CSVs per marketplace in the task files, and sends the monthly summary
-  plus the files to the group. About 5 minutes to set up.
+- [Xuất báo cáo doanh số tháng trước mỗi tháng và đăng vào nhóm](example-daily-report.md)
+  Ngày 1 mỗi tháng nó xuất dữ liệu doanh số tháng trước,
+  giữ CSV theo marketplace trong file tác vụ, và gửi tóm tắt
+  tháng cùng các file vào nhóm. Khoảng 5 phút để cài đặt.
 
-- [Export a Ziniao store's financial data with Codex and analyse it](example-mcp.md)
-  One sentence in Codex: Vibe Seller opens Store A in Ziniao and downloads the last
-  3 monthly transaction reports; Codex fetches them and works out sales, each fee,
-  refunds and net payout per month. About 5 minutes to set up.
+- [Xuất dữ liệu tài chính của gian hàng Ziniao bằng Codex và phân tích](example-mcp.md)
+  Một câu trong Codex: Vibe Seller mở gian hàng A trong Ziniao và tải 3
+  báo cáo giao dịch tháng gần nhất; Codex lấy chúng và tính doanh số, từng loại phí,
+  hoàn tiền và payout ròng mỗi tháng. Khoảng 5 phút để cài đặt.
 
-## What these examples use
+## Những ví dụ này dùng gì
 
-| Capability | What it does here | Where to set it up | Details |
+| Khả năng | Nó làm gì ở đây | Cài đặt ở đâu | Chi tiết |
 |---|---|---|---|
-| One-off tasks | Create one under a store and it runs right away | **Tasks** in the sidebar → select the store → **New Task** | [Tasks](using-tasks.md) |
-| Scheduled tasks | Creates a task on time, every time, from the same frozen plan | **Tasks** in the sidebar → **Scheduled** | [Scheduled Tasks](schedules.md) |
-| Mailboxes | The AI reads, sorts and drafts, per mailbox send permission | **Settings → Email** | [Email integration](email.md) |
-| Chat bots | Posts conclusions and files to a group (out only) | **Settings → Integrations → Chat bots** | [Chat bots](chat-bots.md) |
-| Ads API | Ad data straight from the API instead of clicking through pages | **Settings → Integrations → Vibe Seller Ads API** | [Amazon Ads API setup](ads-api.md) |
-| API keys | Lets an outside AI tool work this server | **Settings → Integrations → API keys** | [MCP setup](mcp.md) |
+| Tác vụ một lần | Tạo một cái dưới gian hàng và nó chạy ngay | **Tác vụ** ở sidebar → chọn gian hàng → **Tác vụ mới** | [Tác vụ](using-tasks.md) |
+| Tác vụ theo lịch | Tạo tác vụ đúng giờ, mỗi lần, từ cùng plan đã đóng băng | **Tác vụ** ở sidebar → **Theo lịch** | [Tác vụ theo lịch](schedules.md) |
+| Hộp thư | AI đọc, phân loại và soạn, theo quyền gửi của từng hộp thư | **Cài đặt → Email** | [Tích hợp Email](email.md) |
+| Chat bot | Đăng kết luận và file vào nhóm (chỉ gửi ra) | **Cài đặt → Tích hợp → Chat bot** | [Chat bot](chat-bots.md) |
+| Ads API | Dữ liệu quảng cáo thẳng từ API thay vì nhấp qua trang | **Cài đặt → Tích hợp → Vibe Seller Ads API** | [Cài đặt Amazon Ads API](ads-api.md) |
+| API key | Cho công cụ AI bên ngoài làm việc với server này | **Cài đặt → Tích hợp → API keys** | [Cài đặt MCP](mcp.md) |
 
-One task can stack several of them. The monthly report, for example, runs on that
-store's own browser login plus one shared group bot; the ad example reads the
-store's own ad authorization, and is a one-off task that runs as soon as you
-create it. Who owns each integration — the store, you, or this machine — is in the
-[Integrations overview](integrations.md).
+Một tác vụ có thể xếp chồng nhiều cái. Báo cáo tháng chẳng hạn chạy trên
+đăng nhập trình duyệt của chính gian hàng đó cộng một group bot dùng chung; ví dụ quảng cáo đọc
+ủy quyền quảng cáo của chính gian hàng, và là tác vụ một lần chạy ngay khi bạn
+tạo. Ai sở hữu mỗi tích hợp — gian hàng, bạn, hay máy này — có trong
+[Tổng quan tích hợp](integrations.md).
 
-## What these examples don't do
+## Những ví dụ này không làm gì
 
-- Chat bots only send out: the AI cannot read what people wrote back in the group.
-- Tasks don't push notifications to a group on their own. It posts only when your
-  description asks it to, or when you tell it to afterwards.
-- Ad changes always wait for your confirmation. The listing sweep reports problems
-  and changes nothing — you decide what to fix.
+- Chat bot chỉ gửi ra: AI không đọc được người ta viết lại trong nhóm.
+- Tác vụ không tự đẩy thông báo vào nhóm. Nó chỉ đăng khi
+  mô tả yêu cầu, hoặc khi bạn bảo nó sau đó.
+- Thay đổi quảng cáo luôn chờ bạn xác nhận. Quét listing báo cáo vấn đề
+  và không thay đổi gì — bạn quyết định sửa gì.

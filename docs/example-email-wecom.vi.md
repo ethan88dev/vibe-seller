@@ -1,73 +1,73 @@
 ---
-description: "Example: at 09:00 every day, read the mailbox, sort mail into needs-a-reply, supplier and platform notices, and no action, with one suggested next step each, and post the digest to the WeCom group. Anything needing a reply is drafted, never sent."
+description: "Ví dụ: mỗi ngày lúc 09:00, đọc hộp thư, chia thư thành cần-trả-lời, thông báo nhà cung cấp và nền tảng, và không cần làm gì, mỗi thư một gợi ý bước tiếp, và đăng bản tin vào nhóm WeCom. Thư cần trả lời chỉ được soạn nháp, không bao giờ gửi."
 ---
 
-# Check the mailbox every day and send what matters to the WeCom group
+# Kiểm tra hộp thư mỗi ngày và gửi những gì quan trọng vào nhóm WeCom
 
-No more digging through the inbox first thing. Every day at 09:00 Vibe Seller
-reads the mailbox on its own, sorts the mail into "needs a reply", "supplier /
-platform notices" and "no action", writes one suggested next step per message,
-and posts the digest to your WeCom group. Messages that need a reply are drafted
-only — the draft stays in the task for you to read.
+Không còn đào hộp thư mỗi sáng. Mỗi ngày lúc 09:00 Vibe Seller tự
+đọc hộp thư, chia thư thành "cần trả lời", "thông báo nhà cung cấp /
+nền tảng" và "không cần làm gì", viết một gợi ý bước tiếp mỗi thư,
+và đăng bản tin vào nhóm WeCom của bạn. Thư cần trả lời chỉ được soạn
+nháp — bản nháp nằm trong tác vụ để bạn đọc.
 
-Setup takes about 10 minutes; after that it runs every day by itself.
+Cài đặt mất khoảng 10 phút; sau đó nó tự chạy mỗi ngày.
 
-## What you need first
+## Bạn cần gì trước
 
-- A working AI profile (first time? Start with the [Quickstart](quickstart.md));
-- A mailbox and its **authorization code**: 163 / QQ Mail need IMAP turned on and
-  the 16-character code, Gmail needs an app password, Outlook / Hotmail can't be
-  added today — steps in [Email integration](email.md);
-- A WeCom group and that group's **bot Webhook URL** (in the group:
-  **··· (More) → Message Push → Add**) — steps in [WeCom bot](chat-bots-wecom.md).
+- Một AI profile hoạt động (lần đầu? Bắt đầu với [Bắt đầu nhanh](quickstart.md));
+- Một hộp thư và **mã ủy quyền** của nó: 163 / QQ Mail cần bật IMAP và
+  mã 16 ký tự, Gmail cần app password, Outlook / Hotmail hiện không
+  thêm được — các bước trong [Tích hợp Email](email.md);
+- Một nhóm WeCom và **Webhook URL của bot** nhóm đó (trong nhóm:
+  **··· (More) → Message Push → Add**) — các bước trong [Bot WeCom](chat-bots-wecom.md).
 
-If the mailbox belongs to one store (a store's customer-service address, say),
-decide that up front: link it to that store and create the schedule under that
-store too. A shared inbox (purchasing and operations both use it) stays
-unlinked, and the schedule runs as **All Stores · Single (one task)**.
+Nếu hộp thư thuộc về một gian hàng (địa chỉ chăm sóc khách hàng của gian hàng chẳng hạn),
+quyết định ngay từ đầu: liên kết nó với gian hàng đó và tạo lịch dưới gian hàng
+đó luôn. Hộp thư dùng chung (mua hàng và vận hành cùng dùng) thì không liên kết,
+và lịch chạy dạng **Tất cả gian hàng · Single (một tác vụ)**.
 
-## 1. Add the group bot
+## 1. Thêm group bot {#1-add-the-group-bot}
 
-Open **Settings → Integrations → Chat bots** and click **Add Bot**.
+Mở **Cài đặt → Tích hợp → Chat bot** và nhấp **Thêm Bot**.
 
-- **Name**: something you'll recognize later, e.g. "Ops group";
-- **Webhook URL**: paste the whole address you copied from the group — the
-  platform is detected from it and shown as a WeCom badge.
+- **Tên**: thứ bạn nhận ra sau này, vd "Ops group";
+- **Webhook URL**: dán toàn bộ địa chỉ bạn copy từ nhóm — nền tảng
+  được nhận diện từ nó và hiện dưới dạng badge WeCom.
 
-![The WeCom form: name + Webhook URL, no security section, Save/Cancel at the bottom](images/chatbots_form_wecom_en.png)
+![Form WeCom: tên + Webhook URL, không phần bảo mật, Save/Cancel ở đáy](images/chatbots_form_wecom_en.png)
 
-Click **Save**, then **Test** on that bot. The group receives
-`Vibe Seller: chat bot connection test ✅`, which means the address works.
+Nhấp **Lưu**, rồi **Test** trên bot đó. Nhóm nhận
+`Vibe Seller: chat bot connection test ✅`, nghĩa là địa chỉ hoạt động.
 
-DingTalk and Feishu forms also show that platform's own security settings —
-DingTalk requires at least one of them, Feishu's are all optional; see
-[Add the bot in Vibe Seller](chat-bots.md#add-the-bot-in-vibe-seller).
+Form DingTalk và Feishu cũng hiện cài đặt bảo mật riêng của nền tảng đó —
+DingTalk bắt buộc ít nhất một trong số đó, của Feishu thì tất cả tùy chọn; xem
+[Thêm bot trong Vibe Seller](chat-bots.md#add-the-bot-in-vibe-seller).
 
-## 2. Add the mailbox
+## 2. Thêm hộp thư
 
-Open **Settings → Email** and click **+ Add Email**.
+Mở **Cài đặt → Email** và nhấp **+ Thêm Email**.
 
-- **Email**: the full address, e.g. ops@example.com. When the field loses
-  focus, the IMAP / SMTP servers are auto-detected and filled in;
-- **Password/App Key**: the authorization code — **not** your login password;
-- Click **Test Connection**, and once it says "Connection successful", click
-  **Save**.
+- **Email**: địa chỉ đầy đủ, vd ops@example.com. Khi trường mất
+  focus, server IMAP / SMTP được tự nhận diện và điền vào;
+- **Password/App Key**: mã ủy quyền — **không phải** mật khẩu đăng nhập;
+- Nhấp **Test Connection**, và khi nó báo "Connection successful", nhấp
+  **Lưu**.
 
-![Adding a mailbox — servers auto-detected, save after the test passes](images/email_addform_en.png)
+![Thêm hộp thư — server tự nhận diện, lưu sau khi test pass](images/email_addform_en.png)
 
-A store's own mailbox does one more thing at this step: after saving, click
-**Link to Store** on that mailbox card and pick the store. Only a linked mailbox
-is visible to the AI in that store's tasks.
+Hộp thư riêng của gian hàng làm thêm một việc ở bước này: sau khi lưu, nhấp
+**Liên kết với gian hàng** trên thẻ hộp thư đó và chọn gian hàng. Chỉ hộp thư đã liên kết
+mới hiển thị với AI trong tác vụ của gian hàng đó.
 
-## 3. Create the schedule
+## 3. Tạo lịch
 
-On the **Tasks** page in the sidebar, select **All Stores** on the left (a shared
-inbox isn't tied to a store), switch to the **Scheduled** sub-tab and click
-**New Schedule**.
+Trên trang **Tác vụ** ở sidebar, chọn **Tất cả gian hàng** bên trái (hộp thư
+dùng chung không gắn với gian hàng nào), chuyển sang tab con **Theo lịch** và nhấp
+**Lịch mới**.
 
-**Title**: "Daily inbox digest"
+**Tiêu đề**: "Bản tin hộp thư hàng ngày"
 
-**Description** (copy this block, and replace the group name with yours):
+**Mô tả** (copy khối này, và thay tên nhóm bằng của bạn):
 
 > Review the last 24 hours of mail in the mailbox and sort it into "needs a
 > reply", "supplier / platform notices" and "no action", with one suggested next
@@ -75,52 +75,52 @@ inbox isn't tied to a store), switch to the **Scheduled** sub-tab and click
 > needs a reply, draft it only - never send; leave the draft in the task for me
 > to read.
 
-**Frequency**: every 1 days; **At time**: 09:00; **Timezone**: pick the
-zone you work in — the schedule fires in that zone, whatever timezone the server
-is in.
+**Tần suất**: mỗi 1 ngày; **Vào lúc**: 09:00; **Múi giờ**: chọn
+múi bạn làm việc — lịch chạy theo múi đó, bất kể server
+ở múi giờ nào.
 
-**Mode**: choose **Single (one task)**. A shared inbox belongs to no store, so one
-task reading the whole mailbox is enough; **Fan out** would create a task per
-store and read the same mail several times.
+**Chế độ**: chọn **Single (một tác vụ)**. Hộp thư dùng chung không thuộc gian hàng nào, nên một
+tác vụ đọc toàn bộ hộp thư là đủ; **Fan out** sẽ tạo tác vụ mỗi
+gian hàng và đọc cùng thư nhiều lần.
 
-![The New Schedule form: description, every day 09:00, mode set to Single](images/example-email-schedule_en.png)
+![Form Lịch mới: mô tả, mỗi ngày 09:00, chế độ Single](images/example-email-schedule_en.png)
 
-Click **Create**. From then on it runs these instructions every day at 09:00 —
-nothing to confirm. To read and approve a plan first, tick **Let me review the
-plan before it runs** — see
-[Review the plan first](schedules.md#review-the-plan-first-optional).
+Nhấp **Tạo**. Từ đó nó chạy chỉ dẫn này mỗi ngày lúc 09:00 —
+không cần xác nhận gì. Để đọc và duyệt plan trước, tick **Cho tôi duyệt
+plan trước khi chạy** — xem
+[Duyệt plan trước](schedules.md#review-the-plan-first-optional).
 
-## What you get after it runs
+## Bạn nhận được gì sau khi chạy
 
-After 09:00 the next day, open that round's run on the **Tasks** page. The
-conversation shows which messages it read and which drafts it wrote, and then the
-digest, sorted into three buckets:
+Sau 09:00 hôm sau, mở lần chạy của đợt đó trên trang **Tác vụ**.
+Hội thoại cho thấy nó đọc thư nào và soạn nháp nào, rồi đến
+bản tin, chia ba nhóm:
 
-![The finished run: three buckets, draft paths, posted to the Ops group](images/example-email-result_en.png)
+![Lần chạy hoàn thành: ba nhóm, đường dẫn bản nháp, đã đăng vào nhóm Ops](images/example-email-result_en.png)
 
-At the same moment the digest lands in the WeCom group. To look at one message
-closely, ask in that same task — “show me the draft for the second one”, or “make
-the suggestion for the buyer email more specific”. A follow-up continues the same
-task, so the mail it already read is still there.
+Cùng lúc đó bản tin đến nhóm WeCom. Để xem kỹ một thư,
+hỏi trong cùng tác vụ đó — "cho tôi xem bản nháp của thư thứ hai", hoặc "làm
+gợi ý cho email người mua cụ thể hơn". Follow-up tiếp tục cùng
+tác vụ, nên thư nó đã đọc vẫn còn đó.
 
-## Questions this example gets
+## Câu hỏi ví dụ này hay gặp
 
-**Will the AI send mail on my behalf?**
-By default it can: the **"Email sending permission"** switch on each mailbox card
-is on. The description above already tells it to draft and not send. To close the
-door completely, turn that switch off under **Settings → Email**: afterwards the
-AI can read and draft, and you press send. Only a person can change the switch —
-the AI cannot, see [Turn off the email sending permission](email.md#turn-off-the-email-sending-permission).
+**AI có gửi mail thay tôi không?**
+Mặc định nó có thể: công tắc **"Quyền gửi email"** trên thẻ mỗi hộp thư
+đang bật. Mô tả trên đã bảo nó soạn nháp và không gửi. Để đóng
+cửa hoàn toàn, tắt công tắc đó trong **Cài đặt → Email**: sau đó
+AI đọc và soạn được, còn bạn nhấn gửi. Chỉ con người đổi được công tắc —
+AI không, xem [Tắt quyền gửi email](email.md#turn-off-the-email-sending-permission).
 
-**It says it didn't see a message that just arrived?**
-Mail syncs to this machine every 5 minutes. Add “sync the mailbox first, then
-check” to the description, or wait for the next run. Also confirm the mailbox is
-linked to the store the task runs under — an unlinked mailbox is invisible to that
-store's tasks.
+**Nó nói không thấy thư vừa đến?**
+Mail đồng bộ về máy này mỗi 5 phút. Thêm "đồng bộ hộp thư trước, rồi
+kiểm tra" vào mô tả, hoặc chờ lần chạy sau. Cũng xác nhận hộp thư đã
+liên kết với gian hàng mà tác vụ chạy dưới — hộp thư chưa liên kết vô hình với
+tác vụ của gian hàng đó.
 
-**Can it message the group only when something urgent comes in?**
-Yes — put the bar in the description, e.g. “post to the group only for buyer
-complaints and platform notices; keep everything else in the task result.” The AI
-applies the standard you wrote, and explains its reasoning when a message is a
-judgement call, so for the first week read the full daily digest before tightening
-the rule.
+**Có thể chỉ nhắn nhóm khi có việc khẩn không?**
+Được — đặt ngưỡng trong mô tả, vd "chỉ đăng vào nhóm khi có khiếu nại
+người mua và thông báo nền tảng; giữ mọi thứ khác trong kết quả tác vụ." AI
+áp dụng tiêu chuẩn bạn viết, và giải thích lý do khi thư là
+vấn đề phán đoán, nên tuần đầu hãy đọc toàn bộ bản tin hàng ngày trước khi siết
+chặt quy tắc.

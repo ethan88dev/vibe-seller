@@ -1,131 +1,131 @@
 ---
-description: "Example: on the 1st of every month at 09:30, export this store's previous-month sales report, keep the CSVs per marketplace in the task files, and send the monthly summary plus the files to the WeCom group. The files are also archived in the store's Run Data."
+description: "Ví dụ: ngày 1 hàng tháng lúc 09:30, xuất báo cáo doanh số tháng trước của gian hàng này, giữ CSV theo marketplace trong file tác vụ, và gửi tóm tắt tháng cùng các file vào nhóm WeCom. File cũng được lưu trữ trong Run Data của gian hàng."
 ---
 
-# Export last month's sales report every month and post it to the group
+# Xuất báo cáo doanh số tháng trước mỗi tháng và đăng vào nhóm
 
-At 09:30 on the 1st of each month Vibe Seller uses this store's own browser to
-get into Seller Central, exports **last month's** sales data, saves it as CSV per
-marketplace in the task files, and sends the monthly summary — revenue, orders,
-refunds, anything unusual — together with those CSVs to your WeCom group.
+Lúc 09:30 ngày 1 mỗi tháng Vibe Seller dùng trình duyệt của chính gian hàng này để
+vào Seller Central, xuất dữ liệu doanh số **tháng trước**, lưu thành CSV theo
+marketplace trong file tác vụ, và gửi tóm tắt tháng — doanh thu, đơn hàng,
+hoàn tiền, bất thường gì — cùng với các CSV đó vào nhóm WeCom của bạn.
 
-Setup takes about 5 minutes; after that it runs once a month by itself.
+Cài đặt mất khoảng 5 phút; sau đó nó tự chạy mỗi tháng một lần.
 
-## What you need first
+## Bạn cần gì trước
 
-- A store with its browser backend bound and able to sign in to the seller
-  console (see [Stores & Browsers](stores.md));
-- A **WeCom** group bot: file delivery works on WeCom only today — DingTalk,
-  Feishu and Slack bots can send text but not files (see
-  [Chat bots](chat-bots.md)).
+- Một gian hàng đã liên kết browser backend và đăng nhập được seller
+  console (xem [Gian hàng & Trình duyệt](stores.md));
+- Một group bot **WeCom**: gửi file hiện chỉ hoạt động trên WeCom — bot DingTalk,
+  Feishu và Slack gửi được text nhưng không gửi file (xem
+  [Chat bot](chat-bots.md)).
 
-## 1. Add the group bot
+## 1. Thêm group bot
 
-Exactly the same as [step 1 of the mailbox example](example-email-wecom.md#1-add-the-group-bot):
-**Settings → Integrations → Chat bots** → **Add Bot**, paste the Webhook URL,
-**Save**, then **Test**.
+Giống hệt [bước 1 của ví dụ hộp thư](example-email-wecom.md#1-add-the-group-bot):
+**Cài đặt → Tích hợp → Chat bot** → **Thêm Bot**, dán Webhook URL,
+**Lưu**, rồi **Test**.
 
-## 2. Create the schedule
+## 2. Tạo lịch
 
-On the **Tasks** page in the sidebar, **select this store** on the left (reports
-are exported per store, and a store task has no mode to choose), switch to the
-**Scheduled** sub-tab and click **New Schedule** — the dialog is titled "New
+Trên trang **Tác vụ** ở sidebar, **chọn gian hàng này** bên trái (báo cáo
+được xuất theo gian hàng, và tác vụ gian hàng không có chế độ để chọn), chuyển sang
+tab con **Theo lịch** và nhấp **Lịch mới** — dialog có tiêu đề "New
 Schedule for {store}".
 
-**Title**: "Monthly sales report"
+**Tiêu đề**: "Báo cáo doanh số tháng"
 
-**Description** (copy this block, and replace the group name with yours):
+**Mô tả** (copy khối này, và thay tên nhóm bằng của bạn):
 
 > Export last month's sales report for this store, save it as CSV per marketplace
 > in the task files, then send the CSVs plus a monthly summary (revenue, orders,
 > refunds, anything unusual) to the "Ops group" bot.
 
-**Frequency**: every 1 months; **Day of Month**: 1; **At time**: 09:30;
-**Timezone**: the zone you work in — the schedule fires in that zone. The report
-always covers the **previous calendar month**, so any of the first few days works.
+**Tần suất**: mỗi 1 tháng; **Ngày trong tháng**: 1; **Vào lúc**: 09:30;
+**Múi giờ**: múi bạn làm việc — lịch chạy theo múi đó. Báo cáo
+luôn bao phủ **tháng dương lịch trước**, nên vài ngày đầu tháng nào cũng được.
 
-![The New Schedule form: every 1 month, day 1, 09:30](images/example-report-schedule_en.png)
+![Form Lịch mới: mỗi 1 tháng, ngày 1, 09:30](images/example-report-schedule_en.png)
 
-Click **Create**. From then on it runs these instructions on the 1st of every
-month at 09:30 (export order lines → summarise by SKU → post to the group). To
-read the AI's plan before it starts, tick **Let me review the plan before it
-runs** — see [Review the plan first](schedules.md#review-the-plan-first-optional).
+Nhấp **Tạo**. Từ đó nó chạy chỉ dẫn này ngày 1 mỗi
+tháng lúc 09:30 (xuất dòng đơn hàng → tóm tắt theo SKU → đăng vào nhóm). Để
+đọc plan của AI trước khi nó bắt đầu, tick **Cho tôi duyệt plan trước khi
+chạy** — xem [Duyệt plan trước](schedules.md#review-the-plan-first-optional).
 
-You don't restate "last month" each time: on every fire it works out the previous
-calendar month from the date then. Exporting Amazon reports is something the
-built-in report skill already knows: Business Reports, FBA, tax documents and ad
-reports — the entry points and the download steps are covered, so you don't have
-to teach it.
+Bạn không cần nhắc lại "tháng trước" mỗi lần: mỗi lần chạy nó tự tính tháng
+dương lịch trước từ ngày hiện tại. Xuất báo cáo Amazon là việc skill báo cáo
+tích hợp sẵn đã biết: Business Reports, FBA, chứng từ thuế và báo cáo
+quảng cáo — entry point và các bước tải đã được bao phủ, nên bạn không phải
+dạy nó.
 
-## 3. Several stores: one schedule each
+## 3. Nhiều gian hàng: mỗi gian hàng một lịch
 
-Per-store schedules are the clearest way to do reports: create a "Monthly sales
-report" under each store and each posts its own files to the group. **All Stores ·
-Fan out** covers every store in one schedule too, but each store's task sends its
-own files, so the group gets N messages — with many stores, separate schedules
-read better. Scopes are compared in
-[Two scopes and the execution modes](schedules.md#two-scopes-and-the-execution-modes).
+Lịch theo gian hàng là cách rõ ràng nhất cho báo cáo: tạo một "Báo cáo doanh
+số tháng" dưới mỗi gian hàng và mỗi cái đăng file của nó vào nhóm. **Tất cả gian hàng ·
+Fan out** cũng bao phủ mọi gian hàng trong một lịch, nhưng tác vụ của mỗi gian hàng gửi
+file riêng của nó, nên nhóm nhận N tin nhắn — với nhiều gian hàng, lịch riêng
+đọc dễ hơn. So sánh scope trong
+[Hai scope và các chế độ thực thi](schedules.md#two-scopes-and-the-execution-modes).
 
-## What you get after it runs
+## Bạn nhận được gì sau khi chạy
 
-Open that round's run on the **Tasks** page: the result is numbers, and a file
-list.
+Mở lần chạy của đợt đó trên trang **Tác vụ**: kết quả là số liệu, và danh sách
+file.
 
-![The finished run: last month's revenue, orders, refunds, an anomaly, the CSVs, posted to the Ops group](images/example-report-result_en.png)
+![Lần chạy hoàn thành: doanh thu, đơn hàng, hoàn tiền tháng trước, một bất thường, các CSV, đã đăng vào nhóm Ops](images/example-report-result_en.png)
 
-At the same time the WeCom group gets the summary with those CSVs under it. You
-can also take them from the **Generated Files** panel at the bottom of the task,
-or click **Download All (ZIP)**.
+Đồng thời nhóm WeCom nhận tóm tắt cùng các CSV bên dưới. Bạn
+cũng lấy được chúng từ bảng **File đã tạo** ở đáy tác vụ,
+hoặc nhấp **Tải tất cả (ZIP)**.
 
-## Where the files live
+## File nằm ở đâu
 
-- **This run's files** are in the task's working directory (on the server:
-  `~/.vibe-seller/tasks/<task id>/`); the result report usually names the paths;
-- **Important outputs are archived by the AI** into this store's **Run Data**,
-  bucketed by month — open the **Knowledge** page, pick the store, and browse or
-  download from there. When a later run needs the same data, it reads the files
-  already there instead of scraping page by page again; that's why report tasks
-  get faster over time, see [Run Data](knowledge.md#run-data).
+- **File của lần chạy này** nằm trong thư mục làm việc của tác vụ (trên server:
+  `~/.vibe-seller/tasks/<task id>/`); báo cáo kết quả thường nêu đường dẫn;
+- **Đầu ra quan trọng được AI lưu trữ** vào **Run Data** của gian hàng này,
+  chia nhóm theo tháng — mở trang **Knowledge**, chọn gian hàng, và duyệt hoặc
+  tải từ đó. Khi lần chạy sau cần cùng dữ liệu, nó đọc file
+  đã có sẵn thay vì cào lại từng trang; đó là lý do tác vụ báo cáo
+  nhanh dần theo thời gian, xem [Run Data](knowledge.md#run-data).
 
-## Questions this example gets
+## Câu hỏi ví dụ này hay gặp
 
-**DingTalk / Feishu / Slack groups don't get the files?**
-File delivery is WeCom-only today (5 bytes to 20 MB per file). On other platforms
-the summary still arrives; take the files from the task or from the store's Run
-Data.
+**Nhóm DingTalk / Feishu / Slack không nhận được file?**
+Gửi file hiện chỉ dành cho WeCom (5 byte đến 20 MB mỗi file). Trên nền tảng khác
+tóm tắt vẫn đến; lấy file từ tác vụ hoặc từ Run
+Data của gian hàng.
 
-**Weekly instead, or a month I missed?**
-For weekly, set the frequency to every 1 weeks, pick a day and say the window in
-the description ("the previous calendar week"). To back-fill a month you skipped,
-don't touch the schedule — open any run and ask "also export the 2026-09 one"; it
-repeats the same recipe for that month. Between runs of the same schedule the AI
-keeps its own cursor — which day the report got to — and picks up where it
-stopped, with nothing for you to configure: see
-[Memory across runs](schedules.md#memory-across-runs).
+**Hàng tuần thay thế, hoặc tháng tôi bỏ lỡ?**
+Cho hàng tuần, đặt tần suất mỗi 1 tuần, chọn ngày và nói cửa sổ trong
+mô tả ("tuần dương lịch trước"). Để bù một tháng bạn bỏ lỡ,
+đừng động vào lịch — mở lần chạy bất kỳ và nhờ "xuất thêm cái 2026-09"; nó
+lặp lại cùng công thức cho tháng đó. Giữa các lần chạy của cùng lịch, AI
+giữ con trỏ riêng — báo cáo đã đến ngày nào — và tiếp tục từ chỗ nó
+dừng, không có gì bạn phải cấu hình: xem
+[Bộ nhớ xuyên các lần chạy](schedules.md#memory-across-runs).
 
-**Is the data complete on the 1st?**
-Not everything Amazon publishes is out by then: some reports (monthly storage
-fees, for one) land later in the month. A missing file is never substituted with
-another one — the result report says which file it could not get, and the next run
-or a follow-up fills it in.
+**Dữ liệu có đầy đủ ngày 1 không?**
+Không phải mọi thứ Amazon xuất bản đều có ngay lúc đó: một số báo cáo (phí lưu kho
+tháng chẳng hạn) đến muộn hơn trong tháng. File thiếu không bao giờ bị thay bằng
+file khác — báo cáo kết quả nói file nào nó không lấy được, và lần chạy sau
+hoặc follow-up bù vào.
 
-**Does Re-run throw away the report it already downloaded?**
-Yes. **Re-run** clears this task's conversation and working directory, and the
-files it produced go with it. To build on the last result, use **Continue** or
-just send a follow-up, e.g. “re-summarise the US file by SKU”.
-[Continue, retry, stop, delete](using-tasks.md#continue-retry-stop-delete) covers
-the difference.
+**Chạy lại có vứt báo cáo nó đã tải không?**
+Có. **Chạy lại** xóa hội thoại và thư mục làm việc của tác vụ này, và các
+file nó tạo ra đi cùng. Để xây trên kết quả cuối, dùng **Tiếp tục** hoặc
+cứ gửi follow-up, vd "tóm tắt lại file US theo SKU".
+[Tiếp tục, retry, dừng, xóa](using-tasks.md#continue-retry-stop-delete) nói rõ
+sự khác biệt.
 
-**The report didn't export, or the numbers look wrong?**
-The result report says which step it didn't complete. The usual causes: the store's
-browser lost its login, the report page changed, or the date range wasn't what you
-wanted. First confirm you can get into the console with that store's browser, then
-ask in the same task to redo that step.
+**Báo cáo không xuất được, hoặc số liệu trông sai?**
+Báo cáo kết quả nói bước nào nó không hoàn thành. Nguyên nhân thường gặp: trình duyệt của gian hàng
+mất đăng nhập, trang báo cáo thay đổi, hoặc khoảng ngày không phải thứ bạn
+muốn. Trước tiên xác nhận bạn vào được console bằng trình duyệt của gian hàng đó, rồi
+nhờ trong cùng tác vụ làm lại bước đó.
 
-**I want the whole month-end set, not only the sales report**
-Say "this month's full report set" in the description. The transaction report, ad
-reports, returns and storage fees are then delivered per marketplace in their own
-folders, and the server checks the run against what this store's report list
-should contain: a gap comes back once to be fixed, and what still can't be had is
-stated in the result. If you only want one file, don't say "full set" — it won't
-be held to the whole list.
+**Tôi muốn cả bộ cuối tháng, không chỉ báo cáo doanh số**
+Nói "this month's full report set" trong mô tả. Báo cáo giao dịch, báo cáo
+quảng cáo, hoàn trả và phí lưu kho rồi được giao theo marketplace trong thư mục riêng
+của chúng, và server kiểm lần chạy đối chiếu với danh sách báo cáo gian hàng này
+lẽ ra phải có: chỗ thiếu được trả về một lần để sửa, và thứ vẫn không lấy được
+được nêu trong kết quả. Nếu bạn chỉ muốn một file, đừng nói "full set" — nó sẽ không
+bị giữ theo toàn bộ danh sách.

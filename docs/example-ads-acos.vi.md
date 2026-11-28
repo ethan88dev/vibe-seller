@@ -1,142 +1,142 @@
 ---
-description: "Example: one task in a store that reads the store's Amazon ads for the last 30 days, lists every targeting and search term above 30% ACOS with spend, orders and a proposal, and applies the ones you name in a reply — nothing changes until you do."
+description: "Ví dụ: một tác vụ trong gian hàng đọc quảng cáo Amazon của gian hàng 30 ngày qua, liệt kê mọi targeting và search term trên 30% ACOS kèm spend, orders và đề xuất, và áp dụng những hàng bạn nêu trong trả lời — không gì thay đổi cho đến khi bạn trả lời."
 ---
 
-# Analyse ad ACOS, get optimisation advice for anything above 30%, and apply it
+# Phân tích ACOS quảng cáo, nhận gợi ý tối ưu cho mọi thứ trên 30%, và áp dụng
 
-Create one task under a store and have it read that store's Amazon ads for the
-last 30 days: every targeting and search term above 30% ACOS goes into a table —
-spend, orders, current bid, what to do about it — and it then applies the rows
-you approve.
+Tạo một tác vụ dưới gian hàng và để nó đọc quảng cáo Amazon của gian hàng đó trong
+30 ngày qua: mọi targeting và search term trên 30% ACOS vào một bảng —
+spend, orders, bid hiện tại, xử lý thế nào — và rồi nó áp dụng những hàng
+bạn duyệt.
 
-**Saying "and apply it" in the description does not let it edit the account on
-the spot**: it shows you the list of changes first and stops. It touches the
-account only after you reply with which rows to run, and it runs exactly those.
+**Nói "và áp dụng" trong mô tả không cho phép nó sửa tài khoản ngay
+lập tức**: nó cho bạn xem danh sách thay đổi trước và dừng lại. Nó chỉ động vào
+tài khoản sau khi bạn trả lời hàng nào cần chạy, và nó chạy đúng những hàng đó.
 
-This is a one-off task: create it, and it runs once. Setup takes about 15
-minutes (not counting the Amazon ad authorization).
+Đây là tác vụ một lần: tạo nó, và nó chạy một lần. Cài đặt mất khoảng 15
+phút (không tính ủy quyền quảng cáo Amazon).
 
-## What you need first
+## Bạn cần gì trước
 
-- A store with its browser backend bound (see [Stores & Browsers](stores.md));
-- Optional but strongly recommended: this store's **Amazon Ads authorization**.
-  Reading the numbers over the API is far faster and steadier than having the AI
-  click through pages.
+- Một gian hàng đã liên kết browser backend (xem [Gian hàng & Trình duyệt](stores.md));
+- Tùy chọn nhưng rất nên: **ủy quyền Amazon Ads** của gian hàng này.
+  Đọc số liệu qua API nhanh và ổn định hơn nhiều so với để AI
+  nhấp qua các trang.
 
-## 1. (Optional) Authorize the Ads API for this store
+## 1. (Tùy chọn) Ủy quyền Ads API cho gian hàng này
 
-Open **Settings → Integrations → Vibe Seller Ads API**. The table lists every
-store, one row each; click **Authorize** next to this store and the link is
-copied to your clipboard.
+Mở **Cài đặt → Tích hợp → Vibe Seller Ads API**. Bảng liệt kê mọi
+gian hàng, một hàng mỗi cái; nhấp **Ủy quyền** cạnh gian hàng này và link được
+copy vào clipboard.
 
-![The Ads API panel: one row per store, Authorize next to the store](images/ads_panel_en.png)
+![Bảng Ads API: một hàng mỗi gian hàng, Ủy quyền cạnh gian hàng](images/ads_panel_en.png)
 
-Open that link in **this store's own browser** (its Ziniao window, or the Chrome
-it uses), sign in with that store's seller account and consent, then come back
-and click **Done authorizing**. The authorization belongs to the store, not to
-you, and only an admin can authorize or revoke it.
+Mở link đó trong **trình duyệt của chính gian hàng này** (cửa sổ Ziniao của nó, hoặc Chrome
+nó dùng), đăng nhập bằng tài khoản seller của gian hàng đó và consent, rồi quay lại
+và nhấp **Xong ủy quyền**. Ủy quyền thuộc về gian hàng, không phải
+bạn, và chỉ admin được ủy quyền hay thu hồi.
 
-It also runs without the authorization: the AI drives the store's browser into
-the ad console and reads it page by page — just slower. The measured comparison
-and how to authorize several marketplaces are in
-[Amazon Ads API setup](ads-api.md).
+Nó cũng chạy được không cần ủy quyền: AI điều khiển trình duyệt của gian hàng vào
+console quảng cáo và đọc từng trang — chỉ chậm hơn. So sánh đo lường
+và cách ủy quyền nhiều marketplace có trong
+[Cài đặt Amazon Ads API](ads-api.md).
 
-## 2. Create the task in the store
+## 2. Tạo tác vụ trong gian hàng
 
-**Tasks** in the sidebar → **select this store** on the left → **New Task**. The
-dialog is titled "New Task for {store}" — a store task acts on that one store, so
-there is no execution mode to pick.
+**Tác vụ** ở sidebar → **chọn gian hàng này** bên trái → **Tác vụ mới**.
+Dialog có tiêu đề "New Task for {store}" — tác vụ gian hàng tác động lên đúng một gian hàng đó, nên
+không có chế độ thực thi để chọn.
 
-**Title**: "Ad ACOS clean-up"
+**Tiêu đề**: "Dọn dẹp ACOS quảng cáo"
 
-**Description** (copy this block, and replace 30% with your own line):
+**Mô tả** (copy khối này, và thay 30% bằng ngưỡng của bạn):
 
 > Analyse this store's Amazon ads for the last 30 days and list every targeting
 > and search term with ACOS above 30%, with its spend, orders and why it is a
 > problem, then propose a fix (lower bid / add negative / pause) and apply it.
 
-![The New Task dialog: this store selected, description filled in](images/example-ads-task_en.png)
+![Dialog Tác vụ mới: gian hàng này đã chọn, mô tả đã điền](images/example-ads-task_en.png)
 
-Click **Create & Run** and the task starts right away. Store tasks default to
-**auto mode**: it plans and executes without a separate approval step (to see the
-plan first, flip the **Auto / Review** switch at the bottom of the task detail —
-see [Auto mode vs Review mode](using-tasks.md#auto-mode-vs-review-mode)).
+Nhấp **Tạo & Chạy** và tác vụ bắt đầu ngay. Tác vụ gian hàng mặc định
+**chế độ auto**: nó lên plan và thực thi không cần bước duyệt riêng (để xem
+plan trước, gạt công tắc **Auto / Review** ở đáy chi tiết tác vụ —
+xem [Chế độ Auto vs Review](using-tasks.md#auto-mode-vs-review-mode)).
 
-It starts by reading the store's ad data: over the API when the store is
-authorized, through the store's browser when it isn't. The analysis window is the
-last 30 days by default, and the window you write in the description wins.
+Nó bắt đầu bằng đọc dữ liệu quảng cáo của gian hàng: qua API khi gian hàng đã
+ủy quyền, qua trình duyệt của gian hàng khi chưa. Cửa sổ phân tích mặc định là
+30 ngày qua, và cửa sổ bạn viết trong mô tả được ưu tiên.
 
-## 3. Write the store's rules into its notes
+## 3. Viết quy tắc của gian hàng vào notes
 
-The 30% in the description governs this task only; what the store lives by for
-good goes in its `notes.md` — **Knowledge** → pick the store → `notes.md`. **This
-is your note to the AI**: every task on this store reads it before it starts and
-then follows it.
+30% trong mô tả chỉ điều khiển tác vụ này; thứ gian hàng sống theo lâu dài
+nằm trong `notes.md` của nó — **Knowledge** → chọn gian hàng → `notes.md`. **Đây
+là ghi chú của bạn cho AI**: mọi tác vụ trên gian hàng này đọc nó trước khi bắt đầu và
+rồi làm theo.
 
-Write anything, in plain language: which SKU is a new launch, what ACOS it takes
-before it needs touching, what not to do in the week before a big sale. The AI
-reads and applies it as part of its own judgement — there's no format to fit.
+Viết gì cũng được, bằng ngôn ngữ thường: SKU nào là sản phẩm mới ra mắt, ACOS bao nhiêu nó chịu
+trước khi cần can thiệp, không làm gì trong tuần trước big sale. AI
+đọc và áp dụng nó như một phần phán đoán của chính nó — không có format nào phải khớp.
 
-![The store's notes.md: one rule about a new launch, plus margin and acos_no_lower](images/example-ads-notes_en.png)
+![notes.md của gian hàng: một quy tắc về sản phẩm mới, cộng margin và acos_no_lower](images/example-ads-notes_en.png)
 
-The same file has a second use: a few `key: value` lines that override the
-built-in defaults the server checks per store. The two you'll use most:
+Cùng file này có công dụng thứ hai: vài dòng `key: value` ghi đè
+mặc định tích hợp mà server kiểm tra theo gian hàng. Hai key bạn dùng nhiều nhất:
 
-| Key | Default | What it governs |
+| Key | Mặc định | Nó điều khiển gì |
 |---|---|---|
-| `acos_no_lower` | 25 | don't propose bid cuts on rows whose ACOS is under this |
-| `margin` | 25 | your store's margin; the AI derives target ACOS and cut-off lines from it |
+| `acos_no_lower` | 25 | không đề xuất cắt bid trên hàng có ACOS dưới mức này |
+| `margin` | 25 | margin của gian hàng; AI suy ra ACOS mục tiêu và ngưỡng cắt từ nó |
 
-Those lines have to be in the store's **top-level `notes.md`**, one entry per
-line — a key buried in a sentence doesn't count. All keys and their rules:
-[Store notes and parameter overrides](knowledge.md#store-notes-and-parameter-overrides).
-Where the notes and this task's description disagree, the description wins.
+Những dòng đó phải nằm trong **`notes.md` cấp cao nhất** của gian hàng, một mục mỗi
+dòng — key chôn trong câu văn không được tính. Mọi key và quy tắc của chúng:
+[Store notes và ghi đè tham số](knowledge.md#store-notes-and-parameter-overrides).
+Chỗ nào notes và mô tả của tác vụ này bất đồng, mô tả thắng.
 
-## What you get when it finishes
+## Bạn nhận được gì khi nó xong
 
-The task holds a table sorted by ACOS first: every row with its spend, orders,
-current bid and one proposal, and under the table a line saying the ad account
-was not touched.
+Tác vụ chứa bảng sắp xếp theo ACOS trước: mỗi hàng kèm spend, orders,
+bid hiện tại và một đề xuất, và dưới bảng một dòng nói rằng tài khoản quảng cáo
+chưa bị động vào.
 
-![The ACOS table: rows over the line, spend, orders and the proposal for each](images/example-ads-result_en.png)
+![Bảng ACOS: các hàng vượt ngưỡng, spend, orders và đề xuất cho mỗi hàng](images/example-ads-result_en.png)
 
-That is where it waits for you. Type one line in the box below saying which rows
-to run, and it continues:
+Đó là chỗ nó chờ bạn. Gõ một dòng trong ô bên dưới nói rõ hàng nào
+cần chạy, và nó tiếp tục:
 
-![Reply in the task: which proposals to apply](images/example-ads-confirm_en.png)
+![Trả lời trong tác vụ: áp dụng đề xuất nào](images/example-ads-confirm_en.png)
 
-Only the rows your reply names get executed — "all of them", "the first 3 as
-proposed", "not the two pauses yet" all work. When it starts executing it
-**freezes** that approved list, then re-reads the console row by row; a change
-outside the list, or at a value the list doesn't say, is refused. Reply "nothing"
-and it just keeps the report.
+Chỉ những hàng trả lời của bạn nêu được thực thi — "tất cả", "3 cái đầu như
+đề xuất", "chưa pause 2 cái kia" đều được. Khi nó bắt đầu thực thi nó
+**đóng băng** danh sách đã duyệt đó, rồi đọc lại console từng hàng; thay đổi
+ngoài danh sách, hoặc ở giá trị danh sách không nói, bị từ chối. Trả lời "không gì cả"
+và nó chỉ giữ báo cáo.
 
-If it shows a choice card asking which ones to change, still answer in the
-message box — a pick on the card doesn't count as your go-ahead.
+Nếu nó hiện thẻ lựa chọn hỏi cái nào cần thay đổi, vẫn trả lời trong
+ô tin nhắn — chọn trên thẻ không được tính là sự đồng ý của bạn.
 
-## Questions this example gets
+## Câu hỏi ví dụ này hay gặp
 
-**Will it edit my ads on its own?**
-No. The analysis phase only produces the list; execution needs your reply in the
-task, naming the rows. After that it works through that exact list, and a change
-outside the list is refused.
+**Nó có tự sửa quảng cáo của tôi không?**
+Không. Giai đoạn phân tích chỉ tạo ra danh sách; thực thi cần trả lời của bạn trong
+tác vụ, nêu rõ các hàng. Sau đó nó làm qua đúng danh sách đó, và thay đổi
+ngoài danh sách bị từ chối.
 
-**What does one run cost?**
-Cost grows with the number of campaigns and search terms. A store with 20-plus
-campaigns and about 450 search terms, over the Ads API, came to roughly 0.45 USD
-for one run; a typical store with 10 campaigns or fewer works out to about
-0.20 USD. The same task without the API, driving the browser instead, costs
-several times more — see the [Measured comparison](ads-api.md#measured-comparison).
+**Một lần chạy tốn bao nhiêu?**
+Chi phí tăng theo số campaign và search term. Gian hàng hơn 20
+campaign và khoảng 450 search term, qua Ads API, khoảng 0,45 USD
+một lần chạy; gian hàng thông thường 10 campaign trở xuống khoảng
+0,20 USD. Cùng tác vụ không có API, điều khiển trình duyệt thay thế, tốn
+gấp vài lần — xem [So sánh đo lường](ads-api.md#measured-comparison).
 
-**Is the result kept?**
-The table and the data files stay in this task's working folder and download from
-the panel at the bottom of the task; conclusions worth keeping across tasks go
-into the store's knowledge. Ask "run the last 90 days too" and it continues in the
-same task — statuses and Continue vs Re-run are in
-[Continue, retry, stop, delete](using-tasks.md#continue-retry-stop-delete).
+**Kết quả có được giữ không?**
+Bảng và file dữ liệu nằm trong thư mục làm việc của tác vụ này và tải được
+từ bảng ở đáy tác vụ; kết luận đáng giữ xuyên tác vụ đi
+vào knowledge của gian hàng. Hỏi "chạy thêm 90 ngày qua nữa" và nó tiếp tục trong
+cùng tác vụ — trạng thái và Tiếp tục vs Chạy lại có trong
+[Tiếp tục, retry, dừng, xóa](using-tasks.md#continue-retry-stop-delete).
 
 ---
 
-Want it every week instead? Turn the same description into a schedule: **Tasks**
-in the sidebar → **Scheduled** → **New Schedule**, frequency every 1 weeks —
-see [Scheduled Tasks](schedules.md).
+Muốn nó chạy hàng tuần thay thế? Biến cùng mô tả thành lịch: **Tác vụ**
+ở sidebar → **Theo lịch** → **Lịch mới**, tần suất mỗi 1 tuần —
+xem [Tác vụ theo lịch](schedules.md).

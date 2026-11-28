@@ -1,27 +1,27 @@
 ---
-description: Login and accounts — setting up or recovering the login password, and why there's no vibe-seller command on Windows.
+description: Đăng nhập và tài khoản — cài đặt hoặc khôi phục mật khẩu đăng nhập, và tại sao không có lệnh vibe-seller trên Windows.
 ---
 
-# Login & Accounts
+# Đăng nhập & Tài khoản
 
-## How do I set up or recover the login password?
+## Cài đặt hoặc khôi phục mật khẩu đăng nhập thế nào?
 
-**There's no login by default.** A fresh install opens straight into the main UI. To make people
-log in first, set it up in **Settings → Account**:
+**Mặc định không có đăng nhập.** Cài mới mở thẳng vào giao diện chính. Để bắt người dùng
+đăng nhập trước, cài trong **Cài đặt → Tài khoản**:
 
-![Settings → Account: the Require Login switch, Change Password, and Edit in the user list](images/settings_account_login_en.png)
+![Cài đặt → Tài khoản: công tắc Require Login, Đổi mật khẩu, và Edit trong danh sách người dùng](images/settings_account_login_en.png)
 
-1. **Change the password first**: type a new one under **Change Password** and click **Change
-   Password**. While login is still off, you don't need the old one;
-2. **Then turn on Require Login**: from now on the web app asks for a login; the username is the
-   one under **My Profile**;
-3. **Accounts for colleagues**: **+ New User** in the **Users** list. If a colleague forgets their
-   password, an admin clicks **Edit** on that row, types a new password and saves.
+1. **Đổi mật khẩu trước**: gõ mật khẩu mới dưới **Đổi mật khẩu** và nhấp **Đổi
+   mật khẩu**. Khi đăng nhập còn tắt, bạn không cần mật khẩu cũ;
+2. **Rồi bật Yêu cầu đăng nhập**: từ giờ web app hỏi đăng nhập; username là
+   cái dưới **Hồ sơ của tôi**;
+3. **Tài khoản cho đồng nghiệp**: **+ Người dùng mới** trong danh sách **Người dùng**. Nếu đồng nghiệp quên
+   mật khẩu, admin nhấp **Edit** trên hàng đó, gõ mật khẩu mới và lưu.
 
-The factory account is `admin` / `admin`, valid only until the password is first changed; after
-that the old one stops working and can't be looked up.
+Tài khoản mặc định là `admin` / `admin`, chỉ có hiệu lực đến khi mật khẩu lần đầu bị đổi; sau
+đó mật khẩu cũ ngừng hoạt động và không tra lại được.
 
-**Locked out and forgot the password?** Recover it from a terminal on the machine running Vibe
+**Bị khóa ngoài và quên mật khẩu?** Khôi phục từ terminal trên máy chạy Vibe
 Seller:
 
 ```bash
@@ -30,34 +30,34 @@ vibe-seller reset-auth password
 vibe-seller reset-auth disable
 ```
 
-- `status`: whether login is on, which accounts can log in, whether the default still works;
-- `password`: reset the default admin's password — it prompts for the new one;
-- `disable`: emergency — turn the login page off, get in, then fix the password in **Settings → Account**.
+- `status`: đăng nhập có đang bật không, tài khoản nào đăng nhập được, mặc định còn dùng được không;
+- `password`: reset mật khẩu admin mặc định — nó hỏi mật khẩu mới;
+- `disable`: khẩn cấp — tắt trang đăng nhập, vào được, rồi sửa mật khẩu trong **Cài đặt → Tài khoản**.
 
-Changes apply immediately — no restart, running tasks unaffected. Another account: add
-`--user <name>`. With the login page off, anyone who can open the address gets in; fine on your own
-network, never expose it to the internet. Turn **Require Login** back on in **Settings → Account**
-afterwards, or run `vibe-seller reset-auth enable`.
+Thay đổi áp dụng ngay — không cần restart, tác vụ đang chạy không bị ảnh hưởng. Tài khoản khác: thêm
+`--user <name>`. Khi trang đăng nhập tắt, bất cứ ai mở được địa chỉ đều vào; ổn trong
+mạng riêng của bạn, đừng bao giờ expose ra internet. Bật lại **Yêu cầu đăng nhập** trong **Cài đặt → Tài khoản**
+sau đó, hoặc chạy `vibe-seller reset-auth enable`.
 
-A source install (cloned and run from the repo) has no `vibe-seller` command; use
-`scripts/reset_auth.sh` (`scripts\reset_auth.bat` on Windows) with the same arguments.
+Cài từ source (clone và chạy từ repo) không có lệnh `vibe-seller`; dùng
+`scripts/reset_auth.sh` (`scripts\reset_auth.bat` trên Windows) với cùng tham số.
 
-!!! note "Changing a password doesn't log anyone out"
-    Browsers that are already logged in stay in, for up to 24 hours. To force everyone back to the
-    login page: stop the server, delete `~/.vibe-seller/data/jwt_secret`, start it again. That file
-    also encrypts the Ziniao, mailbox and Ads API credentials you've saved, so they'll all need to be
-    entered again; to lock out one person, just change their password.
+!!! note "Đổi mật khẩu không đăng xuất ai"
+    Trình duyệt đã đăng nhập vẫn ở trong, tối đa 24 giờ. Để ép mọi người quay lại
+    trang đăng nhập: dừng server, xóa `~/.vibe-seller/data/jwt_secret`, khởi động lại. File đó
+    cũng mã hóa credential Ziniao, hộp thư và Ads API bạn đã lưu, nên tất cả sẽ cần
+    nhập lại; để khóa một người, chỉ cần đổi mật khẩu của họ.
 
-## Why is there no vibe-seller command on Windows?
+## Tại sao không có lệnh vibe-seller trên Windows?
 
-Because the native installer doesn't put it on your PATH — and on Windows **you don't need it**: the tray owns the server (right-click the icon → Restart server / Quit), it starts when you log in, and upgrades run from tray → Check for updates.
+Vì bộ cài native không đưa nó vào PATH — và trên Windows **bạn không cần nó**: tray quản lý server (chuột phải icon → Restart server / Quit), nó khởi động khi bạn đăng nhập, và nâng cấp chạy từ tray → Check for updates.
 
-If you do want the command line (for the `reset-auth` commands above, say), the executable is inside the install:
+Nếu bạn muốn dòng lệnh (cho các lệnh `reset-auth` trên chẳng hạn), executable nằm trong bản cài:
 
 ```powershell
 & "$env:LOCALAPPDATA\Programs\VibeSeller\.venv\Scripts\vibe-seller.exe" reset-auth status
 ```
 
-`vibe-seller start` / `stop` / `upgrade` live on that same file, but the installer handles autostart and upgrades on Windows, so you rarely reach for it.
+`vibe-seller start` / `stop` / `upgrade` nằm trên cùng file đó, nhưng bộ cài xử lý autostart và nâng cấp trên Windows, nên bạn hiếm khi cần đến nó.
 
-The `vibe-seller` command is the entry point for the macOS / Linux (and WSL2 Ubuntu) install, where `install.sh` puts it in `~/.local/bin`.
+Lệnh `vibe-seller` là entry point cho bản cài macOS / Linux (và WSL2 Ubuntu), nơi `install.sh` đặt nó vào `~/.local/bin`.

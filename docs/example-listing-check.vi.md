@@ -1,118 +1,118 @@
 ---
-description: "Example: one weekly trigger sweeps every store's listings — inactive and suppressed items, missing main images and missing required attributes, listed by SKU with the cause and a suggested action, then merged into one cross-store list."
+description: "Ví dụ: một trigger hàng tuần quét listing của mọi gian hàng — item inactive và suppressed, thiếu ảnh chính và thiếu thuộc tính bắt buộc, liệt kê theo SKU kèm nguyên nhân và hành động gợi ý, rồi gộp thành một danh sách xuyên-gian-hàng."
 ---
 
-# Sweep every store's listings once a week
+# Quét listing của mọi gian hàng mỗi tuần
 
-Every Tuesday at 10:00 Vibe Seller creates one task per store, goes into each
-store and walks its listings: inactive items, suppressed items, missing main
-images and missing required attributes, listed by SKU with the cause and a
-suggested action. When every store is done, it merges one cross-store list.
-**It only reports — no listing is changed**; which ones to fix is your call.
+Mỗi thứ Ba lúc 10:00 Vibe Seller tạo một tác vụ mỗi gian hàng, vào từng
+gian hàng và đi qua listing của nó: item inactive, item suppressed, thiếu ảnh
+chính và thiếu thuộc tính bắt buộc, liệt kê theo SKU kèm nguyên nhân và
+hành động gợi ý. Khi mọi gian hàng xong, nó gộp một danh sách xuyên-gian-hàng.
+**Nó chỉ báo cáo — không listing nào bị thay đổi**; sửa cái nào là do bạn quyết.
 
-Setup takes about 5 minutes; after that it runs weekly by itself.
+Cài đặt mất khoảng 5 phút; sau đó nó tự chạy hàng tuần.
 
-## What you need first
+## Bạn cần gì trước
 
-- Every store's browser backend bound and able to sign in to the seller console
-  (see [Stores & Browsers](stores.md)): the sweep has to get into the store to
-  read listing status, so a store it can't sign in to will fail;
-- Optional: a group bot, so results land in the group (see
-  [Chat bots](chat-bots.md) — the same one the
-  [mailbox example](example-email-wecom.md) uses).
+- Browser backend của mọi gian hàng đã liên kết và đăng nhập được seller console
+  (xem [Gian hàng & Trình duyệt](stores.md)): việc quét phải vào được gian hàng để
+  đọc trạng thái listing, nên gian hàng không đăng nhập được sẽ lỗi;
+- Tùy chọn: một group bot, để kết quả vào nhóm (xem
+  [Chat bot](chat-bots.md) — cùng con bot mà
+  [ví dụ hộp thư](example-email-wecom.md) dùng).
 
-If every store logs in to the same marketplace portal, tick **Run stores one at
-a time** when you create the schedule (step 2 below).
+Nếu mọi gian hàng đăng nhập cùng một marketplace portal, tick **Chạy gian hàng lần
+lượt** khi bạn tạo lịch (bước 2 bên dưới).
 
-## 1. Create the schedule
+## 1. Tạo lịch
 
-On the **Tasks** page in the sidebar, select **All Stores** on the left, switch
-to the **Scheduled** sub-tab and click **New Schedule**.
+Trên trang **Tác vụ** ở sidebar, chọn **Tất cả gian hàng** bên trái, chuyển
+sang tab con **Theo lịch** và nhấp **Lịch mới**.
 
-**Title**: "Weekly listing health check"
+**Tiêu đề**: "Kiểm tra sức khỏe listing hàng tuần"
 
-**Description** (copy this block, and replace the group name with yours):
+**Mô tả** (copy khối này, và thay tên nhóm bằng của bạn):
 
 > Check every listing in this store for items that are inactive or suppressed,
 > or that are missing a main image or required attributes. List them by SKU with
 > the cause and a suggested action, and send the result to the "Ops group" bot.
 
-Leave "this store" as it is in the description: each task Fan out creates is bound
-to one store, so that's the store the AI reads.
+Để nguyên "this store" trong mô tả: mỗi tác vụ Fan out tạo ra được gắn
+với một gian hàng, nên đó là gian hàng AI sẽ đọc.
 
-**Frequency**: every 1 weeks, **Day of Week** "Tuesday", **At time** 10:00;
-**Timezone** your own zone — the schedule fires in that zone.
+**Tần suất**: mỗi 1 tuần, **Ngày trong tuần** "Thứ Ba", **Vào lúc** 10:00;
+**Múi giờ** múi của bạn — lịch chạy theo múi đó.
 
-**Mode**: choose **Fan out (one task per store)**.
+**Chế độ**: chọn **Fan out (một tác vụ mỗi gian hàng)**.
 
-![The New Schedule form: every 1 week Tuesday 10:00, mode set to Fan out](images/example-listing-schedule_en.png)
+![Form Lịch mới: mỗi 1 tuần thứ Ba 10:00, chế độ Fan out](images/example-listing-schedule_en.png)
 
-Click **Create**. Every fire runs your instructions directly; to approve a plan
-first, tick **Let me review the plan before it runs** — see
-[Review the plan first](schedules.md#review-the-plan-first-optional).
+Nhấp **Tạo**. Mỗi lần chạy thực hiện chỉ dẫn của bạn trực tiếp; để duyệt plan
+trước, tick **Cho tôi duyệt plan trước khi chạy** — xem
+[Duyệt plan trước](schedules.md#review-the-plan-first-optional).
 
-## 2. Tick "Run stores one at a time" when every store logs in to the same portal
+## 2. Tick "Chạy gian hàng lần lượt" khi mọi gian hàng đăng nhập cùng portal
 
-**Fan out** runs the batch's stores in parallel by default. When every store has
-to sign in to the same platform, parallel runs push the browser profiles on one
-machine against each other — tick **Run stores one at a time** and each store
-finishes before the next starts, and a store that fails in the middle doesn't
-stop the ones after it. The screenshot above doesn't have it ticked: when each
-store has its own separate browser, parallel runs don't push each other out and
-you can leave it alone.
+**Fan out** mặc định chạy các gian hàng của batch song song. Khi mọi gian hàng
+phải đăng nhập cùng một nền tảng, chạy song song đẩy các browser profile trên một
+máy đá nhau — tick **Chạy gian hàng lần lượt** và mỗi gian hàng
+xong trước khi gian hàng tiếp theo bắt đầu, và gian hàng lỗi giữa chừng không
+chặn những gian hàng sau nó. Ảnh chụp trên không tick: khi mỗi
+gian hàng có trình duyệt riêng, chạy song song không đẩy nhau ra và
+bạn có thể bỏ qua.
 
-The full comparison of scopes and modes:
-[Two scopes and the execution modes](schedules.md#two-scopes-and-the-execution-modes).
+So sánh đầy đủ các scope và chế độ:
+[Hai scope và các chế độ thực thi](schedules.md#two-scopes-and-the-execution-modes).
 
-## 3. You don't have to arrange the cross-store list
+## 3. Bạn không cần tự sắp xếp danh sách xuyên-gian-hàng
 
-Merging the stores at the end is something the AI plans for itself: it registers a
-**finalize step** for this schedule, shown in the plan panel as "**Finalize step
-(registered by the agent)**" with the text it intends to merge by. When the time
-comes, the system adds one more task — it takes no store browser — that combines
-the stores' results into the overall report. No action on your side.
+Việc gộp các gian hàng cuối cùng là thứ AI tự lên kế hoạch: nó đăng ký một
+**finalize step** cho lịch này, hiện trong bảng plan là "**Finalize step
+(do agent đăng ký)**" với nội dung nó định gộp. Khi đến lúc,
+hệ thống thêm một tác vụ nữa — không cần trình duyệt gian hàng — để gộp
+kết quả các gian hàng thành báo cáo tổng. Không cần hành động gì từ bạn.
 
-![The schedule detail: plan Ready, the finalize step registered by the agent, runs grouped by store](images/example-listing-runs_en.png)
+![Chi tiết lịch: plan Ready, finalize step do agent đăng ký, các lần chạy nhóm theo gian hàng](images/example-listing-runs_en.png)
 
-Runs are grouped by store: one entry per store, and the merge task sits in the
-**System** group because it isn't bound to any store.
+Các lần chạy được nhóm theo gian hàng: một mục mỗi gian hàng, và tác vụ gộp nằm trong
+nhóm **System** vì nó không gắn với gian hàng nào.
 
-## What you get after it runs
+## Bạn nhận được gì sau khi chạy
 
-Each store's result is a list of problems by SKU, with the cause and the action:
+Kết quả mỗi gian hàng là danh sách vấn đề theo SKU, kèm nguyên nhân và hành động:
 
-![One store's result: 38 listings checked, 3 problems, causes and actions, nothing changed](images/example-listing-result_en.png)
+![Kết quả một gian hàng: 38 listing đã kiểm tra, 3 vấn đề, nguyên nhân và hành động, không gì bị thay đổi](images/example-listing-result_en.png)
 
-The description asks for a group message, so each store posts its own result when
-it finishes. The merged cross-store list is in the merge task's result — open the
-**System** group to read it.
+Mô tả yêu cầu gửi tin nhắn nhóm, nên mỗi gian hàng đăng kết quả của nó khi
+xong. Danh sách xuyên-gian-hàng đã gộp nằm trong kết quả của tác vụ gộp — mở
+nhóm **System** để đọc.
 
-To look at one store more closely, or to have it explain one listing's cause, ask
-in **that store's task**: same task, same working directory, the data it already
-read is still there.
+Để xem kỹ hơn một gian hàng, hoặc nhờ nó giải thích nguyên nhân của một listing, hỏi
+trong **tác vụ của gian hàng đó**: cùng tác vụ, cùng thư mục làm việc, dữ liệu nó đã
+đọc vẫn còn đó.
 
-## Questions this example gets
+## Câu hỏi ví dụ này hay gặp
 
-**Will it fix a listing on its own?**
-No. The description asks it to find problems and list suggested actions, so it
-reports. Which listing to change is something you say in that store's task — the
-edit is a separate step.
+**Nó có tự sửa listing không?**
+Không. Mô tả yêu cầu nó tìm vấn đề và liệt kê hành động gợi ý, nên nó
+báo cáo. Sửa listing nào là việc bạn nói trong tác vụ của gian hàng đó — việc
+sửa là một bước riêng.
 
-**One store failed. What happens to the rest?**
-The other stores are unaffected. Once the whole batch has finished — completed or
-failed — the merge task still fires: every store reaches it with its own status
-and result, so the failed one is simply reported as not having produced anything.
-Open the failed record and see where it stopped
-— usually it couldn't sign in to the console (the browser profile lost its
-session). Open that store's browser from the web UI, confirm you can get in, then
-**Re-run** that record.
+**Một gian hàng lỗi. Các gian hàng còn lại sao?**
+Các gian hàng khác không bị ảnh hưởng. Khi cả batch đã xong — hoàn thành hay
+lỗi — tác vụ gộp vẫn chạy: mọi gian hàng đến nó với trạng thái
+và kết quả riêng, nên gian hàng lỗi đơn giản được báo cáo là không tạo ra gì.
+Mở bản ghi lỗi và xem nó dừng ở đâu
+— thường là không đăng nhập được console (browser profile mất
+session). Mở trình duyệt của gian hàng đó từ web UI, xác nhận bạn vào được, rồi
+**Chạy lại** bản ghi đó.
 
-**Can it check only some of the stores?**
-Not today: **Fan out** creates a task for **every** store on this server, with no
-exceptions. If it's always the same few stores you care about, create a store
-schedule under each of those stores instead.
+**Có chỉ kiểm tra một số gian hàng được không?**
+Hiện chưa: **Fan out** tạo tác vụ cho **mọi** gian hàng trên server này, không
+ngoại lệ. Nếu bạn luôn chỉ quan tâm vài gian hàng cố định, hãy tạo lịch
+riêng dưới từng gian hàng đó thay thế.
 
-**How long and how much with many stores?**
-Both grow with the number of stores. Fire it once with **Run Now**, watch how long
-each store actually takes and what the **Usage** strip at the bottom of the task
-says it cost, and only then decide whether weekly is right.
+**Nhiều gian hàng thì mất bao lâu và tốn bao nhiêu?**
+Cả hai tăng theo số gian hàng. Chạy thử một lần bằng **Chạy ngay**, xem mỗi
+gian hàng thực tế mất bao lâu và dải **Usage** dưới đáy tác vụ
+báo tốn bao nhiêu, rồi mới quyết định hàng tuần có hợp lý không.
