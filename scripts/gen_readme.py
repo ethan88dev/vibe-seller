@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Generate the GitHub READMEs from the docs-site homepage sources.
 
-``docs/`` is the single source of truth: ``docs/index.md`` is the Chinese
-homepage (and the source of ``README.md``), ``docs/index.en.md`` is the
-English homepage (source of ``README_en.md``).  The MkDocs site builds
+``docs/`` is the single source of truth: ``docs/index.vi.md`` is the
+Vietnamese homepage (and the source of ``README.md``),
+``docs/index.en.md`` is the English homepage (source of ``README_en.md``).  The MkDocs site builds
 directly from the index files; this script writes the READMEs from them
 so nobody edits the READMEs by hand.
 
@@ -73,9 +73,8 @@ _ui_chips = importlib.import_module('docs_ui_chips')
 
 # locale -> (source page, generated README)
 PAIRS = {
-    'zh': ('index.md', 'README.md'),
+    'vi': ('index.vi.md', 'README.md'),
     'en': ('index.en.md', 'README_en.md'),
-    'vi': ('index.vi.md', 'README_vi.md'),
 }
 
 # Site-only content: a full line that is a markdown link to a video file.
@@ -154,7 +153,7 @@ def generate(text: str, source_name: str, locale: str) -> str:
         if suffix_locale:
             prefix = f'{suffix_locale}/'
         elif locale in ('en', 'vi'):
-            prefix = 'en/'
+            prefix = f'{locale}/'
         else:
             prefix = ''
         path = '' if stem == 'index' else f'{stem}/'
