@@ -1,167 +1,166 @@
 ---
-description: "Scheduled tasks: frequency and timezone choices, store schedules vs All-Stores schedules (Fan out / Single), optional plan review, pause and Run-now, run history, and cross-run memory."
+description: "Tác vụ lên lịch: tần suất và múi giờ, lịch trình gian hàng vs lịch trình Tất cả gian hàng (Fan out / Single), duyệt kế hoạch tùy chọn, tạm dừng và Chạy ngay, lịch sử chạy, và bộ nhớ giữa các lần chạy."
 ---
 
-# Scheduled Tasks
+# Tác vụ lên lịch
 
-A scheduled task is "create a task automatically when the time comes": you write
-a recurring job (daily report export, weekly ad check, hourly inbox sweep) once,
-pick a timetable, and it fires on its own from then on.
+Tác vụ lên lịch là "tự động tạo tác vụ khi đến giờ": bạn viết
+một công việc lặp lại (xuất báo cáo hàng ngày, kiểm tra quảng cáo hàng tuần, quét hộp thư mỗi giờ) một lần,
+chọn thời gian biểu, và nó tự kích hoạt từ đó.
 
-## Creating a schedule
+## Tạo lịch trình
 
-The **Tasks** page in the sidebar has two sub-tabs, **Tasks** and **Scheduled**;
-on the Scheduled tab, click **New Schedule**. As with one-off tasks, **where you
-create it decides its scope** — [Tasks](using-tasks.md) explains the two scopes:
+Trang **Tác vụ** trong thanh bên có hai tab phụ, **Tác vụ** và **Lên lịch**;
+ở tab Lên lịch, nhấp **Lịch trình mới**. Như tác vụ một lần, **nơi bạn
+tạo quyết định phạm vi của nó** — [Tác vụ](using-tasks.md) giải thích hai phạm vi:
 
-- Created **with a store selected** — the modal is titled "New Schedule for
-  {store}"; each fire creates one task for that store, using that store's
-  browser and memory;
-- Created **with no store selected** (All Stores scope) — you get an extra
-  **Mode** choice, covered in the next section.
+- Tạo **khi đang chọn một gian hàng** — hộp thoại có tiêu đề "Lịch trình mới cho
+  {store}"; mỗi lần kích hoạt tạo một tác vụ cho gian hàng đó, dùng
+  trình duyệt và bộ nhớ của gian hàng đó;
+- Tạo **khi không chọn gian hàng nào** (phạm vi Tất cả gian hàng) — bạn có thêm
+  lựa chọn **Chế độ**, trình bày ở phần tiếp theo.
 
-Write what the AI should do on each recurring basis (the subtitle asks "What
-should the AI do on a recurring basis?" — phrase it like a [task
-description](using-tasks.md#creating-a-task)), pick the frequency and time,
-submit.
+Viết việc AI cần làm mỗi lần định kỳ (phụ đề hỏi "AI cần làm gì định kỳ?" — diễn đạt như một
+[mô tả tác vụ](using-tasks.md#creating-a-task)), chọn tần suất và giờ,
+gửi.
 
-![The New Schedule form: frequency, at-time, timezone, and — in the All Stores scope — the execution mode with "Run stores one at a time"](images/schedules-app-new-modal_en.png)
+![Form lịch trình mới: tần suất, giờ chạy, múi giờ, và — trong phạm vi Tất cả gian hàng — chế độ thực thi với "Chạy các gian hàng lần lượt"](images/schedules-app-new-modal_en.png)
 
-## Two scopes and the execution modes
+## Hai phạm vi và các chế độ thực thi
 
-| | Store schedule | All Stores · **Fan out** | All Stores · **Single** |
+| | Lịch trình gian hàng | Tất cả gian hàng · **Fan out** | Tất cả gian hàng · **Single** |
 |---|---|---|---|
-| Per fire | **1 task** for that store | **one task per store**, fired in parallel | exactly **1 task**, bound to no store |
-| Browser | That store's Ziniao / Chrome profile | Each store task uses its own store's browser | The generic web browser (public pages, email, chat messages); store-backend work is split into sub-tasks by the agent |
-| Good for | One shop's reports or ad patrols | Every store doing the same job: weekly ad audit, listing patrol | Work that spans or sits outside stores: a shared mailbox, cross-store summaries |
+| Mỗi lần kích hoạt | **1 tác vụ** cho gian hàng đó | **một tác vụ mỗi gian hàng**, chạy song song | đúng **1 tác vụ**, không gắn gian hàng nào |
+| Trình duyệt | Ziniao / Chrome profile của gian hàng đó | Mỗi tác vụ gian hàng dùng trình duyệt của gian hàng nó | Trình duyệt web chung (trang công khai, email, tin nhắn chat); việc trong backend gian hàng được agent chia thành tác vụ con |
+| Phù hợp cho | Báo cáo hoặc tuần tra quảng cáo của một shop | Mọi gian hàng làm cùng một việc: audit quảng cáo hàng tuần, tuần tra listing | Việc trải dài hoặc nằm ngoài các gian hàng: hộp thư chung, tổng hợp liên gian hàng |
 
-Fan-out schedules have two optional behaviors:
+Lịch trình fan-out có hai hành vi tùy chọn:
 
-- **Run stores one at a time** — the batch's store tasks line up and run one
-  after another instead of sharing browsers at the same moment. Use it when
-  every store logs into the same marketplace portal: on one machine the Ziniao
-  profiles crowd into one client, and two stores driving the same portal at
-  once starve each other. Unchecked, the stores run in parallel. One store
-  failing does not block the rest of the line;
-- **Finalize step** — when the job needs a single cross-store summary after
-  every store finishes, the AI registers it while authoring the plan (the plan
-  panel then shows "Finalize step (registered by the agent)"). Once the whole
-  batch is done, the system automatically runs one extra store-less task that
-  receives every store's results and merges them into the overall report.
-  Nothing for you to do — just read it in the run history.
+- **Chạy các gian hàng lần lượt** — các tác vụ gian hàng của đợt xếp hàng và chạy
+  lần lượt thay vì dùng chung trình duyệt cùng một lúc. Dùng khi
+  mọi gian hàng đăng nhập cùng một cổng marketplace: trên một máy các Ziniao
+  profile chen chúc trong một client, và hai gian hàng điều khiển cùng cổng một lúc
+  sẽ làm nhau chậm lại. Không tick thì các gian hàng chạy song song. Một gian hàng
+  thất bại không chặn phần còn lại của hàng;
+- **Bước tổng hợp** — khi công việc cần một bản tóm tắt liên gian hàng duy nhất sau
+  khi mọi gian hàng xong, AI đăng ký nó trong lúc viết kế hoạch (bảng kế hoạch
+  khi đó hiện "Bước tổng hợp (được agent đăng ký)"). Khi cả đợt xong,
+  hệ thống tự chạy một tác vụ không-gian-hàng bổ sung nhận
+  kết quả của mọi gian hàng và hợp nhất thành báo cáo tổng.
+  Bạn không cần làm gì — chỉ đọc nó trong lịch sử chạy.
 
-![A fan-out schedule with serial runs: the plan panel shows "stores run one at a time" and the finalize step; runs are grouped per store](images/schedules-app-fanout-serial_en.png)
+![Lịch trình fan-out chạy tuần tự: bảng kế hoạch hiện "các gian hàng chạy lần lượt" và bước tổng hợp; các lần chạy gom theo gian hàng](images/schedules-app-fanout-serial_en.png)
 
-## Review the plan first (optional)
+## Duyệt kế hoạch trước (tùy chọn)
 
-A new schedule is **automatic** by default: when it's due, it runs your
-instructions directly — nothing to confirm.
+Lịch trình mới mặc định là **tự động**: đến giờ, nó chạy trực tiếp
+chỉ dẫn của bạn — không cần xác nhận gì.
 
-If you'd like to see how the AI plans to do it first, tick **Let me review the
-plan before it runs** when you create it:
+Nếu bạn muốn xem AI định làm thế nào trước, tick **Cho tôi duyệt
+kế hoạch trước khi chạy** khi tạo:
 
-- Right after creation the AI writes a plan (status **Planning**); when it's
-  done the status becomes **Needs your approval**, and a bar appears at the
-  **very top** of the app: "N scheduled tasks have a plan waiting for your
-  approval → Review". Click it to open the plan.
-- Press **Approve** and the status becomes **Ready**; every later run follows
-  that plan without re-planning. Not right? Press **Request changes**, say what
-  to change, and the AI writes a new version for you to approve.
-- **Approval never expires**: the plan waits for you as long as it takes.
-  Until you approve, the schedule runs nothing.
-- To adjust a plan that's already in use, also press **Request changes** — the
-  **approved plan keeps running** until you approve the new one.
-- **Editing the schedule description** drops the old plan; the AI writes a new
-  one for your approval, and the schedule doesn't run until you approve it.
-  Changing the title, frequency or timezone doesn't affect the plan.
-- If writing the plan fails, the status shows **Plan failed** with the reason;
-  press **Try again**.
+- Ngay sau khi tạo, AI viết kế hoạch (trạng thái **Đang lập kế hoạch**); khi xong
+  trạng thái thành **Cần bạn duyệt**, và một thanh xuất hiện ở
+  **trên cùng** của ứng dụng: "N tác vụ lên lịch có kế hoạch đang chờ bạn
+  duyệt → Xem xét". Nhấp vào để mở kế hoạch.
+- Nhấn **Duyệt** và trạng thái thành **Sẵn sàng**; mọi lần chạy sau đi theo
+  kế hoạch đó mà không lập lại. Chưa đúng? Nhấn **Yêu cầu thay đổi**, nói cần
+  đổi gì, và AI viết phiên bản mới để bạn duyệt.
+- **Việc duyệt không bao giờ hết hạn**: kế hoạch chờ bạn bao lâu cũng được.
+  Cho đến khi bạn duyệt, lịch trình không chạy gì.
+- Để điều chỉnh kế hoạch đang dùng, cũng nhấn **Yêu cầu thay đổi** —
+  **kế hoạch đã duyệt vẫn tiếp tục chạy** cho đến khi bạn duyệt kế hoạch mới.
+- **Sửa mô tả lịch trình** sẽ hủy kế hoạch cũ; AI viết kế hoạch mới
+  để bạn duyệt, và lịch trình không chạy cho đến khi bạn duyệt.
+  Đổi tiêu đề, tần suất hay múi giờ không ảnh hưởng kế hoạch.
+- Nếu viết kế hoạch thất bại, trạng thái hiện **Kế hoạch thất bại** kèm lý do;
+  nhấn **Thử lại**.
 
-You can switch review on or off any time under **Edit**: switched on, it needs
-an approved plan before it runs again; switched off, the plan is dropped and it
-runs your instructions directly.
+Bạn có thể bật/tắt duyệt bất cứ lúc nào trong **Sửa**: bật thì nó cần
+kế hoạch được duyệt trước khi chạy lại; tắt thì kế hoạch bị hủy và nó
+chạy trực tiếp chỉ dẫn của bạn.
 
-## Frequency and timezone
+## Tần suất và múi giờ
 
-Frequencies are "every N minutes / hours / days", or a weekly (pick the
-weekday) or monthly (pick the day of month) cycle; day/week/month runs also
-take an **At time** (hour and minute). A one-day interval displays as "Daily
-HH:MM" in the list.
+Tần suất là "mỗi N phút / giờ / ngày", hoặc chu kỳ hàng tuần (chọn
+thứ) hoặc hàng tháng (chọn ngày trong tháng); các lần chạy ngày/tuần/tháng cũng
+có **Vào lúc** (giờ và phút). Khoảng một ngày hiển thị là "Hàng ngày
+HH:MM" trong danh sách.
 
-Each schedule carries its own **timezone** — "the time it fires" is computed in
-that zone, independent of the server or where you are. New schedules start from
-your browser's timezone; the global default is set in **Settings → General →
-Schedule Defaults → Default Schedule Timezone**.
+Mỗi lịch trình mang **múi giờ** riêng — "giờ nó kích hoạt" được tính trong
+múi đó, độc lập với server hay vị trí của bạn. Lịch trình mới lấy
+múi giờ trình duyệt của bạn; mặc định toàn cục đặt trong **Cài đặt → Chung →
+Mặc định lịch trình → Múi giờ lịch trình mặc định**.
 
-## Defaults
+## Mặc định
 
-**Settings → General → Schedule Defaults** controls two things: the default
-timezone above, and **Default Mode** — whether a new *All Stores* schedule
-starts with **Fan out (one task per store)** or **Single (one task)**
-pre-selected. (The default Auto/Review choice for one-off tasks lives next door
-under **Task Defaults → Default Execution Mode**.)
+**Cài đặt → Chung → Mặc định lịch trình** điều khiển hai thứ: múi giờ
+mặc định ở trên, và **Chế độ mặc định** — lịch trình *Tất cả gian hàng* mới
+bắt đầu với **Một tác vụ mỗi gian hàng** hay **Đơn (một tác vụ)** được
+chọn sẵn. (Lựa chọn Tự động/Duyệt mặc định cho tác vụ một lần nằm ngay bên cạnh
+trong **Mặc định tác vụ → Chế độ thực thi mặc định**.)
 
-## Pause, resume, Run Now
+## Tạm dừng, tiếp tục, Chạy ngay
 
-The schedule detail page has **Pause / Resume** and **Run Now**:
+Trang chi tiết lịch trình có **Tạm dừng / Tiếp tục** và **Chạy ngay**:
 
-- Run Now fires once regardless of whether the schedule is paused — for a
-  manual pass before a vacation, or a trial run right after you approve a plan.
-  A schedule with plan review needs an approved plan first (otherwise the
-  button is disabled);
-- While one of this schedule's runs is still in progress, Run Now is disabled
-  with the tooltip "A task is already running";
-- **Runs** lists the tasks each fire created (the planning task is excluded);
-  All-Stores runs are grouped by store. Open any run for the normal task detail
-  — follow it up or retry it there. The next fire time is shown as **Next Run**.
+- Chạy ngay kích hoạt một lần bất kể lịch trình có đang tạm dừng không — cho
+  một lượt thủ công trước kỳ nghỉ, hoặc chạy thử ngay sau khi bạn duyệt kế hoạch.
+  Lịch trình có duyệt kế hoạch cần kế hoạch đã duyệt trước (nếu không
+  nút bị vô hiệu);
+- Khi một lần chạy của lịch trình này vẫn đang diễn ra, Chạy ngay bị vô hiệu
+  với tooltip "Đã có một tác vụ đang chạy";
+- **Các lần chạy** liệt kê các tác vụ mỗi lần kích hoạt đã tạo (tác vụ lập kế hoạch không tính);
+  các lần chạy Tất cả gian hàng gom theo gian hàng. Mở bất kỳ lần chạy nào để xem chi tiết tác vụ
+  thường — nhắn tiếp hoặc thử lại ở đó. Giờ kích hoạt tiếp theo hiện ở **Lần chạy tiếp theo**.
 
 ## AI profile
 
-Schedules created in the web app **follow your default AI profile**: each fire
-takes whatever your current default profile is at that moment. Switch your
-default from model A to model B and every unpinned schedule uses B from the
-next fire — no per-schedule edits.
+Lịch trình tạo trong web app **theo AI profile mặc định của bạn**: mỗi lần kích hoạt
+lấy profile mặc định hiện tại của bạn tại thời điểm đó. Đổi
+mặc định từ model A sang model B và mọi lịch trình không ghim dùng B từ
+lần kích hoạt tiếp theo — không cần sửa từng lịch trình.
 
-Schedules created by external agents (over MCP) can **pin** a specific profile;
-pinned schedules ignore your default. The toggle in Settings → AI profiles,
-**"Sync scheduled tasks when changing the default profile"** (off by default),
-exists for those: when on, changing the default also re-points your pinned
-schedules to the new default.
+Lịch trình do agent bên ngoài tạo (qua MCP) có thể **ghim** một profile cụ thể;
+lịch trình đã ghim bỏ qua mặc định của bạn. Công tắc trong Cài đặt → AI profiles,
+**"Đồng bộ tác vụ lên lịch khi đổi profile mặc định"** (mặc định tắt),
+dành cho chúng: khi bật, đổi mặc định cũng chuyển các lịch trình đã ghim
+sang mặc định mới.
 
-## Memory across runs
+## Bộ nhớ giữa các lần chạy
 
-Successive fires of one schedule don't start from amnesia: the agent keeps
-cursors between runs — "last email read", "last order processed", "last report
-date" — so each run handles only what's new. Nothing to configure; the agent
-maintains this per task type on its own.
+Các lần kích hoạt liên tiếp của một lịch trình không bắt đầu trong trạng thái mất trí: agent giữ
+con trỏ giữa các lần chạy — "email cuối đã đọc", "đơn hàng cuối đã xử lý", "ngày báo cáo
+cuối" — nên mỗi lần chạy chỉ xử lý phần mới. Không cần cấu hình; agent
+tự duy trì điều này theo từng loại tác vụ.
 
-## Common recipes
+## Các công thức thường dùng
 
-| What you want | How to set it up |
+| Bạn muốn | Cách thiết lập |
 |---|---|
-| Export yesterday's sales report for this shop at 9:00 every morning | Schedule under the store, every 1 day at 09:00 |
-| A weekly ad audit of every store, plus one merged summary | No store, **Fan out** + **Run stores one at a time**; the finalize step gets registered by the AI in the plan |
-| Sweep the shared inbox hourly: reply where due, file what matters | No store, **Single**, every 1 hour |
+| Xuất báo cáo doanh số hôm qua của shop này lúc 9:00 mỗi sáng | Lịch trình dưới gian hàng, mỗi 1 ngày lúc 09:00 |
+| Audit quảng cáo hàng tuần cho mọi gian hàng, cộng một bản tóm tắt gộp | Không gian hàng, **Fan out** + **Chạy các gian hàng lần lượt**; bước tổng hợp được AI đăng ký trong kế hoạch |
+| Quét hộp thư chung mỗi giờ: trả lời khi cần, lưu lại điều quan trọng | Không gian hàng, **Single**, mỗi 1 giờ |
 
-## Limits and gotchas
+## Giới hạn và lưu ý
 
-- **Mode and store binding are fixed at creation.** You can't convert a store
-  schedule into an All-Stores one later — delete it and create it again;
-- A **Fan out** schedule creates a task for **every store on this server** per
-  fire — with many stores, mind concurrency and token spend;
-- A schedule with plan review but no approved plan yet skips its fires and
-  refuses Run Now;
-- **A fired run never waits for an answer.** Nobody is at the screen when a
-  schedule fires, so the AI is not allowed to stop and ask: it picks the
-  option it would recommend (the safest one when unsure), or skips a step it
-  can't do safely, and lists every question it would have asked under
-  "Open questions" in its result — the run then completes, it does not sit in
-  **Waiting** for your reply. Put decisions you want made a certain way
-  into the schedule's prompt. (With plan review on, the AI writing the plan
-  may still ask — you are reviewing it then.)
-- If a fired task is stuck in **Waiting** for your answer when the next fire
-  arrives, the scheduler cancels the stale waiting run rather than blocking
-  the timetable — the new fire proceeds normally.
-- If the computer is asleep or off, or Vibe Seller isn't running, when a fire
-  comes due, that fire is skipped and not made up later. To keep overnight
-  schedules reliable, see [Keep It Running 24/7](always-on.md).
+- **Chế độ và liên kết gian hàng cố định khi tạo.** Bạn không thể chuyển lịch trình
+  gian hàng thành Tất cả gian hàng sau này — xóa và tạo lại;
+- Lịch trình **Fan out** tạo một tác vụ cho **mọi gian hàng trên server này** mỗi lần
+  kích hoạt — với nhiều gian hàng, hãy để ý đồng thời và chi phí token;
+- Lịch trình có duyệt kế hoạch nhưng chưa có kế hoạch được duyệt sẽ bỏ qua các lần
+  kích hoạt và từ chối Chạy ngay;
+- **Một lần chạy đã kích hoạt không bao giờ chờ câu trả lời.** Không ai ở trước màn hình khi
+  lịch trình kích hoạt, nên AI không được phép dừng lại hỏi: nó chọn
+  lựa chọn nó khuyến nghị (an toàn nhất khi không chắc), hoặc bỏ qua bước
+  không thể làm an toàn, và liệt kê mọi câu hỏi lẽ ra nó hỏi trong
+  "Câu hỏi mở" ở kết quả — lần chạy rồi hoàn thành, không nằm ở
+  **Đang chờ** chờ bạn trả lời. Hãy đưa các quyết định bạn muốn theo cách nhất định
+  vào prompt của lịch trình. (Với duyệt kế hoạch bật, AI viết kế hoạch
+  vẫn có thể hỏi — vì lúc đó bạn đang xem xét nó.)
+- Nếu tác vụ đã kích hoạt bị kẹt ở **Đang chờ** câu trả lời của bạn khi lần kích hoạt
+  tiếp theo đến, bộ lập lịch hủy lần chờ cũ thay vì chặn
+  thời gian biểu — lần kích hoạt mới diễn ra bình thường.
+- Nếu máy tính đang sleep hoặc tắt, hoặc Vibe Seller không chạy, khi đến giờ
+  kích hoạt, lần đó bị bỏ qua và không chạy bù sau. Để lịch trình
+  qua đêm đáng tin cậy, xem [Chạy 24/7](always-on.md).

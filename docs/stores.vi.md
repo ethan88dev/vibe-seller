@@ -1,75 +1,75 @@
 ---
-description: Stores and browsers — what a store is, how to create one, how to pick between Ziniao and Chrome, and how a store's browser keeps its logins. Ziniao setup and errors have their own page.
+description: Gian hàng và trình duyệt — gian hàng là gì, cách tạo, cách chọn giữa Ziniao và Chrome, và cách trình duyệt của gian hàng giữ đăng nhập. Thiết lập và lỗi Ziniao có trang riêng.
 ---
 
-# Stores & Browsers
+# Gian hàng & Trình duyệt
 
-A store is Vibe Seller's smallest unit of work: **one shop on one platform**. Each store brings its own browser, its own memory and its own mailbox links — the AI working in store A can't see anything belonging to store B, and it can never share a login across them.
+Gian hàng là đơn vị công việc nhỏ nhất của Vibe Seller: **một shop trên một nền tảng**. Mỗi gian hàng mang theo trình duyệt riêng, bộ nhớ riêng và liên kết hộp thư riêng — AI làm việc trong gian hàng A không thấy bất cứ thứ gì của gian hàng B, và không bao giờ dùng chung đăng nhập giữa chúng.
 
-Using Ziniao? Read [Ziniao: Setup & Common Errors](ziniao.en.md) first. Using Yuehulian? Read [Yuehulian: Setup Guide](yuehulian.en.md) first.
+Dùng Ziniao? Đọc [Ziniao: Thiết lập & lỗi thường gặp](ziniao.en.md) trước. Dùng Yuehulian? Đọc [Yuehulian: Hướng dẫn thiết lập](yuehulian.en.md) trước.
 
-## What belongs to a store
+## Những gì thuộc về một gian hàng
 
-| What belongs to the store | Notes |
+| Thuộc về gian hàng | Ghi chú |
 |---|---|
-| Browser | A backend (Ziniao, Yuehulian or Chrome) plus a browser profile of its own; logins survive across tasks. A Ziniao / Yuehulian store also gets a Chrome auxiliary browser |
-| Store memory | Files that belong to this store alone — operation notes, logistics, product catalog and so on — visible and editable on the **Knowledge** page |
-| Linked emails | Mailboxes you've already added, bound to this store under `Settings → Stores → Linked Emails` |
-| Ads authorization | Amazon Ads is authorized store by store; one store's authorization is never reused by another |
-| Platform / country | You don't fill these in when creating the store. The system learns them from this store's tasks and shows them — until then the card reads "No platforms learned yet" |
+| Trình duyệt | Một backend (Ziniao, Yuehulian hoặc Chrome) cộng một browser profile riêng; đăng nhập được giữ qua các tác vụ. Gian hàng Ziniao / Yuehulian còn có thêm trình duyệt Chrome phụ |
+| Bộ nhớ gian hàng | Các file chỉ thuộc gian hàng này — ghi chú vận hành, logistics, catalog sản phẩm... — xem và sửa được trên trang **Tri thức** |
+| Email đã liên kết | Các hộp thư bạn đã thêm, gắn với gian hàng này trong `Cài đặt → Gian hàng → Email đã liên kết` |
+| Ủy quyền quảng cáo | Amazon Ads được ủy quyền theo từng gian hàng; ủy quyền của gian hàng này không bao giờ bị gian hàng khác dùng lại |
+| Nền tảng / quốc gia | Bạn không điền khi tạo gian hàng. Hệ thống học chúng từ các tác vụ của gian hàng và hiển thị — trước lúc đó thẻ ghi "Chưa học được nền tảng nào" |
 
-## Creating a store
+## Tạo gian hàng
 
-Click "**+ New Store**" in the left sidebar of the home page. Type a "**Store Name**" first — nothing checks for duplicates when you create one, but this name is how the sidebar, the store cards and the task lists identify the store, so pick one you can tell apart at a glance. Then choose one of the two options under "**Browser Backend**":
+Nhấp "**+ Gian hàng mới**" trong thanh bên trái của trang chủ. Nhập "**Tên gian hàng**" trước — không có kiểm tra trùng khi tạo, nhưng tên này là cách thanh bên, thẻ gian hàng và danh sách tác vụ nhận diện gian hàng, nên chọn tên dễ phân biệt. Sau đó chọn một trong các tùy chọn dưới "**Browser Backend**":
 
-- "**Chrome**" — no extra software needed. To route it through a proxy, tick "**Use proxy**" and fill "**Proxy Server**" (e.g. `http://127.0.0.1:7890`) and "**Proxy Bypass**" (e.g. `.amazon.com,.google.com`); the hint reads "Route browser traffic through a proxy". A proxy that needs a login is written `http://user:password@host:port`; `socks5://host:port` works too. With no proxy filled in, the browser follows this computer's system proxy.
-- "**Ziniao (Browser Backend)**" — bind the Ziniao side in the same form: click "**+**" to open "**Add Ziniao Account**", fill "**Company**", "**Username**" and "**Password**" and save. Then select the account under "**Select Ziniao account...**" — the profiles under that account load on their own ("Loading store profiles...") — and pick the one this store should use under "**Select store profile...**". First time with Ziniao? The admin side has to enable it once — see [Ziniao: Setup & Common Errors](ziniao.en.md).
-- "**Yuehulian (Browser Backend)**" — Windows only. Bind it in the same form: click "**+**", fill "**Team name**", "**Sub-account login**" and "**Password**" and save; Vibe Seller signs the client in with it and auto-loads the stores, then pick this store under "**Select a store...**". Yuehulian keeps only one account per machine (the account row has a single "+"; filling it again overwrites). Download, team-account creation, switching accounts and errors: [Yuehulian: Setup Guide](yuehulian.en.md).
+- "**Chrome**" — không cần phần mềm thêm. Để chạy qua proxy, tick "**Dùng proxy**" và điền "**Máy chủ proxy**" (vd `http://127.0.0.1:7890`) và "**Bỏ qua proxy**" (vd `.amazon.com,.google.com`); gợi ý ghi "Định tuyến lưu lượng trình duyệt qua proxy". Proxy cần đăng nhập viết dạng `http://user:password@host:port`; `socks5://host:port` cũng được. Không điền proxy thì trình duyệt theo proxy hệ thống của máy này.
+- "**Ziniao (Browser Backend)**" — liên kết phía Ziniao ngay trong form: nhấp "**+**" để mở "**Thêm tài khoản Ziniao**", điền "**Công ty**", "**Tên đăng nhập**" và "**Mật khẩu**" rồi lưu. Sau đó chọn tài khoản trong "**Chọn tài khoản Ziniao...**" — các profile của tài khoản đó tự tải ("Đang tải hồ sơ gian hàng...") — và chọn profile gian hàng này dùng trong "**Chọn hồ sơ gian hàng...**". Lần đầu dùng Ziniao? Phía quản trị phải bật một lần — xem [Ziniao: Thiết lập & lỗi thường gặp](ziniao.en.md).
+- "**Yuehulian (Browser Backend)**" — chỉ Windows. Liên kết trong cùng form: nhấp "**+**", điền "**Tên nhóm**", "**Đăng nhập tài khoản phụ**" và "**Mật khẩu**" rồi lưu; Vibe Seller đăng nhập client bằng nó và tự tải các gian hàng, rồi chọn gian hàng này trong "**Chọn một gian hàng...**". Yuehulian chỉ giữ một tài khoản mỗi máy (hàng tài khoản có một dấu "+" duy nhất; điền lại sẽ ghi đè). Tải xuống, tạo tài khoản nhóm, đổi tài khoản và các lỗi: [Yuehulian: Hướng dẫn thiết lập](yuehulian.en.md).
 
-![New store form](images/setup_store_en.png)
+![Form gian hàng mới](images/setup_store_en.png)
 
-![Demo: bind a store](images/setup_store_en.gif)
+![Demo: liên kết gian hàng](images/setup_store_en.gif)
 
-The Ziniao password is encrypted before it's saved, and only an admin can get it back out through "**Edit Ziniao Account**". Where credentials live, who can see them, and what to do about "The stored password can't be decrypted on this machine…": [Where the credentials are stored](ziniao.en.md#where-the-credentials-are-stored).
+Mật khẩu Ziniao được mã hóa trước khi lưu, và chỉ quản trị viên lấy lại được qua "**Sửa tài khoản Ziniao**". Thông tin đăng nhập nằm ở đâu, ai xem được, và xử lý thế nào với "Không đọc được mật khẩu đã lưu trên máy này…": [Nơi lưu thông tin đăng nhập](ziniao.en.md#where-the-credentials-are-stored).
 
-Then hit "**Create**". From here on, the store's browser opens by itself when the AI runs a task for it — you never have to start it.
+Sau đó nhấp "**Tạo**". Từ đây, trình duyệt của gian hàng tự mở khi AI chạy tác vụ cho nó — bạn không bao giờ phải khởi động nó.
 
-## Editing and deleting a store
+## Sửa và xóa gian hàng
 
-`Settings → Stores` shows one card per store, each with **Edit** and **Delete**.
+`Cài đặt → Gian hàng` hiển thị một thẻ mỗi gian hàng, mỗi thẻ có **Sửa** và **Xóa**.
 
-- **Edit** changes the store name (and the proxy on a Chrome store) and nothing else. The browser backend and the bound Ziniao profile are marked "cannot be changed" — to switch backends, create the store again. Renaming to a name another store already holds is refused (the backend's English text: "A store with this name already exists"), and renaming is blocked while the store has a live browser session.
-- **Delete** warns: "This will permanently delete store *<your store's name>*. Tasks and events will be preserved but unlinked from this store." The "**Also delete local files**" checkbox is off by default: tick it and the store's knowledge files and its browser profile directory go too, which is where its logins live.
-- While the store still has tasks running, rename and delete are both refused — the error bar shows the backend's English text ("Cannot rename store with active tasks" / "Cannot delete store with active tasks"), which isn't localized. Let the tasks finish or stop them first.
+- **Sửa** chỉ đổi được tên gian hàng (và proxy của gian hàng Chrome). Browser backend và Ziniao profile đã liên kết được đánh dấu "không thể thay đổi" — để đổi backend, tạo lại gian hàng. Đổi tên trùng với gian hàng khác sẽ bị từ chối, và không đổi tên được khi gian hàng đang có phiên trình duyệt sống.
+- **Xóa** cảnh báo: "Thao tác này sẽ xóa vĩnh viễn gian hàng *<tên gian hàng của bạn>*. Các tác vụ và sự kiện được giữ lại nhưng không còn liên kết gian hàng này." Checkbox "**Xóa cả tệp cục bộ**" mặc định tắt: tick vào thì file tri thức của gian hàng và thư mục browser profile của nó cũng bị xóa — đó là nơi chứa đăng nhập.
+- Khi gian hàng còn tác vụ đang chạy, đổi tên và xóa đều bị từ chối. Hãy để tác vụ xong hoặc dừng chúng trước.
 
-## Choosing a browser
+## Chọn trình duyệt
 
-Which browsers are supported, each one's official download + team account,
-how to choose, and the "store browser + auxiliary browser" design are all
-collected in the [Browsers](browsers.en.md) chapter:
+Hỗ trợ những trình duyệt nào, link tải chính thức + tài khoản nhóm của từng cái,
+cách chọn, và thiết kế "trình duyệt gian hàng + trình duyệt phụ" đều
+nằm trong chương [Trình duyệt](browsers.en.md):
 
-- [Supported browsers](browsers.en.md#supported-browsers)
-- [Which browser backend?](browsers.en.md#which-browser-backend)
-- [Store browser and auxiliary browser](store-and-aux-browser.en.md)
+- [Các trình duyệt được hỗ trợ](browsers.en.md#supported-browsers)
+- [Chọn browser backend nào?](browsers.en.md#which-browser-backend)
+- [Trình duyệt gian hàng và trình duyệt phụ](store-and-aux-browser.vi.md)
 
-## Logins stick around
+## Đăng nhập được giữ lại
 
-A store's browser isn't a fresh incognito window every task:
+Trình duyệt của gian hàng không phải cửa sổ incognito mới mỗi tác vụ:
 
-- **Chrome stores** each have a persistent profile: cookies, localStorage and sessions carry across tasks. The first time the AI reaches a seller center that throws a slider or SMS check at you, you log in once by hand in that browser window; after that the AI works with the session already in place.
-- **Ziniao stores** keep their logins in the Ziniao profile itself — Vibe Seller asks Ziniao to open that profile, so the one-time manual login happens in Ziniao.
-- A Ziniao / Yuehulian store's Chrome auxiliary browser keeps its own persistent profile too — see [Store browser and auxiliary browser](store-and-aux-browser.en.md).
+- **Gian hàng Chrome** mỗi cái có một profile persistent: cookie, localStorage và phiên đăng nhập giữ qua các tác vụ. Lần đầu AI gặp seller center hiện slider hoặc kiểm tra SMS, bạn đăng nhập thủ công một lần trong cửa sổ trình duyệt đó; sau đó AI làm việc với phiên đã có sẵn.
+- **Gian hàng Ziniao** giữ đăng nhập trong chính Ziniao profile — Vibe Seller yêu cầu Ziniao mở profile đó, nên việc đăng nhập thủ công một lần diễn ra trong Ziniao.
+- Trình duyệt Chrome phụ của gian hàng Ziniao / Yuehulian cũng giữ profile persistent riêng — xem [Trình duyệt gian hàng và trình duyệt phụ](store-and-aux-browser.vi.md).
 
-## Running several stores at once
+## Chạy nhiều gian hàng cùng lúc
 
-Tasks for different stores run in parallel by default, each in its own browser session; several tasks on one store open side by side in separate tabs. Two cases queue instead: tasks on the **same platform but different countries** (Ziniao has to reopen the session to switch country), and schedules you set to "one store after another". Ziniao adds one hard limit: a machine can be connected to only one Ziniao account at a time — starting a store bound to a second account fails with an error telling you to stop the first store's browser session first. Different Ziniao profiles *under the same account* run in parallel fine. The mechanics and troubleshooting are in [Ziniao concurrency](ziniao-concurrency.md).
+Tác vụ của các gian hàng khác nhau mặc định chạy song song, mỗi cái trong phiên trình duyệt riêng; nhiều tác vụ trên một gian hàng mở cạnh nhau trong các tab riêng. Hai trường hợp phải xếp hàng: tác vụ trên **cùng nền tảng nhưng khác quốc gia** (Ziniao phải mở lại phiên để đổi quốc gia), và lịch trình bạn đặt "từng gian hàng một". Ziniao thêm một giới hạn cứng: một máy chỉ kết nối được một tài khoản Ziniao tại một thời điểm — khởi động gian hàng liên kết tài khoản thứ hai sẽ lỗi với thông báo yêu cầu dừng phiên trình duyệt của gian hàng đầu tiên trước. Các Ziniao profile khác nhau *dưới cùng một tài khoản* chạy song song bình thường. Cơ chế và xử lý sự cố nằm trong [Ziniao concurrency](ziniao-concurrency.md).
 
-Yuehulian is stricter: a machine supports only one Yuehulian account — a second account can't even be added. To switch accounts, delete every Yuehulian store under `Settings → Stores` first, then add the new one. All Yuehulian stores share this single login, so there's no runtime account conflict. See [Yuehulian: one account per machine](yuehulian.en.md#one-account-per-machine).
+Yuehulian chặt hơn: một máy chỉ hỗ trợ một tài khoản Yuehulian — tài khoản thứ hai thậm chí không thêm được. Để đổi tài khoản, xóa mọi gian hàng Yuehulian trong `Cài đặt → Gian hàng` trước, rồi thêm cái mới. Mọi gian hàng Yuehulian dùng chung đăng nhập duy nhất này, nên không có xung đột tài khoản lúc chạy. Xem [Yuehulian: một tài khoản mỗi máy](yuehulian.en.md#one-account-per-machine).
 
 ---
 
-## Ziniao: setup and common errors
+## Ziniao: thiết lập và lỗi thường gặp
 
-Ziniao needs one-time admin setup — the BOSS account enables developer mode and ticks WebDriver login for the sub-account. What to fill in when binding, the two common errors ("无权限通过 webdriver 登录", "检测到您在新终端登录"), the WSL `ziniao_webdriver.bat` step and where the credentials are stored all have their own page:
+Ziniao cần thiết lập quản trị một lần — tài khoản BOSS bật developer mode và tick WebDriver login cho tài khoản phụ. Điền gì khi liên kết, hai lỗi thường gặp ("无权限通过 webdriver 登录", "检测到您在新终端登录"), bước `ziniao_webdriver.bat` trên WSL và nơi lưu thông tin đăng nhập đều có trang riêng:
 
-**[Ziniao: Setup & Common Errors →](ziniao.en.md)**
+**[Ziniao: Thiết lập & lỗi thường gặp →](ziniao.en.md)**

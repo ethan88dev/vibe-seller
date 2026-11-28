@@ -1,193 +1,193 @@
 ---
-description: "How tasks are created, and how where you create one decides what it can do: the store vs All Stores scopes, Auto vs Review modes, statuses, answering the agent, follow-ups, and what retry costs you."
+description: "Cách tạo tác vụ, và cách nơi bạn tạo quyết định nó làm được gì: phạm vi gian hàng vs Tất cả gian hàng, chế độ Tự động vs Duyệt, trạng thái, trả lời agent, tin nhắn tiếp theo, và cái giá của việc thử lại."
 ---
 
-# Tasks
+# Tác vụ
 
-A task is the unit of work in Vibe Seller: you tell the AI what you want in one
-sentence, it plans the steps, drives the browser, and hands you a result report.
-The single most important thing to know first: **where you create a task decides
-which browser it gets, what it remembers, and whether it may run without
-asking you.** That comes first below; everything else follows.
+Tác vụ là đơn vị công việc trong Vibe Seller: bạn nói cho AI điều muốn trong một
+câu, nó lập kế hoạch các bước, điều khiển trình duyệt, và trả cho bạn một báo cáo kết quả.
+Điều quan trọng nhất cần biết trước: **nơi bạn tạo tác vụ quyết định
+nó dùng trình duyệt nào, nhớ gì, và có được chạy mà không
+hỏi bạn không.** Phần đó nằm ngay bên dưới; mọi thứ khác theo sau.
 
-## Creating a task
+## Tạo tác vụ
 
-The entry point is the **Tasks** page in the sidebar:
+Điểm vào là trang **Tác vụ** trong thanh bên:
 
-1. **Pick the scope** — click a store in the left store list to create the task
-   under that store; stay on **[All Stores](#two-scopes-where-you-create-a-task-decides-what-it-can-do)**
-   (no store selected) to create a cross-store task;
-2. Click **New Task** and type what the AI should do — one box, the way you'd
-   brief a colleague (the title is generated for you), e.g.
-   “review the ads and pause every keyword above 30% ACOS” or “export the sales
-   report for the past 7 days”;
-3. Attach images or files if needed — drag files into the input, paste a
-   screenshot with Ctrl+V, or click to browse (any file type, up to 100 MB
-   each; images show a preview). Attachments land in the task's workspace where the agent can
-   read them directly;
-4. Submit. By default the task **starts executing right away** — there is no
-   separate run button.
+1. **Chọn phạm vi** — nhấp một gian hàng trong danh sách bên trái để tạo tác vụ
+   cho gian hàng đó; hoặc ở nguyên **Tất cả gian hàng**
+   (không chọn gian hàng) để tạo tác vụ liên gian hàng;
+2. Nhấp **Tác vụ mới** và gõ việc AI cần làm — một ô nhập, theo cách bạn
+   giao việc cho đồng nghiệp (tiêu đề được tạo tự động), vd
+   “xem xét quảng cáo và tạm dừng mọi từ khóa có ACOS trên 30%” hoặc “xuất báo cáo
+   doanh số 7 ngày qua”;
+3. Đính kèm ảnh hoặc file nếu cần — kéo file vào ô nhập, dán ảnh chụp màn hình
+   bằng Ctrl+V, hoặc nhấp để chọn (mọi loại file, tối đa 100 MB
+   mỗi file; ảnh có xem trước). Tệp đính kèm nằm trong workspace của tác vụ nơi agent
+   đọc trực tiếp được;
+4. Gửi. Mặc định tác vụ **bắt đầu thực thi ngay** — không có
+   nút chạy riêng.
 
-Which AI profile (model/provider) the task uses is switched in the task-detail
-footer; it follows your default profile unless you pick another one.
+Tác vụ dùng AI profile nào (model/nhà cung cấp) được chuyển ở chân trang chi tiết
+tác vụ; nó theo profile mặc định của bạn trừ khi bạn chọn cái khác.
 
-## Two scopes: where you create a task decides what it can do
+## Hai phạm vi: nơi tạo tác vụ quyết định nó làm được gì
 
-| | Task under a store | Task under **All Stores** |
+| | Tác vụ của một gian hàng | Tác vụ trong **Tất cả gian hàng** |
 |---|---|---|
-| **Browser** | That store's Ziniao / Chrome profile — already logged in, straight into the seller center | A generic Chrome that can **only reach public web pages** (search, tracking/logistics sites); it cannot open any store's seller center |
-| **Memory** | Only that store's accumulated knowledge — never mixed with other stores | Cross-store shared knowledge |
-| **Execution mode** | **Auto** by default, switchable to **Review** | The same rule: your default decides, the footer switch overrides per task |
-| **Typical use** | Ad tuning, report exports, listings for one shop | "Check every store for inactive listings", cross-store summaries, looking things up on the public web |
+| **Trình duyệt** | Ziniao / Chrome profile của gian hàng đó — đã đăng nhập, vào thẳng seller center | Một Chrome chung **chỉ truy cập được trang web công khai** (tìm kiếm, trang tracking/logistics); không mở được seller center của gian hàng nào |
+| **Bộ nhớ** | Chỉ tri thức tích lũy của gian hàng đó — không bao giờ trộn với gian hàng khác | Tri thức chung liên gian hàng |
+| **Chế độ thực thi** | Mặc định **Tự động**, chuyển được sang **Duyệt** | Quy tắc giống nhau: mặc định của bạn quyết định, công tắc ở chân trang ghi đè theo tác vụ |
+| **Dùng cho** | Điều chỉnh quảng cáo, xuất báo cáo, listing của một shop | "Kiểm tra mọi gian hàng xem có listing không hoạt động không", tổng hợp liên gian hàng, tra cứu trên web công khai |
 
-The app says the same thing: while you're in the All Stores list, it states that
-these tasks "have a general web browser for public pages (search,
-tracking/logistics) plus email and messaging — but not a specific store's
-backend", and tells you to click the store on the left first if you need the
-seller center. Cross-store tasks **can** read email and send messages to your
-group chat — neither needs a browser.
+Ứng dụng cũng nói điều tương tự: khi bạn ở danh sách Tất cả gian hàng, nó ghi rằng
+các tác vụ này "có một trình duyệt web thông thường cho các trang công khai (tìm kiếm,
+tracking/logistics) cộng email và nhắn tin — nhưng không phải backend
+của một gian hàng cụ thể", và bảo bạn nhấp gian hàng bên trái trước nếu cần
+seller center. Tác vụ liên gian hàng **có thể** đọc email và gửi tin nhắn vào
+nhóm chat — cả hai đều không cần trình duyệt.
 
-### How an All Stores task still gets into your stores: parent and sub-tasks
+### Cách tác vụ Tất cả gian hàng vẫn vào được các shop: cha và tác vụ con
 
-A cross-store task isn't shut out of the stores — it acts as the **dispatcher**.
-It browses public pages itself, and anything that must happen inside a store
-becomes a **sub-task**: one per store, each using that store's logged-in browser
-session. You see them under **Subtasks** in the parent task's detail, each with
-its own status.
+Tác vụ liên gian hàng không bị chặn khỏi các gian hàng — nó đóng vai **điều phối**.
+Nó tự duyệt các trang công khai, và bất cứ việc gì phải xảy ra bên trong một gian hàng
+trở thành **tác vụ con**: một cái mỗi gian hàng, mỗi cái dùng phiên trình duyệt đã đăng nhập
+của gian hàng đó. Bạn thấy chúng trong mục **Tác vụ con** ở chi tiết tác vụ cha, mỗi cái
+có trạng thái riêng.
 
-The parent parks itself in **Waiting** after creating its sub-tasks and
-**completes automatically once every sub-task is done**, with an aggregated
-summary — one line per sub-task, ✓ or ✗ plus its result. Afterwards you can
-open any single sub-task and keep talking to it; if a finished sub-task is
-resumed, the completed parent reopens and re-aggregates when it finishes again.
+Cha tự đỗ ở trạng thái **Đang chờ** sau khi tạo các tác vụ con và
+**tự hoàn thành khi mọi tác vụ con xong**, với một bản tóm tắt
+tổng hợp — một dòng mỗi tác vụ con, ✓ hoặc ✗ kèm kết quả. Sau đó bạn có thể
+mở bất kỳ tác vụ con nào và tiếp tục trao đổi với nó; nếu một tác vụ con đã xong được
+tiếp tục, cha đã hoàn thành sẽ mở lại và tổng hợp lại khi nó xong lần nữa.
 
-![Parent task detail: the sub-task list and the aggregated summary](images/using-tasks-app-subtasks_en.png)
+![Chi tiết tác vụ cha: danh sách tác vụ con và tóm tắt tổng hợp](images/using-tasks-app-subtasks_en.png)
 
-So: **for one store's work, create the task under that store** — one hop less,
-and it shares that store's memory. Use **All Stores** tasks for patrols and
-summaries that span the shops and let the AI split the work and merge the
-results. Schedules have the same two scopes — see
-[Scheduled Tasks](schedules.md).
+Vậy: **cho việc của một gian hàng, tạo tác vụ dưới gian hàng đó** — ít hơn một bước trung gian,
+và nó dùng chung bộ nhớ của gian hàng. Dùng tác vụ **Tất cả gian hàng** cho các đợt kiểm tra
+và tổng hợp trải dài nhiều shop, để AI chia việc và gộp
+kết quả. Lịch trình cũng có hai phạm vi này — xem
+[Tác vụ lên lịch](schedules.md).
 
-## Auto mode vs Review mode
+## Chế độ Tự động vs Duyệt
 
-- **Auto** — "Skip review, run immediately": the AI plans and executes on its
-  own; watch and stop any time. Good for routine operations you trust.
-- **Review** ("Review plan first") — the AI first writes an **Execution Plan**
-  and the task waits at **Needs your approval**. Click **Confirm & Execute** to let it
-  start; if the plan isn't right, type your feedback and send — sending
-  feedback *is* the rejection: the agent rewrites the plan (v2, v3 …) until you
-  approve.
+- **Tự động** — "Bỏ qua duyệt, chạy ngay": AI tự lập kế hoạch và thực thi;
+  theo dõi và dừng bất cứ lúc nào. Tốt cho các thao tác định kỳ bạn tin tưởng.
+- **Duyệt** ("Duyệt kế hoạch trước") — AI viết một **Kế hoạch thực thi** trước
+  và tác vụ chờ ở **Cần bạn duyệt**. Nhấp **Xác nhận & Thực thi** để cho nó
+  bắt đầu; nếu kế hoạch chưa đúng, gõ phản hồi và gửi — gửi
+  phản hồi *chính là* từ chối: agent viết lại kế hoạch (v2, v3 …) cho đến khi bạn
+  duyệt.
 
-The **Auto / Review** switch sits in the **task-detail footer**, with a helper
-line ("Skip review, run immediately" / "Draft a plan, run after approval").
-Your default for new tasks is set in **Settings → General → Task Defaults →
-Default Execution Mode**. You can flip the switch after creating a task too;
-it changes only that task (not your default), from the next run (follow-ups
-included). The switch works for every task, an All Stores one included —
-execution mode depends on your choice, not on the scope.
+Công tắc **Tự động / Duyệt** nằm ở **chân trang chi tiết tác vụ**, kèm dòng
+giải thích ("Bỏ qua duyệt, chạy ngay" / "Soạn kế hoạch, chạy sau khi duyệt").
+Mặc định cho tác vụ mới được đặt trong **Cài đặt → Chung → Mặc định tác vụ →
+Chế độ thực thi mặc định**. Bạn cũng có thể gạt công tắc sau khi tạo tác vụ;
+nó chỉ thay đổi tác vụ đó (không đổi mặc định), từ lần chạy tiếp theo (gồm cả
+tin nhắn tiếp theo). Công tắc hoạt động cho mọi tác vụ, kể cả tác vụ Tất cả gian hàng —
+chế độ thực thi phụ thuộc lựa chọn của bạn, không phải phạm vi.
 
-Sub-tasks are the exception by design: a sub-task the parent creates always
-carries one store, always runs on the parent's already-decided mode (Auto
-unless the parent explicitly asks for a plan), and never spawns sub-tasks of
-its own — the tree is one level deep.
+Tác vụ con là ngoại lệ theo thiết kế: tác vụ con do cha tạo luôn
+gắn một gian hàng, luôn chạy theo chế độ cha đã quyết định (Tự động
+trừ khi cha yêu cầu kế hoạch rõ ràng), và không bao giờ sinh tác vụ con
+của riêng nó — cây chỉ sâu một cấp.
 
-![Review mode: the plan is ready, waiting for Confirm & Execute or your feedback](images/using-tasks-app-plan-review_en.png)
+![Chế độ duyệt: kế hoạch đã sẵn sàng, chờ Xác nhận & Thực thi hoặc phản hồi của bạn](images/using-tasks-app-plan-review_en.png)
 
-## The statuses you'll see
+## Các trạng thái bạn sẽ thấy
 
-Task list and detail show one of these badges:
+Danh sách và chi tiết tác vụ hiển thị một trong các huy hiệu này:
 
-| Status | Meaning |
+| Trạng thái | Ý nghĩa |
 |---|---|
-| **Pending** | Created, not launched yet |
-| **Queued** | Waiting on a browser conflict or a concurrency slot (see [Concurrency](#concurrency-and-queueing)) — nothing is running yet |
-| **Planning** | Review mode: the AI is writing the plan |
-| **Needs your approval** | Plan ready, waiting for your **Confirm & Execute** (the same as a schedule plan waiting for approval) |
-| **Running** | Working now |
-| **Waiting** | The AI waits for *you* or for a condition: an unanswered question, an email reply to arrive, sub-tasks to finish |
-| **Completed** | It delivered a result report |
-| **Failed** | Something went wrong — read the reason, then follow up, retry, or stop and recreate |
+| **Đang chờ** | Đã tạo, chưa khởi chạy |
+| **Đang xếp hàng** | Đang chờ do xung đột trình duyệt hoặc chờ slot đồng thời (xem [Đồng thời](#concurrency-and-queueing)) — chưa có gì chạy |
+| **Đang lập kế hoạch** | Chế độ duyệt: AI đang viết kế hoạch |
+| **Cần bạn duyệt** | Kế hoạch sẵn sàng, đang chờ **Xác nhận & Thực thi** của bạn (giống kế hoạch lịch trình chờ duyệt) |
+| **Đang chạy** | Đang làm việc |
+| **Đang chờ** | AI chờ *bạn* hoặc chờ một điều kiện: câu hỏi chưa trả lời, email phản hồi đến, tác vụ con hoàn thành |
+| **Hoàn thành** | Đã trả báo cáo kết quả |
+| **Thất bại** | Có gì đó sai — đọc lý do, rồi nhắn tiếp, thử lại, hoặc dừng và tạo lại |
 
-**Completed doesn't mean "everything got done"**: when the AI couldn't finish
-part of the work, it says so in the result report as caveats and the status is
-still Completed. Tasks that wait on a condition give up after 30 days and turn
-Failed.
+**Hoàn thành không có nghĩa "mọi thứ đều xong"**: khi AI không làm xong
+một phần việc, nó nói rõ trong báo cáo kết quả dưới dạng lưu ý và trạng thái
+vẫn là Hoàn thành. Tác vụ chờ một điều kiện sẽ bỏ cuộc sau 30 ngày và chuyển
+Thất bại.
 
-## Answering the AI when it asks
+## Trả lời AI khi nó hỏi
 
-While a task waits for you, the conversation shows a question card: option
-chips the AI offered — click one, or choose **Other...** and type. With all
-questions answered, click **Submit Answers**. You can also ignore the options
-(**Type freely instead**) or simply send a normal message: the card is then
-marked "You replied instead — not answered", and the agent reads your message
-and continues — it doesn't stay stuck.
+Khi tác vụ đang chờ bạn, hội thoại hiện một thẻ câu hỏi: các chip lựa chọn
+AI đề xuất — nhấp một cái, hoặc chọn **Khác...** và gõ. Khi đã trả lời hết
+các câu hỏi, nhấp **Gửi câu trả lời**. Bạn cũng có thể bỏ qua các lựa chọn
+(**Tự nhập câu trả lời**) hoặc đơn giản gửi một tin nhắn thường: thẻ sẽ
+được đánh dấu "Bạn đã trả lời thay thế — chưa trả lời câu hỏi", và agent đọc tin nhắn
+rồi tiếp tục — nó không bị kẹt.
 
-If nobody answers within 10 minutes, the task pauses: it shows **Waiting**
-with the question still on screen, and stops holding an agent slot, so other
-tasks keep running. Answer whenever you're back — the task picks up where it
-asked.
+Nếu không ai trả lời trong 10 phút, tác vụ tạm dừng: nó hiện **Đang chờ**
+với câu hỏi vẫn trên màn hình, và ngừng giữ slot agent, nên các tác vụ
+khác vẫn chạy. Trả lời bất cứ khi nào bạn quay lại — tác vụ tiếp tục từ chỗ nó
+đã hỏi.
 
-![A task waiting for you: the question card with its option chips, and the waiting card with reason and max wait](images/using-tasks-app-question_en.png)
+![Tác vụ đang chờ bạn: thẻ câu hỏi với các chip lựa chọn, và thẻ chờ với lý do và thời gian chờ tối đa](images/using-tasks-app-question_en.png)
 
-## Messaging a running task
+## Nhắn tin cho tác vụ đang chạy
 
-You can send a message at any time. While the agent is mid-step the message is
-delivered when the current step finishes ("The agent is working — your message
-will be sent when the current step finishes"); while it's waiting for you, the
-message redirects it immediately ("The agent is waiting for you — your message
-will redirect it right away").
+Bạn có thể gửi tin nhắn bất cứ lúc nào. Khi agent đang giữa một bước, tin nhắn
+được chuyển khi bước hiện tại xong ("AI đang làm việc — tin nhắn của bạn
+sẽ được chuyển khi bước này xong"); khi nó đang chờ bạn,
+tin nhắn chuyển hướng nó ngay lập tức ("AI đang chờ phản hồi của bạn — tin nhắn của bạn
+có hiệu lực ngay lập tức").
 
-## When the task is done
+## Khi tác vụ xong
 
-- **Result** — the task ends with a result report: what it did, what it found,
-  and what it couldn't do;
-- **Files** — files produced during the run live in the task's workspace on the
-  server (`~/.vibe-seller/tasks/<task id>/`; the report usually names the
-  paths). Store tasks' important outputs (reports, exports) are filed into that
-  store's **Run Data**, which you can browse and download on the
-  [Knowledge](knowledge.md) page;
-- **Chat** — the conversation stays open: see the next section.
+- **Kết quả** — tác vụ kết thúc với một báo cáo kết quả: nó đã làm gì, tìm thấy gì,
+  và không làm được gì;
+- **Tệp** — file tạo ra trong lần chạy nằm trong workspace của tác vụ trên
+  server (`~/.vibe-seller/tasks/<task id>/`; báo cáo thường nêu rõ
+  đường dẫn). Đầu ra quan trọng của tác vụ gian hàng (báo cáo, export) được xếp vào
+  **Tệp tác vụ** của gian hàng đó, bạn có thể duyệt và tải xuống trên trang
+  [Tri thức](knowledge.md);
+- **Chat** — hội thoại vẫn mở: xem phần tiếp theo.
 
-The task-detail footer also shows a **Usage** chip: how much context is used
-(the percentage turns red near the limit), input/output tokens, turns, and an
-estimated cost from public model prices (subscription-covered runs show
-"Included in plan").
+Chân trang chi tiết tác vụ cũng hiện chip **Mức sử dụng**: ngữ cảnh đã dùng bao nhiêu
+(phần trăm chuyển đỏ khi gần giới hạn), token đầu vào/ra, số lượt, và
+chi phí ước tính theo giá công khai của model (các lần chạy bằng subscription hiện
+"Bao gồm trong gói").
 
-![The whole task detail: attachments up top, the answered question, the result report, generated files and the usage meter](images/using-tasks-app-store-task_en.png)
+![Toàn bộ chi tiết tác vụ: tệp đính kèm phía trên, câu hỏi đã trả lời, báo cáo kết quả, file đã tạo và đồng hồ mức sử dụng](images/using-tasks-app-store-task_en.png)
 
-## Continue, retry, stop, delete
+## Tiếp tục, thử lại, dừng, xóa
 
-- **Follow-up message** — sending a message to a completed or failed task
-  continues the *same* task: same session, same workspace, so downloaded
-  reports and half-finished work are still there;
-- **Continue** — the **Continue** button in the header says it for you:
-  “resume now, reuse the progress and data already on disk, and do not restart
-  from scratch.” Perfect for "it stopped last night, pick it up today";
-- **Retry** — ⚠️ **Retry wipes the task.** It clears the conversation *and*
-  the on-disk workspace and starts from scratch (the confirm dialog: "This
-  clears the task's history and restarts it from scratch. Are you sure?").
-  Files the task produced — downloaded reports, scraped data — **are lost**
-  and would have to be collected again; your own attachments survive. To build
-  on the last run, send a follow-up or press **Continue** — not Retry;
-- **Stop** — anytime. The task is marked Failed with "Task was stopped by
-  user"; history and files stay, and you can still follow up or retry;
-- **Delete** — removes the task together with its **whole sub-task tree** and
-  the files on disk; the UI warns you when children exist. A running task
-  can't be deleted — stop it first.
+- **Tin nhắn tiếp theo** — gửi tin nhắn cho tác vụ đã hoàn thành hoặc thất bại
+  sẽ tiếp tục *cùng* tác vụ đó: cùng phiên, cùng workspace, nên báo cáo
+  đã tải và việc làm dở vẫn còn đó;
+- **Tiếp tục** — nút **Tiếp tục** ở phần đầu nói thay bạn:
+  “chạy tiếp ngay bây giờ, tái sử dụng tiến trình và dữ liệu đã có trên đĩa,
+  và không chạy lại từ đầu.” Hoàn hảo cho kiểu "nó dừng tối qua, hôm nay làm tiếp";
+- **Thử lại** — ⚠️ **Thử lại xóa sạch tác vụ.** Nó xóa hội thoại *và*
+  workspace trên đĩa rồi bắt đầu lại từ đầu (hộp xác nhận: "Thao tác này
+  xóa lịch sử của tác vụ và chạy lại từ đầu. Bạn chắc chứ?").
+  File tác vụ đã tạo — báo cáo đã tải, dữ liệu đã scrape — **bị mất**
+  và phải thu thập lại; tệp đính kèm của riêng bạn vẫn còn. Để xây
+  tiếp trên lần chạy trước, gửi tin nhắn tiếp theo hoặc nhấn **Tiếp tục** — không phải Thử lại;
+- **Dừng** — bất cứ lúc nào. Tác vụ được đánh dấu Thất bại với "Tác vụ đã bị
+  người dùng dừng"; lịch sử và file vẫn còn, và bạn vẫn có thể nhắn tiếp hoặc thử lại;
+- **Xóa** — xóa tác vụ cùng với **toàn bộ cây tác vụ con** và
+  file trên đĩa; UI cảnh báo bạn khi có tác vụ con. Tác vụ đang chạy
+  không xóa được — hãy dừng nó trước.
 
-Completed/failed tasks aren't hidden from the list, but they *are* cleaned up:
-by default the server deletes finished tasks older than **30 days** (the
-summary parents of cross-store runs are kept so run history stays readable).
-Change the window or disable it in **Settings → General → Task Defaults →
-Auto-delete old tasks** (0 = never).
+Tác vụ hoàn thành/thất bại không bị ẩn khỏi danh sách, nhưng chúng *được* dọn dẹp:
+mặc định server xóa tác vụ đã xong cũ hơn **30 ngày** (các cha tổng hợp
+của lần chạy liên gian hàng được giữ lại để lịch sử chạy vẫn đọc được).
+Đổi khoảng thời gian hoặc tắt trong **Cài đặt → Chung → Mặc định tác vụ →
+Tự động xóa tác vụ cũ** (0 = không bao giờ).
 
-## Concurrency and queueing
+## Đồng thời và xếp hàng
 
-Tasks for different stores run in parallel — each store has its own browser.
-Within one store, several tasks also run side by side as separate browser tabs.
-A task queues (status **Queued**) in exactly two situations: it needs the same
-Ziniao profile switched to a different country site (one profile, one country
-at a time), or a [schedule](schedules.md) runs with "Run stores one at a time"
-ticked. Separately, there's a machine-wide cap on how many agents work at once
-— **Settings → General → Max Concurrency** (default 2, up to 10).
+Tác vụ của các gian hàng khác nhau chạy song song — mỗi gian hàng có trình duyệt riêng.
+Trong một gian hàng, nhiều tác vụ cũng chạy cạnh nhau dưới dạng các tab trình duyệt riêng.
+Tác vụ xếp hàng (trạng thái **Đang xếp hàng**) trong đúng hai tình huống: nó cần cùng
+Ziniao profile chuyển sang trang quốc gia khác (một profile, một quốc gia
+mỗi lúc), hoặc một [lịch trình](schedules.md) chạy với "Chạy các gian hàng lần lượt"
+được tick. Ngoài ra, có một giới hạn toàn máy về số agent làm việc cùng lúc
+— **Cài đặt → Chung → Số tác vụ chạy đồng thời** (mặc định 2, tối đa 10).

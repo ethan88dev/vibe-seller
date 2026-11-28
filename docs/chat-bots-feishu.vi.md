@@ -1,67 +1,67 @@
 ---
-description: 'Steps to create a Feishu / Lark group bot: the custom-bot entry, copying the webhook URL, keyword / signature / IP allowlist security, plus rate limits and card markdown.'
+description: 'Các bước tạo bot nhóm Feishu / Lark: mục custom bot, copy webhook URL, bảo mật keyword / chữ ký / IP allowlist, cùng giới hạn tốc độ và card markdown.'
 ---
 
 # Feishu / Lark (飞书)
 
-## Create the bot in Feishu
+## Tạo bot trong Feishu
 
-1. In the group, click **More → Settings → Group bots → Add bot** at
-   the top right and pick the **custom bot**.
-2. Set avatar, name and description, click **Add**, copy the
-   **Webhook URL** and click **Done**:
+1. Trong nhóm, nhấp **More → Settings → Group bots → Add bot** ở
+   trên bên phải và chọn **custom bot**.
+2. Đặt avatar, tên và mô tả, nhấp **Add**, copy
+   **Webhook URL** và nhấp **Done**:
 
     ```
     https://open.feishu.cn/open-apis/bot/v2/hook/xxxxxxxx
     ```
 
-    A custom bot works in that one group only and needs no admin
-    approval.
+    Custom bot chỉ hoạt động trong đúng một nhóm đó và không cần admin
+    phê duyệt.
 
-3. In the bot's detail page, set up **security** (you can combine
-   them):
-    - **Custom keyword**: up to 10; the message must contain at least
-      one. Put one of them into Vibe Seller's 自定义关键词 (keyword)
-      field.
-    - **Signature check**: copy the secret into Vibe Seller's 签名校验
-      (signature) field — Vibe Seller computes the signature for you.
-    - **IP allowlist**: only these IPs / ranges may call the webhook,
-      up to 10 entries. Leave empty for none; in Vibe Seller just tick
-      IP 白名单 (IP whitelist) — nothing to fill in.
+3. Trong trang chi tiết của bot, cài đặt **bảo mật** (có thể kết hợp
+   chúng):
+    - **Custom keyword**: tối đa 10; tin nhắn phải chứa ít nhất
+      một. Đưa một cái vào trường 自定义关键词 (keyword)
+      của Vibe Seller.
+    - **Signature check**: copy secret vào trường 签名校验
+      của Vibe Seller — Vibe Seller tự tính chữ ký cho bạn.
+    - **IP allowlist**: chỉ các IP / dải này được gọi webhook,
+      tối đa 10 mục. Để trống là không giới hạn; trong Vibe Seller chỉ cần tick
+      IP 白名单 — không có gì để điền.
 
-Official docs: [Custom bot guide](https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot)
+Tài liệu chính thức: [Custom bot guide](https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot)
 
-Good to know:
+Nên biết:
 
-- Rate limit: **100 messages per minute, 5 per second**. Around exact
-  hours and half hours the platform is busy and may answer 11232
-  (throttled) — avoid those moments for important messages.
-- The request body must stay under 20 KB.
-- Markdown is sent as a **card**.
-- No file sending.
+- Giới hạn tốc độ: **100 tin nhắn mỗi phút, 5 mỗi giây**. Quanh giờ chẵn
+  và giờ rưỡi nền tảng bận và có thể trả 11232
+  (bị throttle) — tránh những thời điểm đó cho tin nhắn quan trọng.
+- Request body phải dưới 20 KB.
+- Markdown được gửi dưới dạng **card**.
+- Không gửi file.
 
-## Add it in Vibe Seller
+## Thêm vào Vibe Seller
 
-1. Open Vibe Seller, go to **Settings → Integrations → Chat bots**, and
-   click **Add Bot**;
-2. Enter a **name** (e.g. "Ops alerts") and paste the **Webhook URL** you
-   just copied — the platform is detected as Feishu / Lark and a "Security
-   settings (optional)" section appears with only the three options Feishu
-   supports. Tick the ones you actually turned on and the form reveals
-   their field (turn none on and tick nothing — Save works as is):
-   - **签名校验 (signature)**: paste the signing key;
-   - **自定义关键词 (keyword)**: one of your keywords — the server appends
-     it to messages that lack it;
-   - **IP 白名单 (IP whitelist)**: nothing to fill in — the allowlist is
-     set in Feishu; this only records that you use it.
+1. Mở Vibe Seller, vào **Cài đặt → Tích hợp → Chat bot**, và
+   nhấp **Thêm Bot**;
+2. Nhập **tên** (vd "Cảnh báo vận hành") và dán **Webhook URL** bạn
+   vừa copy — nền tảng được nhận diện là Feishu / Lark và mục "Cài đặt
+   bảo mật (tùy chọn)" xuất hiện với chỉ ba tùy chọn Feishu
+   hỗ trợ. Tick những cái bạn thực sự đã bật và form hiện
+   trường của chúng (không bật cái nào thì không tick gì — Lưu vẫn được):
+   - **签名校验 (signature)**: dán khóa ký;
+   - **自定义关键词 (keyword)**: một trong các keyword của bạn — server thêm
+     nó vào tin nhắn thiếu;
+   - **IP 白名单 (IP whitelist)**: không có gì để điền — allowlist
+     đặt trong Feishu; mục này chỉ ghi nhận bạn dùng nó.
 
-   ![The Feishu form: 自定义关键词 ticked under "Security settings (optional)", Save/Cancel at the bottom](images/chatbots_form_feishu_en.png)
+   ![Form Feishu: 自定义关键词 được tick dưới "Cài đặt bảo mật (tùy chọn)", Lưu/Hủy ở dưới](images/chatbots_form_feishu_en.png)
 
-3. Click **Save** — the bot appears in the list;
-4. Click **Test** on the bot's row: a green line appears and the group
-   receives the test message:
+3. Nhấp **Lưu** — bot xuất hiện trong danh sách;
+4. Nhấp **Test** trên hàng của bot: một dòng xanh xuất hiện và nhóm
+   nhận tin nhắn test:
 
-   ![Test succeeded: green message under the bot row](images/chatbots_test_ok_en.png)
+   ![Test thành công: thông báo xanh dưới hàng bot](images/chatbots_test_ok_en.png)
 
-When a test fails, Feishu's real error shows under the row — fix it and
-test again; error meanings are in [Chat bots](chat-bots.md#faq).
+Khi test thất bại, lỗi thật của Feishu hiện dưới hàng — sửa nó và
+test lại; ý nghĩa lỗi nằm trong [Chat bot](chat-bots.md#faq).

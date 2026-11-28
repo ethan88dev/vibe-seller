@@ -1,137 +1,136 @@
 ---
-description: Add a custom MCP server — connect an outside MCP service (e.g. Xiyou Insight keyword data) so the AI in your tasks can use its tools. Copy the config, paste and save, use it in a task, and how it differs from MCP setup.
+description: Thêm MCP server tùy chỉnh — kết nối dịch vụ MCP bên ngoài (vd dữ liệu từ khóa Xiyou Insight) để AI trong tác vụ dùng được công cụ của nó. Copy config, dán và lưu, dùng trong tác vụ, và nó khác MCP setup thế nào.
 ---
 
-# Add a Custom MCP Server
+# Thêm MCP server tùy chỉnh
 
-Many data services offer MCP (a common way for an AI to call outside
-tools): keyword and competitor data, category research, translation,
-your own internal systems… Add such a service as a **custom MCP
-server** and every task in Vibe Seller can call its tools. With Xiyou
-Insight (西柚洞察) added, for example, you just say "use Xiyou to look up
-last week's search volume for *yoga mat* in the US" and the AI calls
-Xiyou's keyword tool to fetch it.
+Nhiều dịch vụ dữ liệu cung cấp MCP (cách phổ biến để AI gọi công cụ
+bên ngoài): dữ liệu từ khóa và đối thủ, nghiên cứu danh mục, dịch thuật,
+hệ thống nội bộ của chính bạn… Thêm một dịch vụ như vậy làm **MCP server
+tùy chỉnh** và mọi tác vụ trong Vibe Seller có thể gọi công cụ của nó. Ví dụ với Xiyou
+Insight (西柚洞察) đã thêm, bạn chỉ cần nói "dùng Xiyou tra
+lượng tìm kiếm tuần trước của *yoga mat* ở Mỹ" và AI gọi
+công cụ từ khóa của Xiyou để lấy.
 
-## Two directions — don't mix them up
+## Hai chiều — đừng nhầm lẫn
 
-Vibe Seller works with MCP in two directions, set up in different places:
+Vibe Seller làm việc với MCP theo hai chiều, cài đặt ở những nơi khác nhau:
 
-| | Add a custom MCP server (this page) | [MCP setup](mcp.md) |
+| | Thêm MCP server tùy chỉnh (trang này) | [MCP setup](mcp.md) |
 |---|---|---|
-| Who calls whom | Vibe Seller's tasks **call an outside service** | An outside AI tool **calls Vibe Seller** |
-| Example | A task pulls keyword data from Xiyou Insight | Codex asks Vibe Seller to create a task |
-| Where to set it up | Settings → Integrations → Custom MCP servers | Settings → Integrations → API Key, then in the outside tool |
-| What you need | The service's MCP config (with its token) | A Vibe Seller API key (starts with `vst_`) |
+| Ai gọi ai | Tác vụ của Vibe Seller **gọi dịch vụ bên ngoài** | Công cụ AI bên ngoài **gọi Vibe Seller** |
+| Ví dụ | Tác vụ lấy dữ liệu từ khóa từ Xiyou Insight | Codex nhờ Vibe Seller tạo tác vụ |
+| Cài đặt ở đâu | Cài đặt → Tích hợp → MCP server tùy chỉnh | Cài đặt → Tích hợp → API Key, rồi trong công cụ bên ngoài |
+| Bạn cần | MCP config của dịch vụ (kèm token) | API key Vibe Seller (bắt đầu bằng `vst_`) |
 
-In one line: **to give Vibe Seller a new ability, add a custom MCP
-server; to drive Vibe Seller from another AI tool, see MCP setup.**
+Tóm một câu: **để tặng Vibe Seller khả năng mới, thêm MCP server
+tùy chỉnh; để điều khiển Vibe Seller từ công cụ AI khác, xem MCP setup.**
 
-## Example: Xiyou Insight
+## Ví dụ: Xiyou Insight
 
-### Step 1: Copy the MCP config from the service
+### Bước 1: Copy MCP config từ dịch vụ
 
-Sign in to the [Xiyou Insight platform](https://platform.xydc.com/docs/mcp-access)
-and open Console → MCP credentials (MCP 凭证管理). Create an MCP token if
-you have none, then click **复制配置** (copy config) on its row:
+Đăng nhập [nền tảng Xiyou Insight](https://platform.xydc.com/docs/mcp-access)
+và mở Console → MCP credentials (MCP 凭证管理). Tạo MCP token nếu
+chưa có, rồi nhấp **复制配置** (copy config) trên hàng của nó:
 
-![Xiyou Insight console: the MCP credentials page and its copy-config button](images/custom_mcp_xydc_console_zh.png)
+![Console Xiyou Insight: trang MCP credentials và nút copy-config](images/custom_mcp_xydc_console_zh.png)
 
-What you copy is a block of JSON like:
+Thứ bạn copy là một block JSON như:
 
 ```json
 {
   "mcpServers": {
     "xydc-mcp": {
       "url": "https://mcp.xydc.com/mcp",
-      "headers": { "Authorization": "Bearer <your MCP token>" }
+      "headers": { "Authorization": "Bearer <MCP token của bạn>" }
     }
   }
 }
 ```
 
-Other services work the same way: look for an "MCP setup", "MCP config"
-or "Claude Code config" page and copy the `{"mcpServers": …}` block.
+Các dịch vụ khác cũng tương tự: tìm trang "MCP setup", "MCP config"
+hoặc "Claude Code config" và copy block `{"mcpServers": …}`.
 
-### Step 2: Paste it into Vibe Seller
+### Bước 2: Dán vào Vibe Seller
 
-In Vibe Seller open **Settings → Integrations**, scroll to the **Custom
-MCP servers** card at the bottom and click **Add MCP**:
+Trong Vibe Seller mở **Cài đặt → Tích hợp**, cuộn tới thẻ **MCP
+server tùy chỉnh** ở dưới cùng và nhấp **Thêm MCP**:
 
-![The Custom MCP servers card in Settings → Integrations](images/custom_mcp_card_empty_en.png)
+![Thẻ MCP server tùy chỉnh trong Cài đặt → Tích hợp](images/custom_mcp_card_empty_en.png)
 
-Paste what you copied and click **Save**:
+Dán thứ bạn đã copy và nhấp **Lưu**:
 
-![Pasting Xiyou Insight's MCP config](images/custom_mcp_paste_en.png)
+![Dán MCP config của Xiyou Insight](images/custom_mcp_paste_en.png)
 
-- A whole "install this MCP for me, here is my token {…}" blurb is fine —
-  the text around the JSON is ignored.
-- Give it a **name** you'll recognise, e.g. "Xiyou MCP". Later, say
-  "use Xiyou MCP…" in a task and the AI knows which tools you mean.
-- Pasting just the URL (Xiyou's 复制链接) works too.
+- Một đoạn văn kiểu "hãy cài MCP này cho tôi, đây là token của tôi {…}" cũng được —
+  văn bản quanh JSON bị bỏ qua.
+- Đặt cho nó một **tên** bạn nhận ra, vd "Xiyou MCP". Sau này, nói
+  "dùng Xiyou MCP…" trong tác vụ và AI biết bạn muốn công cụ nào.
+- Chỉ dán URL (复制链接 của Xiyou) cũng được.
 
-### Step 3: Saving checks the connection
+### Bước 3: Lưu sẽ kiểm tra kết nối
 
-**Save** connects to the service first. It is saved only if it
-connects, and then shows "Connected to xiyou-insight — 62 tools"; if it
-can't connect you see why and nothing is saved. **Show tools** lists
-everything the service offers:
+**Lưu** kết nối tới dịch vụ trước. Nó chỉ được lưu khi kết nối
+thành công, và khi đó hiện "Đã kết nối tới xiyou-insight — 62 công cụ"; nếu
+không kết nối được bạn thấy lý do và không gì được lưu. **Xem công cụ** liệt kê
+mọi thứ dịch vụ cung cấp:
 
-![Connected, listing Xiyou Insight's tools](images/custom_mcp_connected_en.png)
+![Đã kết nối, liệt kê công cụ của Xiyou Insight](images/custom_mcp_connected_en.png)
 
-### Step 4: Use it in a task
+### Bước 4: Dùng trong tác vụ
 
-Just say so when you create a task:
+Chỉ cần nói khi tạo tác vụ:
 
-> Use Xiyou Insight to look up last week's search volume, ABA rank and
-> suggested bid (CPC) for the keyword *yoga mat* in the US, put them in
-> a small table, and say which Xiyou tool the data came from.
+> Dùng Xiyou Insight tra lượng tìm kiếm tuần trước, ABA rank và
+> bid đề xuất (CPC) của từ khóa *yoga mat* ở Mỹ, đưa vào
+> một bảng nhỏ, và nêu dữ liệu đến từ công cụ Xiyou nào.
 
-While it runs, the conversation shows a "Used Xydc" step; open it to
-see which of its tools ran (here, Get keyword info):
+Khi chạy, hội thoại hiện bước "Đã dùng Xydc"; mở nó để
+xem công cụ nào của nó đã chạy (ở đây, Get keyword info):
 
-![The task calls Xiyou Insight's keyword tool and builds the table](images/custom_mcp_task_result_zh.png)
+![Tác vụ gọi công cụ từ khóa của Xiyou Insight và dựng bảng](images/custom_mcp_task_result_zh.png)
 
-## Good to know
+## Nên biết
 
-- Only an admin can add, turn off or delete servers.
-- Once added, every user's tasks can use it, scheduled ones included;
-  changes apply from a task's next run.
-- **Turn off** a server to pause it — no need to delete it.
-- Only add services you trust: when a task calls one of its tools, what
-  the call carries (keywords, say) goes to that service and is billed by
-  its rules.
+- Chỉ admin được thêm, tắt hoặc xóa server.
+- Khi đã thêm, tác vụ của mọi user dùng được, kể cả tác vụ lên lịch;
+  thay đổi áp dụng từ lần chạy tiếp theo của tác vụ.
+- **Tắt** server để tạm dừng nó — không cần xóa.
+- Chỉ thêm dịch vụ bạn tin: khi tác vụ gọi một công cụ của nó, thứ
+  cuộc gọi mang theo (từ khóa, chẳng hạn) đi tới dịch vụ đó và bị tính phí theo
+  quy tắc của nó.
 
 ## FAQ
 
-**Saving says "the token is wrong or no longer valid"**
+**Lưu báo "token sai hoặc không còn hợp lệ"**
 {: #token-invalid }
 
-The token is mistyped, deleted or switched off. Check it in the
-service's console, copy the config again and paste it.
+Token bị gõ sai, đã xóa hoặc bị tắt. Kiểm tra nó trong
+console của dịch vụ, copy config lần nữa và dán lại.
 
-**It says a header still has the sample text**
+**Nó báo một header vẫn còn văn bản mẫu**
 {: #sample-header }
 
-You pasted the sample from the service's docs, with its "your token here"
-text still in place. Copy the config with your real token from the
-service's console.
+Bạn đã dán bản mẫu từ tài liệu dịch vụ, còn nguyên chữ "your token here".
+Copy config với token thật của bạn từ console của dịch vụ.
 
-**It says the service needs an OAuth sign-in**
+**Nó báo dịch vụ cần đăng nhập OAuth**
 {: #oauth-sign-in }
 
-Tasks run on their own, so nobody is there to authorize. Use the
-token / API key option the service offers instead.
+Tác vụ tự chạy, nên không có ai ủy quyền. Hãy dùng
+tùy chọn token / API key mà dịch vụ cung cấp thay thế.
 
-**It says the config has a `${…}` variable**
+**Nó báo config có biến `${…}`**
 {: #config-variable }
 
-Replace the `${…}` with the real token and save again.
+Thay `${…}` bằng token thật và lưu lại.
 
-**Changing the token**
+**Đổi token**
 
-Copy the config from the service again, click **Add MCP** and paste it;
-when asked about the existing name, choose to replace.
+Copy config từ dịch vụ lần nữa, nhấp **Thêm MCP** và dán;
+khi được hỏi về tên đã tồn tại, chọn thay thế.
 
-**A task doesn't use it**
+**Tác vụ không dùng nó**
 
-Name it in the task with the name you gave it ("use Xiyou MCP…").
+Gọi tên nó trong tác vụ bằng tên bạn đã đặt ("dùng Xiyou MCP…").

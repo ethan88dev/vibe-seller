@@ -1,60 +1,60 @@
 ---
-description: 'Connect Vibe Seller to WorkBuddy: paste the JSON from the dialog into the connector editor and trust it, or write it into mcp.json — then check it works, change or remove it.'
+description: 'Kết nối Vibe Seller với WorkBuddy: dán JSON từ hộp thoại vào editor connector và trust nó, hoặc ghi vào mcp.json — rồi kiểm tra hoạt động, thay đổi hoặc gỡ bỏ.'
 ---
 
-# Connect Vibe Seller to WorkBuddy
+# Kết nối Vibe Seller với WorkBuddy
 
-Once it's connected, you can ask WorkBuddy to create Vibe Seller tasks, follow
-their progress and answer their questions.
+Khi đã kết nối, bạn có thể nhờ WorkBuddy tạo tác vụ Vibe Seller, theo
+tiến độ và trả lời câu hỏi của chúng.
 
-Two things to get ready first:
+Hai thứ cần chuẩn bị trước:
 
-1. An API key — see [First: create an API key](mcp.md#first-create-an-api-key).
-   Right after you create it, the dialog shows your server address and a
-   ready-made WorkBuddy config;
-2. WorkBuddy itself, installed from [workbuddy.cn](https://www.workbuddy.cn)
-   (China) or [workbuddy.ai](https://www.workbuddy.ai) (international).
+1. Một API key — xem [Trước tiên: tạo API key](mcp.md#first-create-an-api-key).
+   Ngay sau khi tạo, hộp thoại hiện địa chỉ server và
+   config WorkBuddy làm sẵn;
+2. Bản thân WorkBuddy, cài từ [workbuddy.cn](https://www.workbuddy.cn)
+   (China) hoặc [workbuddy.ai](https://www.workbuddy.ai) (quốc tế).
 
-## Connect
+## Kết nối
 
-=== "In the app"
+=== "Trong ứng dụng"
 
-    1. Open **Experts · Skills · Connectors** in the left column and switch
-       to the **Connectors** tab.
+    1. Mở **Experts · Skills · Connectors** trong cột trái và chuyển
+       sang tab **Connectors**.
 
-        ![The Connectors tab in the left column](images/mcp_workbuddy_win_01_sidebar_connectors_en.png)
+        ![Tab Connectors trong cột trái](images/mcp_workbuddy_win_01_sidebar_connectors_en.png)
 
-    2. In the **Custom connectors** area, click **+ Add MCP** under
-       **MCP Server Management** to open the editor.
+    2. Trong vùng **Custom connectors**, nhấp **+ Add MCP** dưới
+       **MCP Server Management** để mở editor.
 
-        ![The Custom connectors area](images/mcp_workbuddy_win_02_connectors_custom_en.png)
+        ![Vùng Custom connectors](images/mcp_workbuddy_win_02_connectors_custom_en.png)
 
-        ![+ Add MCP under MCP Server Management](images/mcp_workbuddy_win_03_mcp_management_add_en.png)
+        ![+ Add MCP dưới MCP Server Management](images/mcp_workbuddy_win_03_mcp_management_add_en.png)
 
-    3. Copy the JSON from the dialog's **In the app** tab, paste it into the
-       editor and click **Save**. The editor starts with an empty
-       `{"mcpServers": {}}`, so `Ctrl+A` then `Ctrl+V` works.
+    3. Copy JSON từ tab **Trong ứng dụng** của hộp thoại, dán vào
+       editor và nhấp **Save**. Editor khởi đầu với
+       `{"mcpServers": {}}` trống, nên `Ctrl+A` rồi `Ctrl+V` là được.
 
-        ![Pasting the config, then Save](images/mcp_workbuddy_win_04_paste_json_save_en.png)
+        ![Dán config, rồi Save](images/mcp_workbuddy_win_04_paste_json_save_en.png)
 
-        !!! warning "If the editor already lists other servers, don't select-all-replace"
-            Selecting all and replacing would delete those servers too. Add
-            just the `"vibe-seller": {…}` entry inside the `mcpServers`
-            braces, then save.
+        !!! warning "Nếu editor đã liệt kê server khác, đừng chọn-tất-cả-thay-thế"
+            Chọn tất cả và thay thế sẽ xóa luôn các server đó. Chỉ thêm
+            mục `"vibe-seller": {…}` vào trong ngoặc của `mcpServers`,
+            rồi lưu.
 
-    4. Back in the list, click **Trust** on `vibe-seller`. It enables and the
-       list reads `32/32 tools enabled`.
+    4. Quay lại danh sách, nhấp **Trust** trên `vibe-seller`. Nó bật và
+       danh sách hiện `32/32 tools enabled`.
 
-        ![Click Trust](images/mcp_workbuddy_win_06_list_trust_en.png)
+        ![Nhấp Trust](images/mcp_workbuddy_win_06_list_trust_en.png)
 
-        ![Trusted: 32/32 tools enabled](images/mcp_workbuddy_win_07_trusted_enabled_en.png)
+        ![Đã trust: 32/32 tools enabled](images/mcp_workbuddy_win_07_trusted_enabled_en.png)
 
-=== "Command line / config file"
+=== "Dòng lệnh / file config"
 
-    The file is `~/.workbuddy/mcp.json` — on Windows
-    `%USERPROFILE%\.workbuddy\mcp.json`. Write the JSON from the dialog's
-    **In the app** tab into it, save, reopen WorkBuddy and click **Trust** in
-    the list. The block looks like this:
+    File là `~/.workbuddy/mcp.json` — trên Windows
+    `%USERPROFILE%\.workbuddy\mcp.json`. Ghi JSON từ tab
+    **Trong ứng dụng** của hộp thoại vào nó, lưu, mở lại WorkBuddy và nhấp **Trust** trong
+    danh sách. Block trông như sau:
 
     ```json
     {
@@ -69,25 +69,25 @@ Two things to get ready first:
     }
     ```
 
-## Check it works
+## Kiểm tra hoạt động
 
-Start a new chat and ask “how many stores are in vibe-seller right now?”. If it
-names your stores, you're connected.
+Bắt đầu chat mới và hỏi "hiện có bao nhiêu gian hàng trong vibe-seller?". Nếu nó
+nêu tên gian hàng của bạn, bạn đã kết nối.
 
-![The answer, with the store count](images/mcp_workbuddy_win_08_verify_answer_en.png)
+![Câu trả lời, với số gian hàng](images/mcp_workbuddy_win_08_verify_answer_en.png)
 
-## Change or remove
+## Thay đổi hoặc gỡ bỏ
 
-To pause it, flip the switch off in the list. To remove it, click **+ Add MCP**
-again, delete the `"vibe-seller": {…}` entry in the editor and save.
+Để tạm dừng, gạt công tắc tắt trong danh sách. Để gỡ, nhấp **+ Add MCP**
+lần nữa, xóa mục `"vibe-seller": {…}` trong editor và lưu.
 
-![Deleting the vibe-seller entry in the editor](images/mcp_workbuddy_win_10_edit_to_remove_en.png)
+![Xóa mục vibe-seller trong editor](images/mcp_workbuddy_win_10_edit_to_remove_en.png)
 
-![After removal, vibe-seller is gone from the list](images/mcp_workbuddy_win_11_after_remove_en.png)
+![Sau khi gỡ, vibe-seller biến mất khỏi danh sách](images/mcp_workbuddy_win_11_after_remove_en.png)
 
-## Next
+## Tiếp theo
 
-See [What you can ask](mcp.md#what-you-can-ask) for what to say once you're
-connected, and [Examples](examples.md) for full walkthroughs.
+Xem [Bạn có thể yêu cầu gì](mcp.md#what-you-can-ask) để biết nói gì khi đã
+kết nối, và [Ví dụ](examples.md) cho các hướng dẫn đầy đủ.
 
-![Demo: driving Vibe Seller from WorkBuddy — waits sped up](images/mcp_workbuddy_demo_en.gif)
+![Demo: điều khiển Vibe Seller từ WorkBuddy — đã tua nhanh lúc chờ](images/mcp_workbuddy_demo_en.gif)

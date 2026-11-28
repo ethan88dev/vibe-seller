@@ -1,170 +1,170 @@
 ---
-description: Keep the computer that runs Vibe Seller awake around the clock — one complete how-to each for desktop Macs, MacBooks and Windows — no sleep on power, start up after a power cut, automatic login, and Vibe Seller starting after login.
+description: Giữ máy tính chạy Vibe Seller luôn thức suốt ngày đêm — mỗi loại máy một hướng dẫn hoàn chỉnh cho Mac desktop, MacBook và Windows — không sleep khi cắm điện, tự khởi động sau mất điện, tự đăng nhập, và Vibe Seller khởi động sau đăng nhập.
 ---
 
-# Keep It Running 24/7
+# Chạy 24/7
 
-A scheduled task (say, a report export at 3 a.m.) only runs when two things are true:
-**the computer is awake** and **Vibe Seller is running**. If the computer is asleep, shut
-down, or sitting at the login screen after a reboot, the task is skipped when its time
-comes. **A missed run is not made up later** — the schedule just waits for the next one.
+Một tác vụ lên lịch (ví dụ xuất báo cáo lúc 3 giờ sáng) chỉ chạy khi hai điều đúng:
+**máy tính đang thức** và **Vibe Seller đang chạy**. Nếu máy tính đang sleep, đã tắt,
+hoặc đang ở màn hình đăng nhập sau khi khởi động lại, tác vụ bị bỏ qua khi đến giờ.
+**Lần chạy bị lỡ không được chạy bù sau** — lịch trình chỉ chờ lần tiếp theo.
 
-Pick your computer and follow its steps from top to bottom:
+Chọn máy tính của bạn và làm theo các bước từ trên xuống dưới:
 
-- [Mac mini / iMac (desktop Mac)](#mac-mini--imac-desktop-mac)
+- [Mac mini / iMac (Mac desktop)](#mac-mini--imac-desktop-mac)
 - [MacBook](#macbook)
 - [Windows](#windows)
 
-One rule first: **screen off and locked is fine; asleep or logged out is not.**
+Một quy tắc trước: **màn hình tắt và khóa thì không sao; sleep hoặc đăng xuất thì không được.**
 
-Where a step has **GUI / Command line** tabs, **pick one** and follow it — you don't need both.
+Khi một bước có tab **GUI / Dòng lệnh**, **chọn một** và làm theo — bạn không cần cả hai.
 
-- A dark or locked screen doesn't affect tasks. Tested: on a Mac set to turn the display
-  off and lock after 5 minutes, the overnight scheduled tasks for Ziniao stores finish every night.
-- While the computer sleeps, everything is paused and no task fires.
-- Logging out closes Vibe Seller and the browsers. Locking keeps you logged in; logging out doesn't.
+- Màn hình tối hay khóa không ảnh hưởng tác vụ. Đã kiểm chứng: trên Mac cài tắt màn hình
+  và khóa sau 5 phút, các tác vụ lên lịch qua đêm cho gian hàng Ziniao vẫn hoàn thành mỗi đêm.
+- Khi máy tính sleep, mọi thứ tạm dừng và không tác vụ nào kích hoạt.
+- Đăng xuất sẽ đóng Vibe Seller và các trình duyệt. Khóa màn hình thì bạn vẫn đăng nhập; đăng xuất thì không.
 
-## Mac mini / iMac (desktop Mac)
+## Mac mini / iMac (Mac desktop) {#mac-mini--imac-desktop-mac}
 
-1. **No sleep while plugged in.**
+1. **Không sleep khi cắm điện.**
 
     === "GUI"
 
-        Open **System Settings → Energy** (Chinese UI: 系统设置 → 能耗, or 能源 on some
-        versions) and turn on "**Prevent automatic sleeping when the display is off**"
-        (显示器关闭时，防止自动进入睡眠). When the screen turns off is up to you, under
+        Mở **System Settings → Energy** (bản tiếng Trung: 系统设置 → 能耗, hoặc 能源 ở một số
+        phiên bản) và bật "**Prevent automatic sleeping when the display is off**"
+        (显示器关闭时，防止自动进入睡眠). Khi nào màn hình tắt là tùy bạn, trong
         **System Settings → Lock Screen**.
 
-    === "Command line"
+    === "Dòng lệnh"
 
-        In Terminal (it asks for your login password):
+        Trong Terminal (nó hỏi mật khẩu đăng nhập):
 
         ```bash
         sudo pmset -c sleep 0 displaysleep 10
-        pmset -g    # check: the sleep line should read 0
+        pmset -g    # kiểm tra: dòng sleep phải là 0
         ```
 
-2. **Start up after a power cut.**
+2. **Tự khởi động sau mất điện.**
 
     === "GUI"
 
-        Also in **System Settings → Energy**, turn on "**Start up automatically after a power
-        failure**" (断电后自动启动). Some newer Macs show "**Start up when power is connected**"
-        (接入电源时启动) instead — choose **After power failure**.
+        Cũng trong **System Settings → Energy**, bật "**Start up automatically after a power
+        failure**" (断电后自动启动). Một số Mac mới hiện "**Start up when power is connected**"
+        (接入电源时启动) thay thế — chọn **After power failure**.
 
-    === "Command line"
+    === "Dòng lệnh"
 
         ```bash
         sudo pmset -a autorestart 1
         ```
 
-3. **Log in automatically.** Open **System Settings → Users & Groups** (用户与群组) and pick
-   your account under "**Automatically log in as**" (自动以此身份登录), then enter its password.
+3. **Tự đăng nhập.** Mở **System Settings → Users & Groups** (用户与群组) và chọn
+   tài khoản của bạn dưới "**Automatically log in as**" (自动以此身份登录), rồi nhập mật khẩu.
 
-    If the option is greyed out, FileVault is usually on — the pane says "Automatic login
-    can't be turned on because FileVault is enabled." Whether to turn FileVault off for this
-    is your call: with automatic login, anyone who can reach the machine can power it on into
-    your account, so keep it somewhere safe. Check the current state with
+    Nếu tùy chọn bị xám, thường là FileVault đang bật — pane ghi "Automatic login
+    can't be turned on because FileVault is enabled." Có tắt FileVault vì việc này hay không
+    là quyết định của bạn: với tự đăng nhập, bất cứ ai chạm được máy đều bật nó vào
+    tài khoản của bạn, nên hãy đặt máy ở nơi an toàn. Kiểm tra trạng thái hiện tại bằng
     `sysadminctl -autologin status`.
 
-4. **Make Vibe Seller start after login.** In Terminal:
+4. **Cho Vibe Seller khởi động sau đăng nhập.** Trong Terminal:
 
     ```bash
     vibe-seller autostart on
     ```
 
-    From then on every login runs `vibe-seller start` once; if the server isn't running
-    right now, this command starts it too.
+    Từ đó mỗi lần đăng nhập chạy `vibe-seller start` một lần; nếu server chưa chạy
+    ngay lúc này, lệnh này cũng khởi động nó luôn.
 
-    - Check: `vibe-seller autostart status` should say "Start at login: on".
-    - Turn it off: `vibe-seller autostart off`.
-    - Not on the default port 7777? Add `--port <port>` to all three commands.
-    - Nothing to redo after `vibe-seller upgrade`.
+    - Kiểm tra: `vibe-seller autostart status` phải ghi "Start at login: on".
+    - Tắt nó: `vibe-seller autostart off`.
+    - Không dùng cổng mặc định 7777? Thêm `--port <port>` vào cả ba lệnh.
+    - Không cần làm lại gì sau `vibe-seller upgrade`.
 
-    It starts the server once per login; it does not restart it if it crashes. For crash
-    restarts, or if you run from a source checkout, see
-    [macOS Deployment — Auto-Launch on Login](macos-setup.md).
+    Nó khởi động server một lần mỗi lần đăng nhập; không tự khởi động lại nếu crash. Để khởi động lại
+    khi crash, hoặc nếu bạn chạy từ source checkout, xem
+    [Triển khai macOS — Tự khởi chạy khi đăng nhập](macos-setup.md).
 
-5. **Ziniao stores:** see [Ziniao stores](#ziniao-stores) below.
+5. **Gian hàng Ziniao:** xem [Gian hàng Ziniao](#ziniao-stores) bên dưới.
 
-6. **Test it with a restart:** see [Test it once](#test-it-once).
+6. **Kiểm tra bằng một lần khởi động lại:** xem [Kiểm tra một lần](#test-it-once).
 
-## MacBook
+## MacBook {#macbook}
 
-1. **Keep it plugged in, lid open.** Closing a MacBook's lid puts it to sleep, and tasks
-   stop. Leave it open; the screen turns itself off. Apple's closed-display mode is the
-   exception: it needs the power adapter, an external display, and an external keyboard and
-   mouse connected.
+1. **Giữ cắm sạc, mở nắp.** Gập nắp MacBook khiến nó sleep, và tác vụ
+   dừng. Để nắp mở; màn hình tự tắt. Chế độ closed-display của Apple là
+   ngoại lệ: nó cần adapter nguồn, màn hình ngoài, và bàn phím
+   chuột ngoài kết nối.
 
-2. **No sleep while plugged in.**
+2. **Không sleep khi cắm điện.**
 
     === "GUI"
 
-        Open **System Settings → Battery** and click **Options** (系统设置 → 电池 → 选项),
-        then turn on "**Prevent automatic sleeping on power adapter when the display is off**"
-        (使用电源适配器供电且显示器关闭时，防止自动进入睡眠). When the screen turns off is set in
-        **System Settings → Lock Screen** under "**Turn display off on power adapter when
-        inactive**" — any value works.
+        Mở **System Settings → Battery** và nhấp **Options** (系统设置 → 电池 → 选项),
+        rồi bật "**Prevent automatic sleeping on power adapter when the display is off**"
+        (使用电源适配器供电且显示器关闭时，防止自动进入睡眠). Khi nào màn hình tắt đặt trong
+        **System Settings → Lock Screen** dưới "**Turn display off on power adapter when
+        inactive**" — giá trị nào cũng được.
 
-    === "Command line"
+    === "Dòng lệnh"
 
-        In Terminal (it asks for your login password):
+        Trong Terminal (nó hỏi mật khẩu đăng nhập):
 
         ```bash
         sudo pmset -c sleep 0 displaysleep 10
-        pmset -g    # check: the sleep line should read 0
+        pmset -g    # kiểm tra: dòng sleep phải là 0
         ```
 
-        `-c` means it only applies on the charger; on battery the Mac still sleeps as usual.
+        `-c` nghĩa là chỉ áp dụng khi cắm sạc; chạy pin thì Mac vẫn sleep như thường.
 
-3. **Log in automatically.** Open **System Settings → Users & Groups** (用户与群组) and pick
-   your account under "**Automatically log in as**" (自动以此身份登录), then enter its password.
+3. **Tự đăng nhập.** Mở **System Settings → Users & Groups** (用户与群组) và chọn
+   tài khoản của bạn dưới "**Automatically log in as**" (自动以此身份登录), rồi nhập mật khẩu.
 
-    If the option is greyed out, FileVault is usually on — the pane says "Automatic login
-    can't be turned on because FileVault is enabled." Whether to turn FileVault off for this
-    is your call: with automatic login, anyone who can reach the machine can power it on into
-    your account. Check the current state with `sysadminctl -autologin status`.
+    Nếu tùy chọn bị xám, thường là FileVault đang bật — pane ghi "Automatic login
+    can't be turned on because FileVault is enabled." Có tắt FileVault vì việc này hay không
+    là quyết định của bạn: với tự đăng nhập, bất cứ ai chạm được máy đều bật nó vào
+    tài khoản của bạn. Kiểm tra trạng thái hiện tại bằng `sysadminctl -autologin status`.
 
-4. **Make Vibe Seller start after login.** In Terminal:
+4. **Cho Vibe Seller khởi động sau đăng nhập.** Trong Terminal:
 
     ```bash
     vibe-seller autostart on
     ```
 
-    From then on every login runs `vibe-seller start` once; if the server isn't running
-    right now, this command starts it too.
+    Từ đó mỗi lần đăng nhập chạy `vibe-seller start` một lần; nếu server chưa chạy
+    ngay lúc này, lệnh này cũng khởi động nó luôn.
 
-    - Check: `vibe-seller autostart status` should say "Start at login: on".
-    - Turn it off: `vibe-seller autostart off`.
-    - Not on the default port 7777? Add `--port <port>` to all three commands.
-    - Nothing to redo after `vibe-seller upgrade`.
+    - Kiểm tra: `vibe-seller autostart status` phải ghi "Start at login: on".
+    - Tắt nó: `vibe-seller autostart off`.
+    - Không dùng cổng mặc định 7777? Thêm `--port <port>` vào cả ba lệnh.
+    - Không cần làm lại gì sau `vibe-seller upgrade`.
 
-    It starts the server once per login and does not restart it if it crashes; for that see
-    [macOS Deployment — Auto-Launch on Login](macos-setup.md).
+    Nó khởi động server một lần mỗi lần đăng nhập và không tự khởi động lại nếu crash; cho việc đó xem
+    [Triển khai macOS — Tự khởi chạy khi đăng nhập](macos-setup.md).
 
-5. **Ziniao stores:** see [Ziniao stores](#ziniao-stores) below.
+5. **Gian hàng Ziniao:** xem [Gian hàng Ziniao](#ziniao-stores) bên dưới.
 
-6. **Test it with a restart:** see [Test it once](#test-it-once).
+6. **Kiểm tra bằng một lần khởi động lại:** xem [Kiểm tra một lần](#test-it-once).
 
-## Windows
+## Windows {#windows}
 
-This covers the [native Windows installer](install.md).
-For the WSL2 setup see the [Windows + WSL2 Deployment Guide](windows-setup.md).
+Phần này áp dụng cho [trình cài đặt Windows native](install.md).
+Cho cài đặt WSL2 xem [Hướng dẫn triển khai Windows + WSL2](windows-setup.md).
 
-1. **No sleep while plugged in.**
+1. **Không sleep khi cắm điện.**
 
     === "GUI"
 
-        Windows 11: open **Settings → System → Power & battery**, expand **Screen, sleep, &
-        hibernate timeouts** (设置 → 系统 → 电源 & 电池 → 屏幕、睡眠 & 休眠超时), and set the
-        plugged-in "**Make my device sleep after**" (在以下时间后使设备进入睡眠状态) to **Never**.
-        "**Turn my screen off after**" (在以下操作后关闭我的屏幕) can be anything.
+        Windows 11: mở **Settings → System → Power & battery**, mở rộng **Screen, sleep, &
+        hibernate timeouts** (设置 → 系统 → 电源 & 电池 → 屏幕、睡眠 & 休眠超时), và đặt
+        "**Make my device sleep after**" khi cắm điện (在以下时间后使设备进入睡眠状态) thành **Never**.
+        "**Turn my screen off after**" (在以下操作后关闭我的屏幕) để gì cũng được.
 
-        On Windows 10, use the **Command line** tab.
+        Trên Windows 10, dùng tab **Dòng lệnh**.
 
-    === "Command line"
+    === "Dòng lệnh"
 
-        Works on Windows 10 and 11: search the Start menu for PowerShell, open it, and paste:
+        Hoạt động trên Windows 10 và 11: tìm PowerShell trong Start menu, mở nó, và dán:
 
         ```powershell
         powercfg /change standby-timeout-ac 0
@@ -172,65 +172,65 @@ For the WSL2 setup see the [Windows + WSL2 Deployment Guide](windows-setup.md).
         powercfg /change monitor-timeout-ac 10
         ```
 
-        The first two lines mean never sleep and never hibernate on AC power; the third turns
-        the screen off after 10 minutes. To switch hibernation off completely, right-click
-        PowerShell, choose **Run as administrator**, and run `powercfg /hibernate off`.
+        Hai dòng đầu nghĩa là không bao giờ sleep và không bao giờ hibernate khi cắm điện; dòng thứ ba tắt
+        màn hình sau 10 phút. Để tắt hibernation hoàn toàn, nhấp chuột phải
+        PowerShell, chọn **Run as administrator**, và chạy `powercfg /hibernate off`.
 
-2. **Start up after a power cut.** This lives in the PC's BIOS, not in Windows Settings.
-   Many desktops and mini PCs have an option usually called Restore on AC Power Loss or AC
-   Power Recovery; the name and location vary by maker, so check the motherboard or PC manual.
+2. **Tự khởi động sau mất điện.** Cái này nằm trong BIOS của máy, không phải Windows Settings.
+   Nhiều máy desktop và mini PC có tùy chọn thường gọi là Restore on AC Power Loss hoặc AC
+   Power Recovery; tên và vị trí khác nhau tùy hãng, nên hãy xem sách hướng dẫn bo mạch chủ hoặc máy.
 
-3. **Sign in automatically.** Use Microsoft's official
-   [Autologon](https://learn.microsoft.com/sysinternals/downloads/autologon) tool: download
-   and run it, fill in Username, Domain and Password, and click **Enable**. To turn it off,
-   run it again and click **Disable**; holding Shift during start-up skips automatic sign-in once.
+3. **Tự đăng nhập.** Dùng công cụ chính thức của Microsoft
+   [Autologon](https://learn.microsoft.com/sysinternals/downloads/autologon): tải
+   và chạy nó, điền Username, Domain và Password, và nhấp **Enable**. Để tắt,
+   chạy lại và nhấp **Disable**; giữ Shift lúc khởi động sẽ bỏ qua tự đăng nhập một lần.
 
-    The password is stored encrypted in the registry, but an administrator on this PC can
-    read it back, and anyone who can reach the machine can power it on into your account —
-    keep it somewhere safe.
+    Mật khẩu được lưu mã hóa trong registry, nhưng administrator trên máy này có thể
+    đọc lại nó, và bất cứ ai chạm được máy đều bật nó vào tài khoản của bạn —
+    hãy đặt máy ở nơi an toàn.
 
-4. **Vibe Seller starts after sign-in.** The installer already does this: after you sign
-   in, the Vibe Seller icon appears in the tray and the server runs in the background. Make
-   sure the tray's "**Start at login**" (开机自动启动) item is still ticked — it is the same
-   switch as Vibe Seller's entry on Task Manager's Startup page.
+4. **Vibe Seller khởi động sau đăng nhập.** Trình cài đặt đã làm việc này: sau khi bạn đăng
+   nhập, biểu tượng Vibe Seller xuất hiện ở khay và server chạy nền. Đảm
+   bảo mục "**Start at login**" (开机自动启动) của khay vẫn được tick — nó là cùng
+   công tắc với mục của Vibe Seller trên trang Startup của Task Manager.
 
-    The tray's "**Quit**" (退出) also stops the server, until the next sign-in. Don't click
-    it if you don't mean to.
+    Mục "**Quit**" (退出) của khay cũng dừng server, cho đến lần đăng nhập tiếp theo. Đừng nhấp
+    nó nếu bạn không có ý đó.
 
-5. **Keep Windows Update from restarting at night.** Put the hours your schedules usually
-   run inside **active hours**, and Windows tries to avoid restarting then:
+5. **Ngăn Windows Update khởi động lại ban đêm.** Đặt các giờ lịch trình của bạn thường
+   chạy vào trong **active hours**, và Windows sẽ cố tránh khởi động lại lúc đó:
 
-    - Windows 11: **Settings → Windows Update → Advanced options → Active hours**, set
-      **Adjust active hours** to **Manually**, then pick the start and end times
+    - Windows 11: **Settings → Windows Update → Advanced options → Active hours**, đặt
+      **Adjust active hours** thành **Manually**, rồi chọn giờ bắt đầu và kết thúc
       (设置 → Windows 更新 → 高级选项 → 使用时段 → 调整使用时段 → 手动).
     - Windows 10: **Settings → Update & Security → Windows Update → Change active hours**
       (设置 → 更新和安全 → Windows 更新 → 更改使用时段).
 
-    If it restarts anyway, automatic sign-in plus the tray's start-at-login bring Vibe Seller back.
+    Nếu nó vẫn khởi động lại, tự đăng nhập cộng start-at-login của khay sẽ đưa Vibe Seller quay lại.
 
-6. **Ziniao stores:** see [Ziniao stores](#ziniao-stores) below.
+6. **Gian hàng Ziniao:** xem [Gian hàng Ziniao](#ziniao-stores) bên dưới.
 
-7. **Test it with a restart:** see [Test it once](#test-it-once).
+7. **Kiểm tra bằng một lần khởi động lại:** xem [Kiểm tra một lần](#test-it-once).
 
-## Ziniao stores
+## Gian hàng Ziniao {#ziniao-stores}
 
-- **Ziniao doesn't need to stay open.** When a task starts, Vibe Seller launches Ziniao in
-  developer mode by itself — see [Ziniao: Setup & Common Errors](ziniao.md).
-- **Don't use Ziniao by hand on this computer at night.** Vibe Seller closes a Ziniao you
-  opened yourself before it opens a store.
-- **Log in to Ziniao by hand on this computer once, in advance.** The first login hits
-  "检测到您在新终端登录" (new device) and needs the main account's approval, which nobody
-  can give at 3 a.m. See
-  ["检测到您在新终端登录" when binding a store](ziniao.md#检测到您在新终端登录-when-binding-a-store).
-- **Chrome stores:** if the seller center asks for a slider or SMS check the first time,
-  you need to log in by hand once — see [Logins stick around](stores.md#logins-stick-around).
+- **Ziniao không cần mở sẵn.** Khi tác vụ bắt đầu, Vibe Seller tự khởi chạy Ziniao ở
+  developer mode — xem [Ziniao: Cài đặt & Lỗi thường gặp](ziniao.md).
+- **Đừng dùng Ziniao bằng tay trên máy này vào ban đêm.** Vibe Seller đóng Ziniao bạn
+  tự mở trước khi nó mở gian hàng.
+- **Đăng nhập Ziniao bằng tay trên máy này một lần, trước.** Lần đăng nhập đầu sẽ gặp
+  "检测到您在新终端登录" (thiết bị mới) và cần tài khoản chính phê duyệt, điều không ai
+  làm được lúc 3 giờ sáng. Xem
+  ["检测到您在新终端登录" khi liên kết gian hàng](ziniao.md#检测到您在新终端登录-when-binding-a-store).
+- **Gian hàng Chrome:** nếu seller center yêu cầu kéo slider hoặc xác minh SMS lần đầu,
+  bạn cần đăng nhập bằng tay một lần — xem [Đăng nhập được giữ lại](stores.md#logins-stick-around).
 
-## Test it once
+## Kiểm tra một lần {#test-it-once}
 
-1. Restart the computer and don't touch it.
-2. A few minutes later, open `http://<this computer's IP>:7777` from another device (see
-   [Access from the local network](install.md#access-from-the-local-network)). If it loads,
-   automatic login and auto-start both work. From outside, use a VPN or Tailscale; never
-   expose the port to the public internet.
-3. Create a schedule that fires a few minutes from now (see [Scheduled Tasks](schedules.md))
-   and check it still runs to completion after the screen has turned off.
+1. Khởi động lại máy tính và không chạm vào nó.
+2. Vài phút sau, mở `http://<IP của máy này>:7777` từ thiết bị khác (xem
+   [Truy cập từ mạng nội bộ](install.md#access-from-the-local-network)). Nếu nó tải được,
+   tự đăng nhập và tự khởi động đều hoạt động. Từ bên ngoài, dùng VPN hoặc Tailscale; không bao giờ
+   expose cổng ra internet công cộng.
+3. Tạo một lịch trình kích hoạt sau vài phút nữa (xem [Tác vụ lên lịch](schedules.md))
+   và kiểm tra nó vẫn chạy đến cùng sau khi màn hình đã tắt.

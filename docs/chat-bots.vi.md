@@ -1,262 +1,259 @@
 ---
-description: 'Push task results, reports and alerts straight into a group chat — chat-bot setup for WeCom / DingTalk / Feishu / Slack: create the bot, security settings, test-send and FAQ.'
+description: 'Đẩy kết quả tác vụ, báo cáo và cảnh báo thẳng vào nhóm chat — cài đặt chat bot cho WeCom / DingTalk / Feishu / Slack: tạo bot, cài đặt bảo mật, test gửi và FAQ.'
 ---
 
-# Chat bots (WeCom / DingTalk / Feishu / Slack)
+# Chat bot (WeCom / DingTalk / Feishu / Slack)
 
-Connect a group chat bot in Vibe Seller and task results, reports and
-alerts land in the group chat — no more copy-pasting. WeCom (企业微信),
-DingTalk (钉钉), Feishu / Lark (飞书) and Slack are all supported.
+Kết nối bot nhóm chat trong Vibe Seller và kết quả tác vụ, báo cáo và
+cảnh báo đổ vào nhóm chat — không còn copy-paste. Hỗ trợ WeCom (企业微信),
+DingTalk (钉钉), Feishu / Lark (飞书) và Slack.
 
-Once it is connected, say “send this weekly report to the ops group” —
-to a task, or as a follow-up — and the message goes out. To check a
-setup any time, hit **Test**. The bot only posts outward; reading the
-group back isn't wired up.
+Khi đã kết nối, nói "gửi báo cáo tuần này vào nhóm vận hành" —
+trong tác vụ, hoặc như tin nhắn tiếp theo — và tin nhắn được gửi đi. Để kiểm tra
+cài đặt bất cứ lúc nào, nhấn **Test**. Bot chỉ đăng chiều ra; đọc ngược
+nhóm chưa được nối.
 
-Where each integration is configured and how they divide up: see the
-[Integrations overview](integrations.en.md).
+Mỗi tích hợp được cấu hình ở đâu và chúng phân chia ra sao: xem
+[Tổng quan tích hợp](integrations.md).
 
-## What you get
+## Bạn được gì
 
-- Task results, alerts and reports posted to the group. The WeCom bot
-  can also send **files** (PDF, images, spreadsheets, up to 20 MB).
-- Nothing is posted automatically. A message goes out when you press
-  **Test**, or when an agent sends one because you asked it to. Task
-  completion notices still only appear in the Vibe Seller web UI.
-- One bot belongs to one group. To post into several groups, add
-  several bots.
+- Kết quả tác vụ, cảnh báo và báo cáo đăng vào nhóm. Bot WeCom
+  cũng gửi được **file** (PDF, ảnh, spreadsheet, tới 20 MB).
+- Không gì tự động đăng. Tin nhắn đi khi bạn nhấn
+  **Test**, hoặc khi agent gửi vì bạn yêu cầu. Thông báo
+  hoàn thành tác vụ vẫn chỉ xuất hiện trong web UI Vibe Seller.
+- Một bot thuộc một nhóm. Để đăng vào nhiều nhóm, thêm
+  nhiều bot.
 
-The four platforms differ slightly:
+Bốn nền tảng khác nhau chút ít:
 
 | | WeCom | DingTalk | Feishu / Lark | Slack |
 |---|---|---|---|---|
-| Where | internal groups only | normal + external groups | group chats | channels |
-| Security | none (the URL is the credential) | keyword / signing / IP range | keyword / signature / IP allowlist | none (the URL is the credential) |
-| Text | 2 KB | ~20 KB | 20 KB | 40,000 characters |
-| Markdown | 4 KB (reduced subset) | ~20 KB (title derived) | 20 KB (as a card) | 12,000 characters |
-| Files | ✔ up to 20 MB | ✘ | ✘ | ✘ |
-| Rate limit | 20 msgs/min | 20 msgs/min | 100 msgs/min | see Slack's docs |
+| Ở đâu | chỉ nhóm nội bộ | nhóm thường + external | nhóm chat | channel |
+| Bảo mật | không (URL là credential) | keyword / signing / IP range | keyword / signature / IP allowlist | không (URL là credential) |
+| Text | 2 KB | ~20 KB | 20 KB | 40.000 ký tự |
+| Markdown | 4 KB (tập rút gọn) | ~20 KB (tiêu đề suy ra) | 20 KB (dạng card) | 12.000 ký tự |
+| File | ✔ tới 20 MB | ✘ | ✘ | ✘ |
+| Giới hạn tốc độ | 20 tin/phút | 20 tin/phút | 100 tin/phút | xem tài liệu Slack |
 
-## What to prepare
+## Cần chuẩn bị gì
 
-1. A group you are allowed to add bots to (each platform's page covers
-   its own rules).
-2. The bot's **Webhook URL** — steps on
-   [your platform's page](#choose-your-platform). The URL *is* the
-   credential; never post it anywhere public.
-3. For DingTalk and Feishu: the **signing secret** and/or **keyword**
-   if you turn those security settings on.
+1. Một nhóm bạn được phép thêm bot (trang của từng nền tảng nêu
+   quy tắc riêng).
+2. **Webhook URL** của bot — các bước ở
+   [trang nền tảng của bạn](#choose-your-platform). URL *chính là*
+   credential; không bao giờ đăng nó nơi công khai.
+3. Với DingTalk và Feishu: **signing secret** và/hoặc **keyword**
+   nếu bạn bật các cài đặt bảo mật đó.
 
-## Choose your platform
+## Chọn nền tảng của bạn {#choose-your-platform}
 
-Create the bot in your group first, copy its webhook URL, then add it
-in Vibe Seller:
+Tạo bot trong nhóm trước, copy webhook URL, rồi thêm nó
+trong Vibe Seller:
 
 - [WeCom (企业微信)](chat-bots-wecom.md)
 - [DingTalk (钉钉)](chat-bots-dingtalk.md)
 - [Feishu / Lark (飞书)](chat-bots-feishu.md)
 - [Slack](chat-bots-slack.md)
 
-All four follow the same three moves: create the bot in the group,
-copy its webhook URL, paste it into Vibe Seller and press Test. They
-differ only in where the entry lives and which security settings exist.
+Cả bốn đều theo ba bước giống nhau: tạo bot trong nhóm,
+copy webhook URL, dán vào Vibe Seller và nhấn Test. Chúng
+khác nhau chỉ ở vị trí mục và cài đặt bảo mật nào tồn tại.
 
-## Add the bot in Vibe Seller
+## Thêm bot trong Vibe Seller
 
-1. Open the Vibe Seller web UI at **Settings → Integrations → Chat
-   bots** and click **Add Bot**:
+1. Mở web UI Vibe Seller tại **Cài đặt → Tích hợp → Chat
+   bot** và nhấp **Thêm Bot**:
 
-    ![The chat-bots card with no bots configured](images/chatbots_empty_en.png)
+    ![Thẻ chat-bot khi chưa có bot nào](images/chatbots_empty_en.png)
 
-2. Give it a **name** (e.g. "Ops Alerts") and paste the whole
-   **Webhook URL**. The platform is detected from the URL and shown as
-   a badge; under it a one-line hint says where to copy the Webhook URL
-   from (e.g. DingTalk: "Group settings → Bots → Add custom robot →
-   copy the Webhook URL."), with a link to the platform's docs:
+2. Đặt **tên** (vd "Cảnh báo vận hành") và dán toàn bộ
+   **Webhook URL**. Nền tảng được nhận diện từ URL và hiện dưới dạng
+   huy hiệu; bên dưới một gợi ý một dòng nói copy Webhook URL
+   từ đâu (vd DingTalk: "Group settings → Bots → Add custom robot →
+   copy the Webhook URL."), kèm link tới tài liệu nền tảng:
 
-    ![The add-bot form: name + Webhook URL, no security section, Save/Cancel at the bottom](images/chatbots_form_wecom_en.png)
+    ![Form thêm bot: tên + Webhook URL, không mục bảo mật, Lưu/Hủy ở dưới](images/chatbots_form_wecom_en.png)
 
-3. The form below shows ONLY that platform's own security settings.
-   DingTalk gets "Security settings (pick at least one)" — tick at least
-   the setting you actually configured (every one the robot uses, if it
-   combines them) and only the ticked option's field appears. Feishu
-   gets "Security settings (optional)" where ticking an option reveals
-   its field; WeCom and Slack have no security section at all:
-    - **加签 / 签名校验** (signed secret / signature): the `SEC…`
-      secret (DingTalk) or the signature secret (Feishu), into the
-      ticked option's field.
-    - **自定义关键词** (keyword): one of the keywords you configured
-      on the platform.
-    - **IP 地址段 / IP 白名单** (IP range / whitelist): nothing to
-      fill in — the allowlist is set on the platform's side; ticking it
-      records that you use it.
+3. Form bên dưới chỉ hiện cài đặt bảo mật của riêng nền tảng đó.
+   DingTalk có "Cài đặt bảo mật (chọn ít nhất một)" — tick ít nhất
+   cài đặt bạn thực sự đã cấu hình (mọi cái robot dùng, nếu nó kết hợp)
+   và chỉ trường của tùy chọn được tick xuất hiện. Feishu
+   có "Cài đặt bảo mật (tùy chọn)" nơi tick một tùy chọn sẽ hiện
+   trường của nó; WeCom và Slack hoàn toàn không có mục bảo mật:
+    - **加签 / 签名校验** (signed secret / signature): secret `SEC…`
+      (DingTalk) hoặc secret chữ ký (Feishu), vào
+      trường của tùy chọn đã tick.
+    - **自定义关键词** (keyword): một trong các keyword bạn đã cấu hình
+      trên nền tảng.
+    - **IP 地址段 / IP 白名单** (IP range / whitelist): không có gì
+      để điền — allowlist đặt phía nền tảng; tick nó
+      ghi nhận rằng bạn dùng nó.
 
-    ![The DingTalk form: 加签 ticked under "Security settings (pick at least one)", secret pasted, Save/Cancel at the bottom](images/chatbots_form_dingtalk_en.png)
+    ![Form DingTalk: 加签 được tick dưới "Cài đặt bảo mật (chọn ít nhất một)", secret đã dán, Lưu/Hủy ở dưới](images/chatbots_form_dingtalk_en.png)
 
-4. Click **Save**. The bot appears in the list with its platform badge,
-   a "signed" tag and its keyword; the webhook URL is masked:
+4. Nhấp **Lưu**. Bot xuất hiện trong danh sách với huy hiệu nền tảng,
+   tag "signed" và keyword; webhook URL bị che:
 
-    ![The list of configured bots](images/chatbots_list_en.png)
+    ![Danh sách bot đã cấu hình](images/chatbots_list_en.png)
 
-5. Click **Test** on the bot. A green confirmation means it works:
+5. Nhấp **Test** trên bot. Xác nhận xanh nghĩa là hoạt động:
 
-    ![Test succeeded: green message under the bot row](images/chatbots_test_ok_en.png)
+    ![Test thành công: thông báo xanh dưới hàng bot](images/chatbots_test_ok_en.png)
 
-    On failure, the platform's real reason appears under the bot row.
-    `token is not exist` (DingTalk error 300005) here means the
-    access_token is wrong or the bot was deleted — copy the address
-    from the group again. See the [FAQ](#faq) for the other errors:
+    Khi thất bại, lý do thật của nền tảng xuất hiện dưới hàng bot.
+    `token is not exist` (lỗi DingTalk 300005) ở đây nghĩa là
+    access_token sai hoặc bot đã bị xóa — copy lại địa chỉ
+    từ nhóm. Xem [FAQ](#faq) cho các lỗi khác:
 
-    ![Test failed: red message under the bot row](images/chatbots_test_fail_en.png)
+    ![Test thất bại: thông báo đỏ dưới hàng bot](images/chatbots_test_fail_en.png)
 
-To change a bot later, click **Edit**. The full webhook URL is only
-revealable by an admin — everyone else always sees the masked form.
+Để đổi bot sau này, nhấp **Sửa**. Webhook URL đầy đủ chỉ
+admin xem được — mọi người khác luôn thấy dạng che.
 
-To remove a bot, click **Delete** and confirm. It disappears from Vibe
-Seller; the bot itself is still in the group chat, so remove it there
-too if you no longer want it.
+Để xóa bot, nhấp **Xóa** và xác nhận. Nó biến mất khỏi Vibe
+Seller; bản thân bot vẫn còn trong nhóm chat, nên xóa nó ở đó
+nữa nếu bạn không còn muốn.
 
-## Verify
+## Kiểm tra
 
-1. Press **Test** — the group shows
+1. Nhấn **Test** — nhóm hiện
    `Vibe Seller: chat bot connection test ✅`.
-2. Then run a real task: when creating it, say “when done, send the
-   result to the ops group”, or send the same as a follow-up message
-   once the task finishes. The task's agent posts through the bot (on
-   WeCom it can attach report files too).
+2. Rồi chạy một tác vụ thật: khi tạo, nói "khi xong, gửi
+   kết quả vào nhóm vận hành", hoặc gửi nội dung tương tự như tin nhắn tiếp theo
+   khi tác vụ xong. Agent của tác vụ đăng qua bot (trên
+   WeCom nó cũng đính kèm được file báo cáo).
 
-## What the bot posts
+## Bot đăng gì
 
-- **Only what is asked for**: your test message, a message the task's
-  agent sends because you told it to, or one sent by a connected
-  external AI tool. Vibe Seller never pushes task notices to the group
-  on its own.
-- The task's agent can send text and markdown (WeCom can also send
-  files — task captures and downloads, up to 20 MB each). It never
-  sees your webhook secret; the secret stays inside Vibe Seller.
-- Markdown renders differently per platform:
+- **Chỉ những gì được yêu cầu**: tin nhắn test của bạn, tin nhắn agent của tác vụ
+  gửi vì bạn bảo nó, hoặc tin do công cụ AI bên ngoài đã kết nối gửi. Vibe Seller không bao giờ tự đẩy thông báo tác vụ vào nhóm.
+- Agent của tác vụ gửi được text và markdown (WeCom còn gửi được
+  file — capture và file tải của tác vụ, tới 20 MB mỗi cái). Nó không bao giờ
+  thấy webhook secret của bạn; secret nằm trong Vibe Seller.
+- Markdown hiển thị khác nhau theo nền tảng:
 
-  | Platform | Markdown |
+  | Nền tảng | Markdown |
   |---|---|
-  | WeCom | reduced subset: headings, bold, links, inline code, quotes — no tables |
-  | DingTalk | headings, bold, links, images, lists, quotes; the notification title comes from the first line |
-  | Feishu | sent as a card; common markdown supported |
-  | Slack | standard markdown (Block Kit) |
+  | WeCom | tập rút gọn: heading, bold, link, inline code, quote — không bảng |
+  | DingTalk | heading, bold, link, ảnh, list, quote; tiêu đề thông báo lấy từ dòng đầu |
+  | Feishu | gửi dạng card; hỗ trợ markdown thông dụng |
+  | Slack | markdown chuẩn (Block Kit) |
 
-## FAQ
+## FAQ {#faq}
 
-<details markdown="1"><summary><b>How is a chat bot different from connecting WeCom / Feishu / DingTalk?</b></summary>
+<details markdown="1"><summary><b>Chat bot khác kết nối WeCom / Feishu / DingTalk thế nào?</b></summary>
 
-|  | Chat bot | Connecting WeCom / Feishu / DingTalk |
+|  | Chat bot | Kết nối WeCom / Feishu / DingTalk |
 |---|---|---|
-| How you set it up | Paste the group bot's webhook URL — no sign-in, no authorization | An admin scans a QR code or opens a link and authorizes once |
-| What the AI can do | Only post messages to the one group the bot is in (WeCom bots can also send files) | Work fully within the authorized account's permissions: read and write docs, sheets, calendars, to-dos and mail, and send messages |
-| Can it read anything? | No, it only posts | Yes — what the authorized account can see |
-| Good for | Pushing task results, daily reports and reminders into a fixed group | Having the AI actually work on the platform: write docs, tidy sheets, schedule events, message people |
+| Cách cài đặt | Dán webhook URL của bot nhóm — không đăng nhập, không ủy quyền | Admin quét QR code hoặc mở link và ủy quyền một lần |
+| AI làm được gì | Chỉ đăng tin nhắn vào đúng nhóm bot ở trong (bot WeCom cũng gửi được file) | Làm việc đầy đủ trong quyền của tài khoản đã ủy quyền: đọc ghi docs, sheets, calendar, to-do và mail, và gửi tin nhắn |
+| Đọc được gì không? | Không, chỉ đăng | Có — những gì tài khoản đã ủy quyền thấy được |
+| Phù hợp cho | Đẩy kết quả tác vụ, báo cáo ngày và nhắc nhở vào nhóm cố định | Để AI thực sự làm việc trên nền tảng: viết docs, dọn sheets, đặt lịch, nhắn người |
 
-To connect, see [WeCom / Feishu / DingTalk](workplace-cli.en.md). You can use both: for example, the AI writes a document in WeCom, then the chat bot posts its link to your operations group.
+Để kết nối, xem [WeCom / Feishu / DingTalk](workplace-cli.md). Bạn dùng được cả hai: ví dụ AI viết tài liệu trong WeCom, rồi chat bot đăng link của nó vào nhóm vận hành.
 </details>
 
-<details markdown="1" id="test-errors"><summary><b>What do the test errors mean?</b></summary>
+<details markdown="1" id="test-errors"><summary><b>Các lỗi test nghĩa là gì?</b></summary>
 
-The Test button shows the platform's own reply; the platform's error
-code is in parentheses. The common ones:
+Nút Test hiện phản hồi của chính nền tảng; mã lỗi
+nền tảng ở trong ngoặc. Những lỗi thường gặp:
 
-| Message (error code) | Cause | Fix |
+| Thông báo (mã lỗi) | Nguyên nhân | Cách sửa |
 |---|---|---|
-| `invalid webhook url` (WeCom 93000) | bad URL, or the bot was deleted | copy the address from the group again |
-| `token is not exist` (DingTalk 300005) | bad access_token, or the bot was deleted | copy the address from the group again |
-| `param invalid: incoming webhook access token invalid` (Feishu 19001) | bad URL, or the bot was deleted | copy the address from the group again |
-| `no_team` (Slack) | bad webhook URL, or it was revoked | copy it again from the app settings |
-| `Key Words Not Found` (Feishu 19024) | keyword check on, message lacks the keyword | fill the 自定义关键词 field, or switch to signature check |
-| `keywords not in content` (DingTalk 310000) | keyword check on, message lacks the keyword | fill the 自定义关键词 field with one of the platform's keywords |
-| `sign not match` / `invalid timestamp` (DingTalk 310000) | signing on, wrong secret | check the 加签 field holds this bot's SEC… key |
-| `sign match fail or timestamp is not within one hour` (Feishu 19021) | signature check failed | check the 签名校验 field's secret; then the system clock of the Vibe Seller host |
-| `ip … not in whitelist` (DingTalk 310000) / `Ip Not Allowed` (Feishu 19022) | IP allowlist on, your egress IP is not listed | switch to 自定义关键词 / 加签, or add the egress IP |
+| `invalid webhook url` (WeCom 93000) | URL sai, hoặc bot đã bị xóa | copy lại địa chỉ từ nhóm |
+| `token is not exist` (DingTalk 300005) | access_token sai, hoặc bot đã bị xóa | copy lại địa chỉ từ nhóm |
+| `param invalid: incoming webhook access token invalid` (Feishu 19001) | URL sai, hoặc bot đã bị xóa | copy lại địa chỉ từ nhóm |
+| `no_team` (Slack) | webhook URL sai, hoặc đã bị thu hồi | copy lại từ cài đặt app |
+| `Key Words Not Found` (Feishu 19024) | kiểm tra keyword bật, tin nhắn thiếu keyword | điền trường 自定义关键词, hoặc chuyển sang kiểm tra chữ ký |
+| `keywords not in content` (DingTalk 310000) | kiểm tra keyword bật, tin nhắn thiếu keyword | điền trường 自定义关键词 với một keyword của nền tảng |
+| `sign not match` / `invalid timestamp` (DingTalk 310000) | signing bật, sai secret | kiểm tra trường 加签 chứa key SEC… của bot này |
+| `sign match fail or timestamp is not within one hour` (Feishu 19021) | kiểm tra chữ ký thất bại | kiểm tra secret trong trường 签名校验; rồi đồng hồ hệ thống của máy chạy Vibe Seller |
+| `ip … not in whitelist` (DingTalk 310000) / `Ip Not Allowed` (Feishu 19022) | IP allowlist bật, IP egress của bạn không có trong danh sách | chuyển sang 自定义关键词 / 加签, hoặc thêm IP egress |
 
-WeCom's error text also carries your egress IP (`from ip: …`) so you
-can check allowlists against it.
-
-</details>
-
-<details markdown="1"><summary><b>It says sent, but nothing appears in the group?</b></summary>
-
-Three usual causes:
-
-1. The WeCom group has **mute all** enabled — bot messages are accepted
-   but never displayed. Ask the group owner to turn mute off (the
-   official guide documents this).
-2. Wrong group: one webhook belongs to one group (for Slack, the
-   channel picked at creation). Add another bot for the other group.
-3. Make sure you are looking at the group the bot was added to, not a
-   similarly named one.
+Thông báo lỗi WeCom cũng mang theo IP egress của bạn (`from ip: …`) để bạn
+đối chiếu allowlist.
 
 </details>
 
-<details markdown="1"><summary><b>How is the keyword appended?</b></summary>
+<details markdown="1"><summary><b>Nói là đã gửi, nhưng nhóm không thấy gì?</b></summary>
 
-DingTalk and Feishu keyword security requires every message to contain
-a keyword. You only fill in **one** of the platform's keywords in the
-自定义关键词 field: when a message lacks it, Vibe Seller appends it on
-its own last line, so the task's agent never needs to know the keyword.
-If the message already contains it, nothing is added.
+Ba nguyên nhân thường gặp:
 
-</details>
-
-<details markdown="1"><summary><b>Feishu keyword on, and markdown fails with Key Words Not Found?</b></summary>
-
-Feishu's official guide says the keyword check "only applies to text
-parameters such as text and title", and markdown is delivered as a
-card whose body is not in those fields. If you see this error, switch
-the security setting to **signature check**, or include the keyword in
-the card's heading. (We have not re-verified this combination on a
-live group; handle it as the error suggests.)
+1. Nhóm WeCom bật **mute all** — tin nhắn bot được chấp nhận
+   nhưng không bao giờ hiển thị. Nhờ chủ nhóm tắt mute (tài liệu
+   chính thức có ghi).
+2. Sai nhóm: một webhook thuộc một nhóm (với Slack,
+   kênh đã chọn lúc tạo). Thêm bot khác cho nhóm kia.
+3. Đảm bảo bạn đang xem đúng nhóm bot được thêm vào, không phải
+   nhóm tên giống.
 
 </details>
 
-<details markdown="1"><summary><b>How do I fill the IP allowlist?</b></summary>
+<details markdown="1"><summary><b>Keyword được thêm vào thế nào?</b></summary>
 
-Use the **public egress IP** of the machine that runs Vibe Seller (not
-its LAN address) — any "what is my IP" page shows it. Home broadband
-IPs change regularly and break allowlists; prefer **keyword** or
-**signing** there. DingTalk accepts CIDR ranges (`1.1.1.0/24`), Feishu
-accepts wildcards (`123.12.1.*`).
-
-</details>
-
-<details markdown="1"><summary><b>The message is too long?</b></summary>
-
-See the limits in the table above. Oversized messages are stopped
-before sending, with a message like `WeCom limit is 2048 bytes;
-message is 3000 — split it into several messages.` Ask the task's
-agent to split a long report into several messages, or send it as a
-WeCom file.
+Bảo mật keyword của DingTalk và Feishu yêu cầu mọi tin nhắn chứa
+một keyword. Bạn chỉ điền **một** keyword của nền tảng vào trường
+自定义关键词: khi tin nhắn thiếu nó, Vibe Seller thêm nó ở
+dòng cuối của chính nó, nên agent của tác vụ không cần biết keyword.
+Nếu tin nhắn đã chứa nó, không có gì được thêm.
 
 </details>
 
-<details markdown="1"><summary><b>Can one bot post to several groups?</b></summary>
+<details markdown="1"><summary><b>Feishu bật keyword, và markdown lỗi Key Words Not Found?</b></summary>
 
-No. One webhook belongs to the group it was created in (for Slack, the
-chosen channel). Add one bot per group in each group chat, then one
-row per bot in Vibe Seller.
-
-</details>
-
-<details markdown="1"><summary><b>The webhook URL leaked — what now?</b></summary>
-
-The webhook URL is the credential to post into your group: anyone who
-has it can. Delete and recreate the bot in the group chat (DingTalk
-and Feishu can also just reset the secret), then replace the URL under
-**Edit** in Vibe Seller, or delete the row and add it again. The list
-only ever shows a masked URL and only an admin can reveal the full
-one.
+Hướng dẫn chính thức của Feishu nói kiểm tra keyword "chỉ áp dụng cho
+tham số text như text và title", và markdown được gửi dưới dạng
+card có body không nằm trong các trường đó. Nếu bạn thấy lỗi này, chuyển
+cài đặt bảo mật sang **kiểm tra chữ ký**, hoặc đưa keyword vào
+heading của card. (Chúng tôi chưa kiểm chứng lại tổ hợp này trên
+nhóm thật; xử lý theo gợi ý của lỗi.)
 
 </details>
 
-<details markdown="1"><summary><b>DingTalk says the bot is throttled?</b></summary>
+<details markdown="1"><summary><b>Điền IP allowlist thế nào?</b></summary>
 
-DingTalk allows 20 messages per minute per bot and throttles the bot
-for 10 minutes when exceeded (error 410100, "发送速度太快而限流"). For
-bursts of alerts, merge them into one markdown digest.
+Dùng **IP egress công cộng** của máy chạy Vibe Seller (không phải
+địa chỉ LAN) — trang "what is my IP" nào cũng hiện nó. IP mạng gia đình
+thay đổi thường xuyên và làm hỏng allowlist; nên dùng **keyword** hoặc
+**signing** ở đó. DingTalk chấp nhận dải CIDR (`1.1.1.0/24`), Feishu
+chấp nhận wildcard (`123.12.1.*`).
+
+</details>
+
+<details markdown="1"><summary><b>Tin nhắn quá dài?</b></summary>
+
+Xem giới hạn trong bảng trên. Tin nhắn quá cỡ bị chặn
+trước khi gửi, với thông báo kiểu `WeCom limit is 2048 bytes;
+message is 3000 — split it into several messages.` Bảo agent của
+tác vụ chia báo cáo dài thành nhiều tin nhắn, hoặc gửi dạng
+file WeCom.
+
+</details>
+
+<details markdown="1"><summary><b>Một bot đăng được vào nhiều nhóm không?</b></summary>
+
+Không. Một webhook thuộc về nhóm nó được tạo trong đó (với Slack,
+kênh đã chọn). Thêm một bot mỗi nhóm trong từng nhóm chat, rồi một
+hàng mỗi bot trong Vibe Seller.
+
+</details>
+
+<details markdown="1"><summary><b>Webhook URL bị lộ — giờ sao?</b></summary>
+
+Webhook URL là credential để đăng vào nhóm của bạn: ai có nó đều đăng được.
+Xóa và tạo lại bot trong nhóm chat (DingTalk
+và Feishu cũng có thể chỉ reset secret), rồi thay URL dưới
+**Sửa** trong Vibe Seller, hoặc xóa hàng và thêm lại. Danh sách
+chỉ hiện URL bị che và chỉ admin xem được bản đầy đủ.
+
+</details>
+
+<details markdown="1"><summary><b>DingTalk báo bot bị throttle?</b></summary>
+
+DingTalk cho 20 tin nhắn mỗi phút mỗi bot và throttle bot
+10 phút khi vượt quá (lỗi 410100, "发送速度太快而限流"). Với loạt
+cảnh báo dồn dập, gộp chúng thành một bản digest markdown.
 
 </details>

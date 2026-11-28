@@ -1,180 +1,180 @@
 ---
-description: "Knowledge base and Skills — the AI's memory lives entirely in plain markdown you can read, edit and copy: built-in, cross-store and per-store layers, per-store threshold overrides, and how to add your own skills."
+description: "Kho tri thức và Skills — bộ nhớ của AI nằm hoàn toàn trong các file markdown thuần mà bạn có thể đọc, sửa và sao chép: các tầng built-in, liên gian hàng và theo gian hàng, ghi đè ngưỡng theo gian hàng, và cách thêm skill của riêng bạn."
 ---
 
-# Knowledge & Skills
+# Tri thức & Skills
 
-The AI doesn't start each task from amnesia: it remembers how you ship, where
-your ads were tuned to last time, and how each platform's pages work. That
-memory lives **entirely in plain markdown files on your own machine** — you can
-read them, edit them, copy them to another machine; nothing is locked inside
-the program. The **Knowledge** page in the sidebar is its management UI.
+AI không bắt đầu mỗi tác vụ trong trạng thái mất trí: nó nhớ bạn giao hàng thế nào,
+quảng cáo của bạn được tinh chỉnh đến đâu lần trước, và các trang của từng nền tảng hoạt động ra sao. Bộ nhớ
+đó nằm **hoàn toàn trong các file markdown thuần trên chính máy của bạn** — bạn có thể
+đọc, sửa, sao chép sang máy khác; không gì bị khóa bên trong
+chương trình. Trang **Tri thức** trong thanh bên là giao diện quản lý của nó.
 
-The page has two modes (switch at the top): **Files** — browse and edit
-knowledge files directly; **AI Chat** — treat the workspace assistant as a
-dictation pad: just tell it things and it writes them into the right file for
-you.
+Trang có hai chế độ (chuyển ở trên cùng): **Tệp** — duyệt và sửa
+file tri thức trực tiếp; **AI Chat** — xem trợ lý workspace như một
+máy ghi chép: cứ nói cho nó những điều cần nhớ và nó ghi vào đúng file cho
+bạn.
 
-## Three layers of knowledge
+## Ba tầng tri thức
 
-The sidebar sections (and the three directories on disk) are:
+Các mục trong thanh bên (và ba thư mục trên đĩa) là:
 
-| Layer | Called | Location (on the server) | Who can change it | What it holds |
+| Tầng | Tên | Vị trí (trên server) | Ai được thay đổi | Chứa gì |
 |---|---|---|---|---|
-| Built-in | **Project Knowledge** | `~/.vibe-seller/knowledge/project/` | read-only; updated from the cloud | preset platform know-how and universal rules |
-| Cross-store | **Local Knowledge** | `~/.vibe-seller/knowledge/` | you and the AI, freely | rules and tricks shared across stores: piggyback listings, shared brands / suppliers, your general SOPs |
-| Per-store | **Files** under each store | `~/.vibe-seller/stores/<slug>/` | you and the AI, freely | everything belonging to one shop: store profile, operational notes, logistics, per-platform / per-country page experience |
+| Built-in | **Tri thức dự án** | `~/.vibe-seller/knowledge/project/` | chỉ đọc; cập nhật từ cloud | know-how nền tảng có sẵn và quy tắc chung |
+| Liên gian hàng | **Tri thức cục bộ** | `~/.vibe-seller/knowledge/` | bạn và AI, tự do | quy tắc và mẹo dùng chung giữa các gian hàng: listing piggyback, thương hiệu / nhà cung cấp chung, SOP chung của bạn |
+| Theo gian hàng | **Tệp** dưới mỗi gian hàng | `~/.vibe-seller/stores/<slug>/` | bạn và AI, tự do | mọi thứ thuộc về một shop: hồ sơ gian hàng, ghi chú vận hành, logistics, kinh nghiệm trang theo nền tảng / quốc gia |
 
-Working notes:
+Lưu ý khi dùng:
 
-- Store knowledge is **isolated**: while running a task for store A, the agent
-  sees only store A's files — nothing crosses between shops;
-- Project Knowledge is badged built-in, read-only, and refreshed from the
-  cloud — edits there get overwritten. Put your own lessons in Local Knowledge
-  or store files;
-- Local Knowledge and store files are yours: never overwritten;
-- Every file has **History** — you can restore an earlier version.
+- Tri thức gian hàng được **cách ly**: khi chạy tác vụ cho gian hàng A, agent
+  chỉ thấy file của gian hàng A — không gì truyền giữa các shop;
+- Tri thức dự án được gắn nhãn built-in, chỉ đọc, và làm mới từ
+  cloud — sửa ở đó sẽ bị ghi đè. Hãy để bài học của bạn trong Tri thức cục bộ
+  hoặc file gian hàng;
+- Tri thức cục bộ và file gian hàng là của bạn: không bao giờ bị ghi đè;
+- Mọi file đều có **Lịch sử** — bạn có thể khôi phục phiên bản trước.
 
-![The Knowledge page: click Knowledge, pick the store's notes.md under Files and click Edit; the AI also writes the rules it learns into this file](images/knowledge-app-page_en.png)
+![Trang Tri thức: nhấp Tri thức, chọn notes.md của gian hàng dưới Tệp và nhấp Sửa; AI cũng ghi các quy tắc nó học được vào file này](images/knowledge-app-page_en.png)
 
-**The easiest habit is the AI Chat mode**: tell the assistant things like
-“our US store ships with FedEx, DHL for international” or “Store A's
-seller account email is ops@example.com” and it saves them into the right
-file, then uses them in every relevant task. Prefer typing it yourself?
-Switch to Files mode and edit the markdown directly.
+**Thói quen dễ nhất là chế độ AI Chat**: nói với trợ lý những điều như
+“gian hàng Mỹ của chúng tôi giao bằng FedEx, quốc tế dùng DHL” hoặc “email
+tài khoản seller của gian hàng A là ops@example.com” và nó lưu vào đúng
+file, rồi dùng chúng trong mọi tác vụ liên quan. Thích tự gõ?
+Chuyển sang chế độ Tệp và sửa markdown trực tiếp.
 
-## Store notes and parameter overrides
+## Ghi chú gian hàng và ghi đè tham số
 
-A new store folder starts with `STORE.md` (profile), `notes.md` (operational
-notes) and `logistics.md`; the agent adds finer notes (e.g. per-platform,
-per-country page know-how) as it works. `notes.md` has one extra job: some
-built-in capabilities (currently mainly Amazon Ads) read their default
-thresholds from it — one `key: value` line per setting in the store's
-**top-level `notes.md`**, and for a repeated key **the last line wins**.
+Thư mục gian hàng mới bắt đầu với `STORE.md` (hồ sơ), `notes.md` (ghi chú
+vận hành) và `logistics.md`; agent thêm các ghi chú chi tiết hơn (vd theo nền tảng,
+theo quốc gia) khi làm việc. `notes.md` có thêm một việc: một số
+khả năng built-in (hiện chủ yếu là Amazon Ads) đọc ngưỡng mặc định
+từ nó — một dòng `key: value` mỗi thiết lập trong **`notes.md` cấp cao nhất** của gian hàng,
+và với key lặp lại **dòng cuối cùng thắng**.
 
-The ad audit/tuning defaults (overridable in `notes.md`; `:` or `=`, the key
-is case-insensitive, and an explanation may follow after a dash or an opening
-bracket):
+Các mặc định audit/tinh chỉnh quảng cáo (ghi đè được trong `notes.md`; `:` hoặc `=`, key
+không phân biệt hoa thường, và phần giải thích có thể theo sau dấu gạch hoặc dấu
+ngoặc mở):
 
-| Key | Default | What it governs |
+| Key | Mặc định | Điều khiển gì |
 |---|---|---|
-| `acos_no_lower` | 25 | don't propose bid cuts on targets whose ACOS is under this percent |
-| `scale_roas` | 5 | a "hold" on a row with ROAS above this must carry an explicit reason |
-| `change_cooldown_days` | 7 | targets changed within this many days are left alone by default |
-| `cpc_floor_multiplier` | 1.1 | never cut a bid below the row's actual CPC × this — under the price it already clears, serving stops |
-| `reconcile_tolerance` | 0.15 | allowed relative deviation when reconciling report totals |
-| `noon_reconcile_floor` | 0.85 | minimum share of targeting spend that search terms must cover |
+| `acos_no_lower` | 25 | không đề xuất giảm bid cho target có ACOS dưới phần trăm này |
+| `scale_roas` | 5 | "giữ nguyên" trên dòng có ROAS trên mức này phải kèm lý do rõ ràng |
+| `change_cooldown_days` | 7 | target đã đổi trong số ngày này mặc định được để yên |
+| `cpc_floor_multiplier` | 1.1 | không bao giờ cắt bid xuống dưới CPC thực tế của dòng × hệ số này — dưới giá nó vẫn thắng được, quảng cáo ngừng hiển thị |
+| `reconcile_tolerance` | 0.15 | độ lệch tương đối cho phép khi đối chiếu tổng báo cáo |
+| `noon_reconcile_floor` | 0.85 | tỷ lệ tối thiểu chi tiêu targeting mà search term phải bao phủ |
 
-Example: a low-ticket store that tolerates more aggressive bid cuts just adds
-`acos_no_lower: 20` to that store's `notes.md`. Only the **top-level
-`notes.md`** of the store is read for overrides — a key inside a subfolder
-note does nothing, and a mention inside a sentence ("20 would be fine")
-doesn't count either: it must be its own `key: value` line.
+Ví dụ: một gian hàng giá thấp chấp nhận cắt bid mạnh tay hơn chỉ cần thêm
+`acos_no_lower: 20` vào `notes.md` của gian hàng đó. Chỉ **`notes.md`
+cấp cao nhất** của gian hàng được đọc để ghi đè — key trong ghi chú
+thư mục con không có tác dụng, và nhắc trong một câu ("20 cũng được")
+cũng không tính: nó phải là dòng `key: value` riêng.
 
-Margin (`margin`) is not a server-checked rule but the AI's breakeven input:
-untold, it assumes 25% and flags that in the report; writing `margin: 40`
-makes it re-derive target ACOS and cut-off lines from your real margin.
-And **anything you state directly in a task always beats these defaults** —
-the notes.md values are for standards that hold for the store every run.
+Biên lợi nhuận (`margin`) không phải quy tắc server kiểm tra mà là đầu vào hòa vốn
+của AI: không được nói, nó giả định 25% và ghi chú điều đó trong báo cáo; viết `margin: 40`
+khiến nó tính lại ACOS mục tiêu và ngưỡng cắt từ biên lợi nhuận thật của bạn.
+Và **bất cứ điều gì bạn nêu trực tiếp trong tác vụ luôn thắng các mặc định này** —
+giá trị notes.md dành cho các tiêu chuẩn áp dụng cho gian hàng mọi lần chạy.
 
-## Run Data
+## Dữ liệu chạy
 
-Files produced by runs — reports, exports, captures — are **outputs**, not
-knowledge. Store tasks file their important artifacts under
-`~/.vibe-seller/store-data/<slug>/`, bucketed by month, and the Knowledge
-page shows each store's **Run Data** section where you can browse and
-download them. When a later task needs the same data, the agent reads these
-files first instead of re-collecting — one reason repeated report tasks get
-faster over time.
+File do các lần chạy tạo ra — báo cáo, export, capture — là **đầu ra**, không phải
+tri thức. Tác vụ gian hàng xếp artifact quan trọng vào
+`~/.vibe-seller/store-data/<slug>/`, gom theo tháng, và trang Tri thức
+hiện mục **Dữ liệu chạy** của mỗi gian hàng nơi bạn duyệt và
+tải xuống. Khi tác vụ sau cần cùng dữ liệu, agent đọc các
+file này trước thay vì thu thập lại — một lý do các tác vụ báo cáo lặp lại
+nhanh dần theo thời gian.
 
-## Skills: teach the AI your procedures
+## Skills: dạy AI quy trình của bạn
 
-A Skill is a written playbook for the agent (markdown steps, optionally with
-scripts). Agents load relevant skills automatically while working, so they
-follow your proven procedure instead of rediscovering it every task.
+Skill là một playbook viết sẵn cho agent (các bước markdown, tùy chọn kèm
+script). Agent tự tải skill liên quan khi làm việc, nên chúng
+theo quy trình đã kiểm chứng của bạn thay vì tự khám phá lại mỗi tác vụ.
 
-The skills panel has two tabs: **Built-in** and **My Skills**.
+Bảng skills có hai tab: **Built-in** và **Skill của tôi**.
 
-**Built-in skills** ship and are maintained upstream, read-only: Amazon (ad
-tuning, listings, report exports, FBA inbound, invoices, image studio), Noon,
-Qianniu (Taobao / Tmall), review collection, browser automation, and more —
-that's why tasks work out of the box. Built-ins **sync from the official
-repo daily** by default (toggle: **Settings → General → Skills → Auto-sync
-official skills**; off pins the local copy, and you can still
-hit **Sync built-in skills** in the panel manually).
+**Skill built-in** được phát hành và bảo trì từ upstream, chỉ đọc: Amazon
+(tinh chỉnh quảng cáo, listing, xuất báo cáo, nhập FBA, hóa đơn, image studio), Noon,
+Qianniu (Taobao / Tmall), thu thập review, tự động hóa trình duyệt, và nhiều hơn —
+đó là lý do tác vụ chạy được ngay. Built-in **đồng bộ từ repo chính thức
+hàng ngày** theo mặc định (công tắc: **Cài đặt → Chung → Skills → Tự động đồng bộ
+skill chính thức**; tắt sẽ ghim bản cục bộ, và bạn vẫn có thể
+nhấn **Đồng bộ skill built-in** trong bảng thủ công).
 
-**My Skills** splits into **Custom** (created by you or the assistant) and
-**Imported** (installed from a URL or an archive). Three ways to add your own:
+**Skill của tôi** chia thành **Tùy chỉnh** (do bạn hoặc trợ lý tạo) và
+**Đã nhập** (cài từ URL hoặc file nén). Ba cách thêm skill riêng:
 
-1. **Let the AI remember** — the recommended one: walk it through a procedure
-   once, then say “save this workflow as a skill so next time do it exactly
-   like this”; it writes the skill file and follows it in later tasks;
-2. **Ask in the Knowledge page's AI Chat** — e.g. “Create a skill for
-   checking inactive listings”; the assistant asks the few details it needs
-   and writes it;
-3. **Click Create skill in the panel and write it** — it's a markdown file:
-   a name plus a one-sentence description at the top (that sentence is how
-   the AI decides when to use it), then concrete steps: which page to open,
-   what to click, how to judge the result.
+1. **Để AI ghi nhớ** — cách được khuyến nghị: hướng dẫn nó một quy trình
+   một lần, rồi nói “lưu quy trình này thành skill để lần sau làm y hệt
+   như vậy”; nó viết file skill và theo nó trong các tác vụ sau;
+2. **Hỏi trong AI Chat của trang Tri thức** — vd “Tạo skill kiểm tra
+   listing không hoạt động”; trợ lý hỏi vài chi tiết cần thiết
+   và viết nó;
+3. **Nhấp Tạo skill trong bảng và tự viết** — nó là file markdown:
+   tên cộng mô tả một câu ở trên cùng (câu đó là cách
+   AI quyết định khi nào dùng nó), rồi các bước cụ thể: mở trang nào,
+   nhấp gì, đánh giá kết quả thế nào.
 
-Imported skills are badged as such — local edits may diverge from the original
-source.
+Skill đã nhập được gắn nhãn như vậy — sửa cục bộ có thể khác với nguồn
+gốc.
 
-### Import an existing skill
+### Nhập skill có sẵn
 
-If you've already written a skill for Codex, Claude Code or another tool, you
-can import it into Vibe Seller as it is — no need to rewrite it. Imported skills
-appear under **My Skills**, and later tasks load them automatically.
+Nếu bạn đã viết skill cho Codex, Claude Code hoặc công cụ khác, bạn
+có thể nhập nguyên xi vào Vibe Seller — không cần viết lại. Skill đã nhập
+xuất hiện dưới **Skill của tôi**, và các tác vụ sau tự tải chúng.
 
-There are two ways to import:
+Có hai cách nhập:
 
-**Import with a task**
+**Nhập bằng tác vụ**
 
-For a skill folder on the machine that runs Vibe Seller. Create a task (under
-**All stores** or any store) and give the skill's path in the description, for
-example:
+Cho thư mục skill trên máy chạy Vibe Seller. Tạo tác vụ (dưới
+**Tất cả gian hàng** hoặc gian hàng bất kỳ) và đưa đường dẫn skill vào mô tả, ví
+dụ:
 
-> Import the skill at ~/.codex/skills/invoice-check into Vibe Seller.
+> Nhập skill tại ~/.codex/skills/invoice-check vào Vibe Seller.
 
-The task imports the whole folder, including its scripts, templates and images.
+Tác vụ nhập toàn bộ thư mục, kể cả script, template và ảnh.
 
-![The finished task: the whole invoice-check folder imported, the script keeps its executable bit](images/skill_import_task_en.png)
+![Tác vụ đã xong: toàn bộ thư mục invoice-check được nhập, script giữ nguyên quyền thực thi](images/skill_import_task_en.png)
 
-Once imported, it shows under **My Skills** with the **Imported** badge:
+Sau khi nhập, nó hiện dưới **Skill của tôi** với nhãn **Đã nhập**:
 
-![An imported skill under My Skills](images/skill_import_mine_en.png)
+![Skill đã nhập dưới Skill của tôi](images/skill_import_mine_en.png)
 
-**Import over MCP**
+**Nhập qua MCP**
 
-For AI tools [connected over MCP](mcp.md), such as Codex or WorkBuddy. In that
-tool's chat, send:
+Cho công cụ AI [kết nối qua MCP](mcp.md), như Codex hoặc WorkBuddy. Trong
+chat của công cụ đó, gửi:
 
-“Import my local invoice-check skill into Vibe Seller.”
+“Nhập skill invoice-check cục bộ của tôi vào Vibe Seller.”
 
-The AI tool packs the skill folder and uploads it. The skill doesn't need to be
-on the same machine as Vibe Seller.
+Công cụ AI đóng gói thư mục skill và tải lên. Skill không cần nằm
+trên cùng máy với Vibe Seller.
 
-**Import rules**
+**Quy tắc nhập**
 
-- The folder must have a `SKILL.md` at its root; the skill's name comes from
-  its `name` field;
-- If **My Skills** already has a skill with the same name, you're asked to
-  confirm before it is replaced;
-- A skill can't share a name with a built-in skill (built-ins are read-only);
-  rename it and import again.
+- Thư mục phải có `SKILL.md` ở gốc; tên skill lấy từ
+  trường `name` của nó;
+- Nếu **Skill của tôi** đã có skill cùng tên, bạn được hỏi
+  xác nhận trước khi nó bị thay thế;
+- Skill không được trùng tên với skill built-in (built-in chỉ đọc);
+  đổi tên và nhập lại.
 
-You can also send the link to a public skill in the Knowledge page's **AI
-Chat**, and the assistant installs it from that link.
+Bạn cũng có thể gửi link đến skill công khai trong **AI
+Chat** của trang Tri thức, và trợ lý cài nó từ link đó.
 
-![Sending a GitHub link in AI Chat; the assistant installs the skill](images/skill_import_url_chat_en.png)
+![Gửi link GitHub trong AI Chat; trợ lý cài skill](images/skill_import_url_chat_en.png)
 
-## Limits and gotchas
+## Giới hạn và lưu ý
 
-- The knowledge folders live on your deployment machine (under
-  `~/.vibe-seller/` by default): backing up or migrating is just copying
-  those folders;
-- Built-in layers (Project Knowledge, built-in skills) are read-only and get
-  overwritten by upstream updates — put your accumulation in Local Knowledge,
-  store files and My Skills, which never are;
-- These files are the agent's entire memory: there is no second copy hidden in
-  a database. Fix the markdown, and you've fixed what the AI believes.
+- Thư mục tri thức nằm trên máy triển khai của bạn (dưới
+  `~/.vibe-seller/` theo mặc định): sao lưu hay di chuyển chỉ là sao chép
+  các thư mục đó;
+- Tầng built-in (Tri thức dự án, skill built-in) chỉ đọc và bị
+  ghi đè bởi cập nhật upstream — hãy để phần tích lũy của bạn trong Tri thức cục bộ,
+  file gian hàng và Skill của tôi, vốn không bao giờ bị ghi đè;
+- Các file này là toàn bộ bộ nhớ của agent: không có bản sao thứ hai giấu trong
+  database. Sửa markdown, và bạn đã sửa điều AI tin.

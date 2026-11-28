@@ -1,158 +1,158 @@
 ---
-description: 'Drive Vibe Seller from the AI tool you already use — MCP setup: create one API key, then open the page for your tool (Codex / WorkBuddy / Qoder / Hermes Agent / Pi / Claude), plus troubleshooting.'
+description: 'Điều khiển Vibe Seller từ công cụ AI bạn đang dùng — cài đặt MCP: tạo một API key, rồi mở trang cho công cụ của bạn (Codex / WorkBuddy / Qoder / Hermes Agent / Pi / Claude), kèm xử lý sự cố.'
 ---
 
-# MCP setup
+# Cài đặt MCP
 
-MCP setup lets an **outside AI tool** — Codex, Claude, WorkBuddy, Qoder, Hermes
-Agent, Pi — call Vibe Seller. You talk to Codex in its chat; Codex calls the tools
-Vibe Seller exposes over MCP: create tasks, check progress, answer the tasks'
-questions, fetch results and files. The work inside Seller Central is still done
-by Vibe Seller's tasks; Codex hands them out, follows them and sums them up for you.
+Cài đặt MCP cho phép một **công cụ AI bên ngoài** — Codex, Claude, WorkBuddy, Qoder, Hermes
+Agent, Pi — gọi Vibe Seller. Bạn nói chuyện với Codex trong chat của nó; Codex gọi các công cụ
+Vibe Seller expose qua MCP: tạo tác vụ, kiểm tra tiến độ, trả lời câu hỏi của tác vụ,
+lấy kết quả và file. Việc bên trong Seller Central vẫn do
+các tác vụ của Vibe Seller làm; Codex phân phối chúng, theo dõi và tổng hợp cho bạn.
 
 ```mermaid
 sequenceDiagram
-    participant U as You
-    participant C as Codex (outside AI tool)
+    participant U as Bạn
+    participant C as Codex (công cụ AI bên ngoài)
     participant V as Vibe Seller
     participant S as Seller Central
-    U->>C: Use Vibe Seller to look at Store A's ads from last week
-    C->>V: MCP call: create a task
-    V->>S: The task reads the ads in Store A's browser
-    V-->>C: The task's question (e.g. include the AE store?)
-    C-->>U: Passes the question on
-    U->>C: You answer in the chat
-    C->>V: MCP call: answer the question
-    V-->>C: Task done: findings and files
-    C-->>U: The summary
+    U->>C: Dùng Vibe Seller xem quảng cáo tuần trước của gian hàng A
+    C->>V: Gọi MCP: tạo tác vụ
+    V->>S: Tác vụ đọc quảng cáo trong trình duyệt của gian hàng A
+    V-->>C: Câu hỏi của tác vụ (vd có tính cả shop AE không?)
+    C-->>U: Chuyển câu hỏi
+    U->>C: Bạn trả lời trong chat
+    C->>V: Gọi MCP: trả lời câu hỏi
+    V-->>C: Tác vụ xong: kết quả và file
+    C-->>U: Bản tóm tắt
 ```
 
-The rest of this page uses Codex as the example; the other tools work the same way.
+Phần còn lại của trang dùng Codex làm ví dụ; các công cụ khác hoạt động giống nhau.
 
-!!! note "Everything on this page is said to Codex"
-    The example sentences below go into **Codex's chat box**, and Codex decides
-    which Vibe Seller tool to call. They are not task descriptions for Vibe
-    Seller — when Codex creates a task, it writes the task description itself.
+!!! note "Mọi thứ trên trang này là nói với Codex"
+    Các câu ví dụ bên dưới đi vào **ô chat của Codex**, và Codex quyết định
+    gọi công cụ nào của Vibe Seller. Chúng không phải mô tả tác vụ cho Vibe
+    Seller — khi Codex tạo tác vụ, nó tự viết mô tả tác vụ.
 
-Any MCP-capable tool works; all you need is an API key. Where each integration
-is configured and how they divide up: see the
-[Integrations overview](integrations.md).
+Bất kỳ công cụ nào hỗ trợ MCP đều được; tất cả những gì bạn cần là một API key. Mỗi tích hợp
+được cấu hình ở đâu và chúng phân chia ra sao: xem
+[Tổng quan tích hợp](integrations.md).
 
-!!! tip "Mind the direction: this page is an outside AI tool calling Vibe Seller"
-    This page adds Vibe Seller as an MCP server to Codex, Claude and other
-    tools. For the opposite — Vibe Seller's tasks using an outside MCP
-    service (keyword data from Xiyou Insight, say) — see
-    [Add a custom MCP server](mcp-custom.md).
+!!! tip "Chú ý chiều: trang này là công cụ AI bên ngoài gọi Vibe Seller"
+    Trang này thêm Vibe Seller như một MCP server vào Codex, Claude và các
+    công cụ khác. Chiều ngược lại — tác vụ của Vibe Seller dùng một dịch vụ MCP
+    bên ngoài (dữ liệu từ khóa từ Xiyou Insight, chẳng hạn) — xem
+    [Thêm MCP server tùy chỉnh](mcp-custom.md).
 
-## What you can ask
+## Bạn có thể yêu cầu gì
 
-Once connected, talk to Codex like a colleague. Mentioning "Vibe Seller" in the
-sentence helps Codex think of calling it:
+Khi đã kết nối, nói với Codex như đồng nghiệp. Nhắc đến "Vibe Seller" trong
+câu giúp Codex nghĩ đến việc gọi nó:
 
-| You say in Codex | What Codex does in Vibe Seller |
+| Bạn nói trong Codex | Codex làm gì trong Vibe Seller |
 |---|---|
-| “How many stores are in Vibe Seller right now?” | Reads the store list and answers — no task |
-| “Use Vibe Seller to look at Store A's ad spend over the past week and suggest improvements — don't change anything yet.” | Creates a task on Store A, waits for it, brings the findings back to the chat |
-| “How far along is that task?” | Reads the task's progress and tells you |
-| “In Vibe Seller, schedule this check for every Monday morning — show me the plan first.” | Creates a schedule and brings its plan back for you to review |
+| “Vibe Seller hiện có bao nhiêu gian hàng?” | Đọc danh sách gian hàng và trả lời — không cần tác vụ |
+| “Dùng Vibe Seller xem chi tiêu quảng cáo của gian hàng A tuần qua và đề xuất cải thiện — chưa thay đổi gì.” | Tạo tác vụ trên gian hàng A, chờ nó, mang kết quả về chat |
+| “Tác vụ đó đến đâu rồi?” | Đọc tiến độ tác vụ và báo bạn |
+| “Trong Vibe Seller, lên lịch kiểm tra này mỗi sáng thứ Hai — cho tôi xem kế hoạch trước.” | Tạo lịch trình và mang kế hoạch về để bạn duyệt |
 
-No commands to learn — Codex decides which tool to call. When a task needs an
-answer from you or a plan approved, the question shows up in the Codex chat; answer
-it there, no need to switch to the Vibe Seller web app. A full walkthrough:
-[Export a Ziniao store's financial data with Codex and analyse it](example-mcp.en.md).
+Không có lệnh nào phải học — Codex quyết định gọi công cụ nào. Khi tác vụ cần
+câu trả lời từ bạn hay kế hoạch được duyệt, câu hỏi hiện trong chat Codex; trả lời
+ở đó, không cần chuyển sang web app Vibe Seller. Hướng dẫn đầy đủ:
+[Xuất dữ liệu tài chính của gian hàng Ziniao bằng Codex và phân tích](example-mcp.md).
 
-## What it can and cannot do
+## Nó làm được và không làm được gì
 
-- **Can**: create tasks (with attachments), follow progress, answer the task's
-  questions, approve or reject plans, confirm generated images, send
-  follow-ups, stop / retry / delete tasks, read a task's output files, manage
-  the knowledge base, skills and schedules.
-- **Cannot**: drive the browser (click, open pages, take screenshots) or edit
-  your store directly.
+- **Được**: tạo tác vụ (kèm đính kèm), theo dõi tiến độ, trả lời câu hỏi của tác vụ,
+  duyệt hoặc từ chối kế hoạch, xác nhận ảnh tạo ra, gửi tin nhắn
+  tiếp theo, dừng / thử lại / xóa tác vụ, đọc file đầu ra của tác vụ, quản lý
+  kho tri thức, skill và lịch trình.
+- **Không**: điều khiển trình duyệt (nhấp, mở trang, chụp màn hình) hay sửa
+  gian hàng của bạn trực tiếp.
 
-Anything store-facing happens inside a Vibe Seller task, and plan approval,
-the ad-scope checks and the rest of the gates work exactly as they do in the
-web UI. Routing work through Vibe Seller keeps each store's data isolated and
-keeps the AI from going hands-on.
+Bất cứ việc gì chạm gian hàng đều xảy ra bên trong tác vụ Vibe Seller, và việc duyệt kế hoạch,
+kiểm tra phạm vi quảng cáo và các cổng khác hoạt động y hệt như trong
+web UI. Điều phối việc qua Vibe Seller giữ dữ liệu mỗi gian hàng cách ly và
+ngăn AI nhúng tay trực tiếp.
 
-Ad tasks created from an AI tool follow the same rules as ones you create in
-the web UI: before any work starts the task must state exactly what it will
-check and change; a report that skips marketplaces gets sent back to finish the
-job; and a report-only task never touches your ads.
+Tác vụ quảng cáo tạo từ công cụ AI theo cùng quy tắc như tác vụ bạn tạo trong
+web UI: trước khi làm việc tác vụ phải nêu chính xác nó sẽ
+kiểm tra và thay đổi gì; báo cáo bỏ sót marketplace bị trả lại để hoàn thiện;
+và tác vụ chỉ-báo-cáo không bao giờ chạm vào quảng cáo của bạn.
 
-## First: create an API key
+## Trước tiên: tạo API key
 
-In the Vibe Seller web UI, open **Settings → Integrations → API keys** and
-click **New API key**:
+Trong web UI Vibe Seller, mở **Cài đặt → Tích hợp → API keys** và
+nhấp **API key mới**:
 
-1. Give it a name you'll recognise later, like `claude-desktop`;
-2. Pick an expiry: 30 days, 90 days, 365 days, or never;
-3. **Copy the key** right away. It is shown only once — close the dialog and
-   it's gone for good.
+1. Đặt tên bạn sẽ nhận ra sau này, như `claude-desktop`;
+2. Chọn hạn: 30 ngày, 90 ngày, 365 ngày, hoặc không bao giờ;
+3. **Copy key** ngay lập tức. Nó chỉ hiện một lần — đóng hộp thoại
+   và nó mất vĩnh viễn.
 
-![Creating an API key in Settings → Integrations](images/mcp_apikey_create_en.png)
+![Tạo API key trong Cài đặt → Tích hợp](images/mcp_apikey_create_en.png)
 
-The same dialog also hands you ready-to-paste configs, one card per tool: the
-"In the app" tab for tools you set up inside the app, "Command line / config
-file" for the rest — the same tabs each setup page uses. Set the **server
-address** to one the tool can reach first; the configs update as you type:
+Cùng hộp thoại cũng đưa bạn config sẵn-sàng-dán, một thẻ mỗi công cụ: tab
+"Trong ứng dụng" cho công cụ cài đặt trong app, "Dòng lệnh / file config"
+cho phần còn lại — cùng các tab mỗi trang cài đặt dùng. Đặt **địa chỉ
+server** thành địa chỉ công cụ truy cập được trước; config cập nhật khi bạn gõ:
 
-![The created-key dialog: the key and per-tool configs](images/mcp_apikey_created_en.png)
+![Hộp thoại key đã tạo: key và config theo công cụ](images/mcp_apikey_created_en.png)
 
-A few things to keep in mind:
+Vài điều cần nhớ:
 
-- Keys start with `vst_`: **a tool holding one acts as you, with your
-  permissions**.
-- Revoke it in the same place whenever you like — if you're done with it or
-  suspect it leaked.
-- Create a key even if your Vibe Seller runs without login. Turn login on later
-  and the tool won't suddenly stop connecting.
+- Key bắt đầu bằng `vst_`: **công cụ nắm key hành động như bạn, với
+  quyền của bạn**.
+- Thu hồi nó ở cùng nơi bất cứ lúc nào — khi bạn xong việc hoặc
+  nghi nó bị lộ.
+- Tạo key ngay cả khi Vibe Seller của bạn chạy không đăng nhập. Bật đăng nhập sau
+  và công cụ sẽ không bất ngờ ngừng kết nối.
 
-## Choose your AI tool
+## Chọn công cụ AI của bạn
 
-Take the key you just created and open the page for the tool you use:
+Lấy key vừa tạo và mở trang cho công cụ bạn dùng:
 
-| Tool | How you connect |
+| Công cụ | Cách kết nối |
 |---|---|
-| [Codex](mcp-codex.md) | Fill a form in the app |
-| [WorkBuddy](mcp-workbuddy.md) | Paste JSON |
-| [Qoder](mcp-qoder.md) | Paste JSON |
-| [Hermes Agent](mcp-hermes.md) | Paste JSON |
-| [Pi](mcp-pi.md) | Command line |
-| [Claude](mcp-claude.md) | Command line |
+| [Codex](mcp-codex.md) | Điền form trong app |
+| [WorkBuddy](mcp-workbuddy.md) | Dán JSON |
+| [Qoder](mcp-qoder.md) | Dán JSON |
+| [Hermes Agent](mcp-hermes.md) | Dán JSON |
+| [Pi](mcp-pi.md) | Dòng lệnh |
+| [Claude](mcp-claude.md) | Dòng lệnh |
 
-Using another MCP-capable tool, or after the technical details (the protocol,
-all 32 tools, curl examples)? See [Connect an External Agent](agents.md).
+Dùng công cụ MCP khác, hoặc cần chi tiết kỹ thuật (giao thức,
+cả 32 công cụ, ví dụ curl)? Xem [Kết nối agent bên ngoài](agents.md).
 
-## Troubleshooting
+## Xử lý sự cố
 
 **401 Unauthorized**
 
-The key is wrong, revoked, or expired, or its owner is deactivated. Check the
-key under **Settings → Integrations → API keys**. A revoked or expired key is
-rejected even when the server runs with login off — revoking really revokes.
+Key sai, bị thu hồi, hoặc hết hạn, hoặc chủ sở hữu bị vô hiệu. Kiểm tra
+key trong **Cài đặt → Tích hợp → API keys**. Key bị thu hồi hoặc hết hạn
+bị từ chối ngay cả khi server chạy không đăng nhập — thu hồi là thu hồi thật.
 
 **405**
 
-The address is wrong, or your Vibe Seller is too old to have the MCP endpoint.
-Make sure the address ends in `/api/mcp`, and upgrade Vibe Seller if needed.
+Địa chỉ sai, hoặc Vibe Seller của bạn quá cũ nên chưa có endpoint MCP.
+Đảm bảo địa chỉ kết thúc bằng `/api/mcp`, và nâng cấp Vibe Seller nếu cần.
 
-**Connection refused, or certificate (TLS) errors**
+**Connection refused, hoặc lỗi chứng chỉ (TLS)**
 
-Check the address and port, and whether the tool's machine can reach Vibe
-Seller at all. A server bound to `127.0.0.1` is only reachable from the same
-machine; put an HTTPS reverse proxy in front for remote use.
+Kiểm tra địa chỉ và cổng, và liệu máy của công cụ có chạm tới Vibe
+Seller không. Server bind `127.0.0.1` chỉ truy cập được từ cùng
+máy; đặt reverse proxy HTTPS phía trước cho truy cập từ xa.
 
-**Tools are listed but every call fails**
+**Liệt kê được công cụ nhưng mọi cuộc gọi đều lỗi**
 
-Usually a wrong address. All the configs on the tool pages want the address
-ending at `/api/mcp`; the only exception is the Claude **plugin**, which takes
-just the server root (e.g. `http://localhost:7777`) and appends `/api/mcp`
-itself. Also check for a stray trailing slash.
+Thường là sai địa chỉ. Mọi config trên các trang công cụ đều muốn địa chỉ
+kết thúc ở `/api/mcp`; ngoại lệ duy nhất là **plugin** Claude, chỉ nhận
+gốc server (vd `http://localhost:7777`) và tự thêm `/api/mcp`.
+Cũng kiểm tra dấu gạch chéo cuối thừa.
 
-**It answers without creating a task**
+**Nó trả lời mà không tạo tác vụ**
 
-It answered from its own knowledge instead of running anything. The Claude
-plugin helps a lot here — it requires the agent to report only what the task
-really produced. You can also say outright “use vibe-seller to create a task
-for this”.
+Nó trả lời từ kiến thức riêng thay vì chạy gì. Plugin
+Claude giúp nhiều ở đây — nó yêu cầu agent chỉ báo cáo những gì tác vụ
+thực sự tạo ra. Bạn cũng có thể nói thẳng "dùng vibe-seller tạo tác vụ
+cho việc này".

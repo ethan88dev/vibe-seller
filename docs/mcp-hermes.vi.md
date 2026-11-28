@@ -1,90 +1,90 @@
 ---
-description: 'Connect Vibe Seller to Hermes Agent: paste the JSON from the dialog on the Connectors page, or add the block to config.yaml — then check it works, change or remove it.'
+description: 'Kết nối Vibe Seller với Hermes Agent: dán JSON từ hộp thoại vào trang Connectors, hoặc thêm block vào config.yaml — rồi kiểm tra hoạt động, thay đổi hoặc gỡ bỏ.'
 ---
 
-# Connect Vibe Seller to Hermes Agent
+# Kết nối Vibe Seller với Hermes Agent
 
-Once it's connected, you can ask Hermes to create Vibe Seller tasks, follow
-their progress and answer their questions.
+Khi đã kết nối, bạn có thể nhờ Hermes tạo tác vụ Vibe Seller, theo
+tiến độ và trả lời câu hỏi của chúng.
 
-Two things to get ready first:
+Hai thứ cần chuẩn bị trước:
 
-1. An API key — see [First: create an API key](mcp.md#first-create-an-api-key).
-   Right after you create it, the dialog shows your server address and a
-   ready-made Hermes config;
-2. Hermes Agent itself, installed by following the
-   [official installation guide](https://hermes-agent.nousresearch.com/docs/getting-started/installation).
+1. Một API key — xem [Trước tiên: tạo API key](mcp.md#first-create-an-api-key).
+   Ngay sau khi tạo, hộp thoại hiện địa chỉ server và
+   config Hermes làm sẵn;
+2. Bản thân Hermes Agent, cài theo
+   [hướng dẫn cài đặt chính thức](https://hermes-agent.nousresearch.com/docs/getting-started/installation).
 
-## Connect
+## Kết nối
 
-=== "In the app"
+=== "Trong ứng dụng"
 
-    1. Open **Capabilities** in the left column and switch to the
-       **Connectors** tab.
+    1. Mở **Capabilities** trong cột trái và chuyển sang tab
+       **Connectors**.
 
-        ![Capabilities in the left column](images/mcp_hermes_win_01_sidebar_capabilities_en.png)
+        ![Capabilities trong cột trái](images/mcp_hermes_win_01_sidebar_capabilities_en.png)
 
-        ![The Connectors tab](images/mcp_hermes_win_02_capabilities_connectors_en.png)
+        ![Tab Connectors](images/mcp_hermes_win_02_capabilities_connectors_en.png)
 
-    2. Click **Add your own** at the top right.
+    2. Nhấp **Add your own** ở trên bên phải.
 
-        ![Add your own at the top right](images/mcp_hermes_win_03_add_your_own_en.png)
+        ![Add your own ở trên bên phải](images/mcp_hermes_win_03_add_your_own_en.png)
 
-    3. Copy the JSON from the dialog's **In the app** tab and paste it into
-       **Paste a command or a snippet** at the top of the dialog. The name,
-       type (Streamable HTTP), URL and header fill themselves in — check
-       them, then click **Save**.
+    3. Copy JSON từ tab **Trong ứng dụng** của hộp thoại và dán vào
+       **Paste a command or a snippet** ở trên cùng hộp thoại. Tên,
+       type (Streamable HTTP), URL và header tự điền — kiểm tra
+       chúng, rồi nhấp **Save**.
 
-        ![Fields auto-filled after pasting, with Save](images/mcp_hermes_win_04_paste_json_save_en.png)
+        ![Các trường tự điền sau khi dán, với Save](images/mcp_hermes_win_04_paste_json_save_en.png)
 
-        !!! warning "This box only takes JSON"
-            The YAML block from the **Command line / config file** tab is not
-            recognised here: every field lands empty and the type stays on
-            STDIO. That one belongs in the file.
+        !!! warning "Ô này chỉ nhận JSON"
+            Block YAML từ tab **Dòng lệnh / file config** không được
+            nhận diện ở đây: mọi trường đều trống và type vẫn là
+            STDIO. Block đó thuộc về file config.
 
-    4. Save, and the connector appears under **On this device**.
+    4. Lưu, và connector xuất hiện dưới **On this device**.
 
-        ![Saved connector listed under On this device](images/mcp_hermes_win_05_after_save_on_device_en.png)
+        ![Connector đã lưu trong On this device](images/mcp_hermes_win_05_after_save_on_device_en.png)
 
-=== "Command line / config file"
+=== "Dòng lệnh / file config"
 
-    The file is `~/.hermes/config.yaml`, under the `mcp_servers` key — on a
-    native Windows install it is `%LOCALAPPDATA%\hermes\config.yaml`. Add the
-    block from the dialog's **Command line / config file** tab; if the file
-    already has `mcp_servers:`, put just the `vibe-seller:` entry under it.
-    Save, then run `/reload-mcp` in a Hermes session, or restart Hermes. The
-    block looks like this:
+    File là `~/.hermes/config.yaml`, dưới key `mcp_servers` — trên
+    bản cài Windows native nó là `%LOCALAPPDATA%\hermes\config.yaml`. Thêm
+    block từ tab **Dòng lệnh / file config** của hộp thoại; nếu file
+    đã có `mcp_servers:`, chỉ đặt mục `vibe-seller:` bên dưới nó.
+    Lưu, rồi chạy `/reload-mcp` trong phiên Hermes, hoặc khởi động lại Hermes.
+    Block trông như sau:
 
     ```yaml
     mcp_servers:
       vibe-seller:
-        # Connects to this machine; if Vibe Seller runs elsewhere, use its address instead of localhost
+        # Kết nối máy này; nếu Vibe Seller chạy nơi khác, dùng địa chỉ của nó thay localhost
         url: "http://localhost:7777/api/mcp"
         headers:
           Authorization: "Bearer vst_…"
     ```
 
-## Check it works
+## Kiểm tra hoạt động
 
-Start a new chat and ask “how many stores are in vibe-seller right now?”. If it
-names your stores, you're connected. Before you have a model configured, open
-the Vibe Seller card: the details show the right URL and all 32 tools on, which
-means the connection works.
+Bắt đầu chat mới và hỏi "hiện có bao nhiêu gian hàng trong vibe-seller?". Nếu nó
+nêu tên gian hàng của bạn, bạn đã kết nối. Trước khi bạn có model được cấu hình, mở
+thẻ Vibe Seller: chi tiết hiện đúng URL và cả 32 công cụ bật, nghĩa
+là kết nối hoạt động.
 
-![Card details: the URL and 32 tools, all on](images/mcp_hermes_win_06_connector_detail_tools_en.png)
+![Chi tiết thẻ: URL và 32 công cụ, tất cả đều bật](images/mcp_hermes_win_06_connector_detail_tools_en.png)
 
-## Change or remove
+## Thay đổi hoặc gỡ bỏ
 
-The card's "…" menu has no delete — only refresh tools and opening the
-connector admin. To change or remove the entry, click **Add your own** again
-→ **Edit mcp.json**, edit the `vibe-seller` entry in the editor, and delete it
-plus **Save** to remove the server.
+Menu "…" của thẻ không có xóa — chỉ làm mới công cụ và mở trang
+quản trị connector. Để thay đổi hoặc gỡ mục, nhấp **Add your own** lần nữa
+→ **Edit mcp.json**, sửa mục `vibe-seller` trong editor, và xóa nó
+rồi **Save** để gỡ server.
 
-![The Edit mcp.json editor](images/mcp_hermes_win_07_edit_mcp_json_en.png)
+![Editor Edit mcp.json](images/mcp_hermes_win_07_edit_mcp_json_en.png)
 
-![After saving, Vibe Seller is gone from On this device](images/mcp_hermes_win_08_after_remove_en.png)
+![Sau khi lưu, Vibe Seller biến mất khỏi On this device](images/mcp_hermes_win_08_after_remove_en.png)
 
-## Next
+## Tiếp theo
 
-See [What you can ask](mcp.md#what-you-can-ask) for what to say once you're
-connected, and [Examples](examples.md) for full walkthroughs.
+Xem [Bạn có thể yêu cầu gì](mcp.md#what-you-can-ask) để biết nói gì khi đã
+kết nối, và [Ví dụ](examples.md) cho các hướng dẫn đầy đủ.

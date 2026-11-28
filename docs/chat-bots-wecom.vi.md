@@ -1,61 +1,60 @@
 ---
-description: 'Steps to create a WeCom group bot: the internal-group rule, where the Message Push entry lives, copying the webhook URL, plus rate, size and file limits.'
+description: 'Các bước tạo bot nhóm WeCom: quy tắc nhóm nội bộ, mục Message Push nằm ở đâu, copy webhook URL, cùng giới hạn tốc độ, kích thước và file.'
 ---
 
 # WeCom (企业微信)
 
-## Create the bot in WeCom
+## Tạo bot trong WeCom
 
-1. Open the WeCom **desktop** client (mobile works too) and enter the
-   group that should receive the messages. Only **internal groups**
-   support bots — external groups (ones with WeChat contacts) have no
-   add entry at all, and a group set to "managed solely by the group
-   owner" hides the entry from regular members.
-2. Click **··· (More) → Message Push → Add** at the top right and
-   choose "create a new bot" (older clients call it "Add group bot").
-3. Name it, click add, then **copy the address**. It looks like:
+1. Mở client **desktop** WeCom (mobile cũng được) và vào
+   nhóm sẽ nhận tin nhắn. Chỉ **nhóm nội bộ**
+   hỗ trợ bot — nhóm external (có liên hệ WeChat) hoàn toàn không có
+   mục thêm, và nhóm đặt "chỉ chủ nhóm quản lý" sẽ giấu mục đó khỏi thành viên thường.
+2. Nhấp **··· (More) → Message Push → Add** ở trên bên phải và
+   chọn "create a new bot" (client cũ gọi "Add group bot").
+3. Đặt tên, nhấp add, rồi **copy địa chỉ**. Nó trông như:
 
     ```
     https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxxxxxxx
     ```
 
-4. Optional: "publish to the company" so colleagues can add the same
-   bot to their own groups.
+4. Tùy chọn: "publish to the company" để đồng nghiệp thêm cùng
+   bot vào nhóm của họ.
 
-Official docs: [How to set up Message Push](https://open.work.weixin.qq.com/help2/pc/14931) · [Message Push configuration](https://developer.work.weixin.qq.com/document/path/91770)
+Tài liệu chính thức: [How to set up Message Push](https://open.work.weixin.qq.com/help2/pc/14931) · [Message Push configuration](https://developer.work.weixin.qq.com/document/path/91770)
 
-Good to know:
+Nên biết:
 
-- Each bot sends at most **20 messages per minute**.
-- Text up to 2 KB, markdown up to 4 KB (a reduced syntax: headings,
-  bold, links, inline code, quotes, three font colours — no tables).
-- Files from 5 bytes up to 20 MB (uploaded first, the material is valid
-  for 3 days).
-- If the group has "mute all" enabled, messages are accepted but **never
-  shown**.
+- Mỗi bot gửi tối đa **20 tin nhắn mỗi phút**.
+- Text tới 2 KB, markdown tới 4 KB (cú pháp rút gọn: heading,
+  bold, link, inline code, quote, ba màu chữ — không có bảng).
+- File từ 5 byte tới 20 MB (tải lên trước, material có hiệu lực
+  3 ngày).
+- Nếu nhóm bật "mute all", tin nhắn được chấp nhận nhưng **không bao giờ
+  hiển thị**.
 
-## Add it in Vibe Seller
+## Thêm vào Vibe Seller
 
-1. Open Vibe Seller, go to **Settings → Integrations → Chat bots**, and
-   click **Add Bot**;
-2. Enter a **name** (e.g. "Ops alerts") and paste the **Webhook URL** you
-   just copied — the platform is detected as WeCom automatically; the URL
-   alone is the credential, so the form has no security section:
+1. Mở Vibe Seller, vào **Cài đặt → Tích hợp → Chat bot**, và
+   nhấp **Thêm Bot**;
+2. Nhập **tên** (vd "Cảnh báo vận hành") và dán **Webhook URL** bạn
+   vừa copy — nền tảng tự nhận diện là WeCom; bản thân URL
+   là thông tin xác thực, nên form không có mục bảo mật:
 
-   ![The WeCom form: name + Webhook URL, no security section, Save/Cancel at the bottom](images/chatbots_form_wecom_en.png)
+   ![Form WeCom: tên + Webhook URL, không mục bảo mật, Lưu/Hủy ở dưới](images/chatbots_form_wecom_en.png)
 
-3. Click **Save** — the bot appears in the list, its URL masked:
+3. Nhấp **Lưu** — bot xuất hiện trong danh sách, URL bị che:
 
-   ![The list of configured bots](images/chatbots_list_en.png)
+   ![Danh sách bot đã cấu hình](images/chatbots_list_en.png)
 
-4. Click **Test** on the bot's row: the group receives
-   `Vibe Seller: chat bot connection test ✅` and a green line appears under
-   the row:
+4. Nhấp **Test** trên hàng của bot: nhóm nhận
+   `Vibe Seller: chat bot connection test ✅` và một dòng xanh xuất hiện dưới
+   hàng:
 
-   ![Test succeeded: green message under the bot row](images/chatbots_test_ok_en.png)
+   ![Test thành công: thông báo xanh dưới hàng bot](images/chatbots_test_ok_en.png)
 
-When a test fails, the platform's real error shows under the row — fix it
-and test again; meanings of common errors are in
-[Chat bots](chat-bots.md#faq). All four platforms are added the same way
-from **Settings → Integrations**; see the
-[Chat bots overview](chat-bots.md).
+Khi test thất bại, lỗi thật của nền tảng hiện dưới hàng — sửa nó
+và test lại; ý nghĩa các lỗi thường gặp nằm trong
+[Chat bot](chat-bots.md#faq). Cả bốn nền tảng đều thêm giống nhau
+từ **Cài đặt → Tích hợp**; xem
+[Tổng quan chat bot](chat-bots.md).

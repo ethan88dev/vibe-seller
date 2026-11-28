@@ -1,53 +1,51 @@
 ---
-description: 'Connect Vibe Seller to Claude (desktop app and Claude Code): run the claude mcp add command from the dialog, check it works, change or remove it, and the optional vibe-seller plugin.'
+description: 'Kết nối Vibe Seller với Claude (desktop app và Claude Code): chạy lệnh claude mcp add từ hộp thoại, kiểm tra hoạt động, thay đổi hoặc gỡ bỏ, và plugin vibe-seller tùy chọn.'
 ---
 
-# Connect Vibe Seller to Claude
+# Kết nối Vibe Seller với Claude
 
-Once it's connected, you can ask Claude to create Vibe Seller tasks, follow
-their progress and answer their questions.
+Khi đã kết nối, bạn có thể nhờ Claude tạo tác vụ Vibe Seller, theo
+tiến độ và trả lời câu hỏi của chúng.
 
-Two things to get ready first:
+Hai thứ cần chuẩn bị trước:
 
-1. An API key — see [First: create an API key](mcp.md#first-create-an-api-key).
-   Right after you create it, the dialog shows your server address and a
-   ready-made Claude command;
-2. Claude itself, installed from
+1. Một API key — xem [Trước tiên: tạo API key](mcp.md#first-create-an-api-key).
+   Ngay sau khi tạo, hộp thoại hiện địa chỉ server và
+   lệnh Claude làm sẵn;
+2. Bản thân Claude, cài từ
    [claude.com/download](https://claude.com/download).
 
-## Connect
+## Kết nối
 
-The **Code tab** of the Claude desktop app is Claude Code, and both read the
-same config. Run the command from the dialog's **Command line / config file**
-tab in a terminal — copy it as one line — and the app and the CLI both work:
+**Tab Code** của Claude desktop app là Claude Code, và cả hai đọc
+cùng config. Chạy lệnh từ tab **Dòng lệnh / file config** của hộp thoại trong terminal — copy nguyên một dòng — và app lẫn CLI đều hoạt động:
 
 ```bash
-# Connects to this machine; if Vibe Seller runs elsewhere, use its address instead of localhost
+# Kết nối máy này; nếu Vibe Seller chạy nơi khác, dùng địa chỉ của nó thay localhost
 claude mcp add --scope user --transport http vibe-seller http://localhost:7777/api/mcp --header "Authorization: Bearer vst_…"
 ```
 
-An optional `vibe-seller` **plugin** makes the agent use the tools better — it
-ships instructions on when to plan first, how to follow a task, and to report
-only results the task really produced
-([how to install it](agents.md)).
+Một **plugin** `vibe-seller` tùy chọn giúp agent dùng công cụ tốt hơn — nó
+đi kèm chỉ dẫn về khi nào lập kế hoạch trước, cách theo dõi tác vụ, và chỉ báo cáo
+kết quả tác vụ thực sự tạo ra
+([cách cài nó](agents.md)).
 
-## Check it works
+## Kiểm tra hoạt động
 
-Open a new Code session and ask “how many stores are in vibe-seller right
-now?”. If it names your stores, you're connected. From a terminal,
-`claude mcp list` should show `vibe-seller` with `✓ Connected`.
+Mở phiên Code mới và hỏi "hiện có bao nhiêu gian hàng trong vibe-seller?". Nếu nó nêu tên gian hàng của bạn, bạn đã kết nối. Từ terminal,
+`claude mcp list` phải hiện `vibe-seller` với `✓ Connected`.
 
-![vibe-seller's tools in the Claude Code tab](images/mcp_claude_verify_en.png)
+![Các công cụ của vibe-seller trong tab Claude Code](images/mcp_claude_verify_en.png)
 
-## Change or remove
+## Thay đổi hoặc gỡ bỏ
 
-To change the address or the key, run `claude mcp remove vibe-seller` in a
-terminal, then run the `claude mcp add` command above again with the new
-config.
+Để đổi địa chỉ hoặc key, chạy `claude mcp remove vibe-seller` trong
+terminal, rồi chạy lại lệnh `claude mcp add` ở trên với
+config mới.
 
-## Next
+## Tiếp theo
 
-See [What you can ask](mcp.md#what-you-can-ask) for what to say once you're
-connected, and [Examples](examples.md) for full walkthroughs.
+Xem [Bạn có thể yêu cầu gì](mcp.md#what-you-can-ask) để biết nói gì khi đã
+kết nối, và [Ví dụ](examples.md) cho các hướng dẫn đầy đủ.
 
-![Demo: driving Vibe Seller from Claude — waits sped up](images/mcp_claude_demo_en.gif)
+![Demo: điều khiển Vibe Seller từ Claude — đã tua nhanh lúc chờ](images/mcp_claude_demo_en.gif)

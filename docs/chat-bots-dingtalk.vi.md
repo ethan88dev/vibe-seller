@@ -1,72 +1,71 @@
 ---
-description: 'Steps to create a DingTalk group bot: the custom-robot entry, keyword / signing / IP security settings, copying the webhook URL, plus throttling and size limits.'
+description: 'Các bước tạo bot nhóm DingTalk: mục custom robot, cài đặt bảo mật keyword / signing / IP, copy webhook URL, cùng giới hạn throttle và kích thước.'
 ---
 
 # DingTalk (钉钉)
 
-## Create the bot in DingTalk
+## Tạo bot trong DingTalk
 
-1. Open DingTalk, enter the group and click the **group settings** gear
-   at the top right → **Robots → Add robot**, choose the **custom
-   robot** (some clients call the entry "Smart group assistant").
-   Normal and external groups both work; the bot posts to the group
-   only, never to one-to-one chats.
-2. Name it (an avatar is optional), then set up **security** — DingTalk
-   requires at least one of:
-    - **Custom keyword**: up to 10; every message must contain at least
-      one of them. Note one down for Vibe Seller's 自定义关键词 (keyword)
-      field — Vibe Seller appends it to any message that lacks it.
-    - **Signing (加签)**: copy the `SEC…` secret into Vibe Seller's
-      加签 (signed secret) field; every message is signed automatically.
-    - **IP range**: only these public egress IPs may call the webhook.
-      If you use this one, just tick IP 地址段 (IP range) in Vibe
-      Seller — there is nothing to fill in.
-3. Accept the terms, click **Done** and copy the **Webhook URL**:
+1. Mở DingTalk, vào nhóm và nhấp bánh răng **cài đặt nhóm**
+   ở trên bên phải → **Robots → Add robot**, chọn **custom
+   robot** (một số client gọi mục là "Smart group assistant").
+   Nhóm thường và external đều được; bot chỉ đăng vào nhóm,
+   không bao giờ vào chat một-một.
+2. Đặt tên (avatar tùy chọn), rồi cài đặt **bảo mật** — DingTalk
+   bắt buộc ít nhất một trong:
+    - **Custom keyword**: tối đa 10; mọi tin nhắn phải chứa ít nhất
+      một trong chúng. Ghi lại một cái cho trường 自定义关键词 (keyword)
+      của Vibe Seller — Vibe Seller thêm nó vào tin nhắn nào thiếu.
+    - **Signing (加签)**: copy secret `SEC…` vào trường
+      加签 của Vibe Seller; mọi tin nhắn được ký tự động.
+    - **IP range**: chỉ các IP egress công cộng này được gọi webhook.
+      Nếu bạn dùng cái này, chỉ cần tick IP 地址段 trong Vibe
+      Seller — không có gì để điền.
+3. Chấp nhận điều khoản, nhấp **Done** và copy **Webhook URL**:
 
     ```
     https://oapi.dingtalk.com/robot/send?access_token=xxxxxxxx
     ```
 
-Official docs: [Custom robot access](https://open.dingtalk.com/document/group/custom-robot-access) · [Custom robot security settings](https://open.dingtalk.com/document/robots/customize-robot-security-settings)
+Tài liệu chính thức: [Custom robot access](https://open.dingtalk.com/document/group/custom-robot-access) · [Custom robot security settings](https://open.dingtalk.com/document/robots/customize-robot-security-settings)
 
-Good to know:
+Nên biết:
 
-- At most **20 messages per minute** per bot; going over throttles the
-  bot for 10 minutes.
-- Markdown messages get a title derived from the first line — that is
-  what notifications and the chat list show.
-- No file sending; keep messages under ~20 KB.
+- Tối đa **20 tin nhắn mỗi phút** mỗi bot; vượt quá thì bot bị throttle
+  10 phút.
+- Tin nhắn markdown lấy tiêu đề từ dòng đầu — đó là thứ
+  thông báo và danh sách chat hiển thị.
+- Không gửi file; giữ tin nhắn dưới ~20 KB.
 
-## Add it in Vibe Seller
+## Thêm vào Vibe Seller
 
-1. Open Vibe Seller, go to **Settings → Integrations → Chat bots**, and
-   click **Add Bot**;
-2. Enter a **name** (e.g. "Ops alerts") and paste the **Webhook URL** you
-   just copied — the platform is detected as DingTalk and a "Security
-   settings (pick at least one)" section appears. Tick at least the
-   setting you actually configured in the group; only the ticked option's
-   field shows (tick every one the robot uses — DingTalk checks each of
-   them):
-   - **加签 (signed secret)**: paste the `SEC…` secret;
-   - **自定义关键词 (keyword)**: one of your keywords (messages without it
-     are appended automatically by the server);
-   - **IP 地址段 (IP range)**: nothing to fill in — the range is set in
-     DingTalk; this only records that you use it.
+1. Mở Vibe Seller, vào **Cài đặt → Tích hợp → Chat bot**, và
+   nhấp **Thêm Bot**;
+2. Nhập **tên** (vd "Cảnh báo vận hành") và dán **Webhook URL** bạn
+   vừa copy — nền tảng được nhận diện là DingTalk và mục "Cài đặt
+   bảo mật (chọn ít nhất một)" xuất hiện. Tick ít nhất cài đặt
+   bạn thực sự đã cấu hình trong nhóm; chỉ trường của tùy chọn được tick
+   hiện ra (tick mọi cái robot dùng — DingTalk kiểm tra từng cái):
+   - **加签 (signed secret)**: dán secret `SEC…`;
+   - **自定义关键词 (keyword)**: một trong các keyword của bạn (tin nhắn thiếu nó
+     được server tự thêm vào);
+   - **IP 地址段 (IP range)**: không có gì để điền — dải đặt trong
+     DingTalk; mục này chỉ ghi nhận bạn dùng nó.
 
-   ![The DingTalk form: 加签 ticked under "Security settings (pick at least one)", secret pasted, Save/Cancel at the bottom](images/chatbots_form_dingtalk_en.png)
+   ![Form DingTalk: 加签 được tick dưới "Cài đặt bảo mật (chọn ít nhất một)", secret đã dán, Lưu/Hủy ở dưới](images/chatbots_form_dingtalk_en.png)
 
-3. Click **Save** — the list row shows the platform badge, whether the bot
-   is signed, and its keyword;
-4. Click **Test** on the bot's row: a green line appears and the group
-   receives the test message:
+3. Nhấp **Lưu** — hàng trong danh sách hiện huy hiệu nền tảng, bot
+   có ký hay không, và keyword của nó;
+4. Nhấp **Test** trên hàng của bot: một dòng xanh xuất hiện và nhóm
+   nhận tin nhắn test:
 
-   ![Test succeeded: green message under the bot row](images/chatbots_test_ok_en.png)
+   ![Test thành công: thông báo xanh dưới hàng bot](images/chatbots_test_ok_en.png)
 
-When a test fails, DingTalk's real error shows under the row — the
-`token is not exist` in the screenshot (error 300005) means the
-access_token is wrong or the bot was removed; re-copy the address in the
-group and save again:
+Khi test thất bại, lỗi thật của DingTalk hiện dưới hàng —
+`token is not exist` trong ảnh (lỗi 300005) nghĩa là
+access_token sai hoặc bot đã bị xóa; copy lại địa chỉ trong
+nhóm và lưu lại:
 
-![Test failed: red message under the bot row](images/chatbots_test_fail_en.png)
+![Test thất bại: thông báo đỏ dưới hàng bot](images/chatbots_test_fail_en.png)
 
-Other error codes are explained in [Chat bots](chat-bots.md#faq).
+Các mã lỗi khác được giải thích trong [Chat bot](chat-bots.md#faq).

@@ -1,131 +1,131 @@
 ---
-description: Yuehulian in Vibe Seller — download and install (Windows / macOS), create a team account, what to fill in when binding, one account per machine, auto-login, Windows and macOS plus WSL, and where credentials are stored.
+description: Yuehulian trong Vibe Seller — tải về và cài đặt (Windows / macOS), tạo tài khoản team, cần điền gì khi liên kết, một tài khoản mỗi máy, tự đăng nhập, Windows và macOS cộng WSL, và thông tin đăng nhập được lưu ở đâu.
 ---
 
-# Yuehulian: Setup Guide
+# Yuehulian: Hướng dẫn cài đặt
 
-Yuehulian (YueHuLian / 悦互联) is a Chinese anti-detect browser for
-e-commerce sellers ([official site](https://kj.chinafic.com/)). Once a
-store is bound, Vibe Seller opens and signs in to the Yuehulian client
-itself and uses it to open your stores for tasks; you don't need to
-operate the client by hand.
+Yuehulian (YueHuLian / 悦互联) là trình duyệt anti-detect của Trung Quốc dành cho
+người bán thương mại điện tử ([trang chính thức](https://kj.chinafic.com/)). Khi
+gian hàng được liên kết, Vibe Seller tự mở và đăng nhập client Yuehulian
+và dùng nó để mở gian hàng của bạn cho các tác vụ; bạn không cần
+thao tác client bằng tay.
 
-**The Yuehulian backend supports Windows and macOS, plus WSL.** On plain
-Linux the option does not appear in the "Browser Backend" dropdown — the
-Yuehulian client has no Linux build.
+**Backend Yuehulian hỗ trợ Windows và macOS, cộng WSL.** Trên Linux
+thuần tùy chọn không xuất hiện trong dropdown "Backend trình duyệt" — client
+Yuehulian không có bản Linux.
 
-Not using Yuehulian? Skip this page. Vibe Seller supports other browsers too; see [Browsers](browsers.md).
+Không dùng Yuehulian? Bỏ qua trang này. Vibe Seller cũng hỗ trợ các trình duyệt khác; xem [Trình duyệt](browsers.md).
 
-## Download and install
+## Tải về và cài đặt
 
-1. Open the Yuehulian site <https://kj.chinafic.com/>, go to the client
-   download on the home page, and install the client for your system:
-   - **Windows**: download the Windows client and run the installer.
-   - **macOS**: download the Mac client and drop "悦互联.app" into the
-     Applications folder — or anywhere else; Vibe Seller finds it
-     either way. If macOS asks on first launch whether to open an app
-     "downloaded from the internet", click **Open** (it asks only
-     once).
-2. Launch and sign in to the Yuehulian client by hand at least once, so
-   you can confirm the account works and your store list shows up. Vibe
-   Seller will then auto-launch and auto-sign-in to this client (see
-   "Auto-login" below).
+1. Mở trang Yuehulian <https://kj.chinafic.com/>, vào phần tải client
+   trên trang chủ, và cài client cho hệ thống của bạn:
+   - **Windows**: tải client Windows và chạy trình cài đặt.
+   - **macOS**: tải client Mac và kéo "悦互联.app" vào thư mục
+     Applications — hoặc bất cứ đâu; Vibe Seller đều tìm thấy
+     nó. Nếu macOS hỏi ở lần khởi chạy đầu có mở ứng dụng
+     "được tải từ internet" không, nhấp **Open** (nó chỉ hỏi
+     một lần).
+2. Khởi chạy và đăng nhập client Yuehulian bằng tay ít nhất một lần, để
+   bạn xác nhận tài khoản hoạt động và danh sách gian hàng hiện ra. Vibe
+   Seller sau đó sẽ tự khởi chạy và tự đăng nhập client này (xem
+   "Tự đăng nhập" bên dưới).
 
-Creating a store and running tasks on the Mac (identical to Windows):
+Tạo gian hàng và chạy tác vụ trên Mac (giống hệt Windows):
 
-![Creating a store on the Mac: pick Yuehulian, the team account, and the store from the list](images/yuehulian_mac_store_form.png)
+![Tạo gian hàng trên Mac: chọn Yuehulian, tài khoản team, và gian hàng từ danh sách](images/yuehulian_mac_store_form.png)
 
-![A task running in the Yuehulian store browser](images/yuehulian_mac_task.png)
+![Tác vụ đang chạy trong trình duyệt gian hàng Yuehulian](images/yuehulian_mac_task.png)
 
-## Create a team account
+## Tạo tài khoản team
 
-Yuehulian uses a **team login**: team name + sub-account + password.
+Yuehulian dùng **đăng nhập team**: tên team + sub-account + mật khẩu.
 
-1. Register an enterprise account on <https://kj.chinafic.com/>.
-2. In the console / admin, create a sub-account for your operator under
-   team (member) management and grant it per-store permissions —
-   Yuehulian supports role authorization, device-login control, and
-   multi-person collaboration.
-3. Note three things: the **team name**, the **sub-account login**, and
-   **that sub-account's password**. Those are the "team login" you enter
-   in Vibe Seller.
+1. Đăng ký tài khoản doanh nghiệp trên <https://kj.chinafic.com/>.
+2. Trong console / admin, tạo sub-account cho người vận hành dưới
+   quản lý team (thành viên) và cấp quyền theo gian hàng —
+   Yuehulian hỗ trợ phân quyền theo vai trò, kiểm soát đăng nhập thiết bị, và
+   cộng tác nhiều người.
+3. Ghi lại ba thứ: **tên team**, **tên đăng nhập sub-account**, và
+   **mật khẩu của sub-account đó**. Đó là "đăng nhập team" bạn nhập
+   trong Vibe Seller.
 
-## What to fill in when binding
+## Cần điền gì khi liên kết
 
-When creating a store, pick "**Yuehulian**" as the browser backend and
-bind it in the same form, just like Ziniao:
+Khi tạo gian hàng, chọn "**Yuehulian**" làm backend trình duyệt và
+liên kết trong cùng form, giống như Ziniao:
 
-1. Click the "**+**" next to the account row and fill three fields, then
-   save:
+1. Nhấp "**+**" cạnh hàng tài khoản và điền ba trường, rồi
+   lưu:
 
-| Field | What it is |
+| Trường | Là gì |
 |---|---|
-| Team name | Your Yuehulian team identifier |
-| Sub-account login | The login name of the sub-account under that team |
-| Password | That sub-account's password |
+| Tên team | Mã định danh team Yuehulian của bạn |
+| Đăng nhập sub-account | Tên đăng nhập của sub-account dưới team đó |
+| Mật khẩu | Mật khẩu của sub-account đó |
 
-2. After saving, Vibe Seller signs the client in with this team login and
-   loads the stores under the account.
-3. Pick the store this binding is for under "**Select a store...**" and
-   hit "**Create**".
+2. Sau khi lưu, Vibe Seller đăng nhập client bằng thông tin team này và
+   tải các gian hàng dưới tài khoản.
+3. Chọn gian hàng cho liên kết này dưới "**Chọn gian hàng...**" và
+   nhấn "**Tạo**".
 
-The password is encrypted on this machine and the API never returns it to
-the frontend (see "Where credentials are stored" below).
+Mật khẩu được mã hóa trên máy này và API không bao giờ trả nó về
+frontend (xem "Thông tin đăng nhập được lưu ở đâu" bên dưới).
 
-## One account per machine
+## Một tài khoản mỗi máy
 
-Unlike Ziniao, a machine can be signed in to exactly one Yuehulian
-account at a time, so the account row has **only a
-"+"** — no edit or delete. Clicking "+" and entering a new account
-**overwrites** the current one.
+Không giống Ziniao, một máy tại một thời điểm chỉ đăng nhập được đúng một tài khoản
+Yuehulian, nên hàng tài khoản **chỉ có
+"+"** — không có sửa hay xóa. Nhấp "+" và nhập tài khoản mới
+sẽ **ghi đè** tài khoản hiện tại.
 
-If this machine already has Yuehulian stores bound, adding a new account
-is refused with:
+Nếu máy này đã có gian hàng Yuehulian được liên kết, thêm tài khoản mới
+bị từ chối với:
 
 > 悦互联一台机器只支持一个账号，请先在设置页面删除所有悦互联店铺，再添加新账号。
-> (Yuehulian supports only one account per machine — delete all Yuehulian
-> stores in Settings first, then add the new account.)
+> (Yuehulian chỉ hỗ trợ một tài khoản mỗi máy — hãy xóa mọi gian hàng
+> Yuehulian trong Cài đặt trước, rồi thêm tài khoản mới.)
 
-To switch to a different Yuehulian account: delete every Yuehulian store
-under `Settings → Stores` first, then click "+" to add the new account and
-re-bind the stores. All Yuehulian stores on one machine share this one
-account.
+Để chuyển sang tài khoản Yuehulian khác: xóa mọi gian hàng Yuehulian
+dưới `Cài đặt → Gian hàng` trước, rồi nhấp "+" để thêm tài khoản mới và
+liên kết lại các gian hàng. Mọi gian hàng Yuehulian trên một máy chia sẻ một
+tài khoản này.
 
-## Auto-login
+## Tự đăng nhập
 
-If the client has exited or its session has expired, Vibe Seller signs
-back in with your stored team login, so a task is never stranded on "not
-logged in". You don't have to sign in to the Yuehulian client by hand each
-time — just configure the team login once.
+Nếu client đã thoát hoặc phiên hết hạn, Vibe Seller đăng nhập
+lại bằng thông tin team đã lưu, nên tác vụ không bao giờ bị kẹt ở "chưa
+đăng nhập". Bạn không phải đăng nhập client Yuehulian bằng tay mỗi
+lần — chỉ cần cấu hình thông tin team một lần.
 
-## Two browsers working together
+## Hai trình duyệt phối hợp
 
-Like a Ziniao store, a Yuehulian store's tasks also get a Chrome auxiliary
-browser for the logistics / overseas sites Yuehulian can't open. See
-[two browsers working together](store-and-aux-browser.en.md).
+Giống gian hàng Ziniao, tác vụ của gian hàng Yuehulian cũng được cấp một trình duyệt Chrome
+phụ cho các trang logistics / nước ngoài mà Yuehulian không mở được. Xem
+[hai trình duyệt phối hợp](store-and-aux-browser.md).
 
-## Closing Yuehulian while a task runs
+## Đóng Yuehulian khi tác vụ đang chạy
 
-Nothing to do by hand. The next time the task uses the browser, Vibe Seller reopens the Yuehulian client, signs in and opens the store again. A client that was closed forcibly often still marks the store as open (its button reads Opened); Vibe Seller then closes it with the client's own "close browser" first, and opens it again.
+Không cần làm gì bằng tay. Lần tiếp theo tác vụ dùng trình duyệt, Vibe Seller mở lại client Yuehulian, đăng nhập và mở lại gian hàng. Client bị đóng cưỡng ép thường vẫn đánh dấu gian hàng là đang mở (nút của nó ghi Đã mở); khi đó Vibe Seller đóng nó bằng lệnh "close browser" của chính client trước, rồi mở lại.
 
-Likewise, if you opened a store in the Yuehulian client yourself, a task that needs that store's browser closes it and opens it again (so Vibe Seller can drive it). A task that doesn't use the browser leaves it alone.
+Tương tự, nếu bạn tự mở gian hàng trong client Yuehulian, tác vụ cần trình duyệt của gian hàng đó sẽ đóng nó và mở lại (để Vibe Seller điều khiển được). Tác vụ không dùng trình duyệt thì để yên.
 
-## Common statuses / errors
+## Trạng thái / lỗi thường gặp
 
-| UI message | Meaning / what to do |
+| Thông báo UI | Ý nghĩa / cần làm gì |
 |---|---|
-| Not logged in — log into the 悦互联 client, then Refresh | No team login configured, or auto-login didn't take. Check the team name / sub-account / password in "+", and that the client can log in by hand. |
-| Couldn't start the 悦互联 client — open it manually (or check it's installed), then Refresh | Vibe Seller couldn't find / launch the client. Open the Yuehulian client manually, or confirm it's installed per "Download and install". |
-| No stores visible for this login | This sub-account has no stores yet, or no store permissions. Confirm in the Yuehulian admin that the sub-account can see stores. |
-| Yuehulian supports only one account per machine… | See "One account per machine" above. |
-| Unsupported platform | The Yuehulian backend is only available on Windows, macOS or WSL. |
+| Chưa đăng nhập — đăng nhập client 悦互联, rồi Làm mới | Chưa cấu hình thông tin team, hoặc tự đăng nhập không có tác dụng. Kiểm tra tên team / sub-account / mật khẩu trong "+", và client đăng nhập được bằng tay. |
+| Không khởi động được client 悦互联 — mở thủ công (hoặc kiểm tra đã cài chưa), rồi Làm mới | Vibe Seller không tìm thấy / khởi chạy được client. Mở client Yuehulian thủ công, hoặc xác nhận đã cài theo "Tải về và cài đặt". |
+| Không thấy gian hàng nào cho tài khoản này | Sub-account này chưa có gian hàng, hoặc không có quyền gian hàng. Xác nhận trong admin Yuehulian rằng sub-account nhìn thấy gian hàng. |
+| Yuehulian chỉ hỗ trợ một tài khoản mỗi máy… | Xem "Một tài khoản mỗi máy" ở trên. |
+| Nền tảng không được hỗ trợ | Backend Yuehulian chỉ có trên Windows, macOS hoặc WSL. |
 
-## Where credentials are stored
+## Thông tin đăng nhập được lưu ở đâu
 
-The team login (team name / sub-account / password) is saved in your local
-`~/.vibe-seller/data/vibe_seller.db` (SQLite). The password is encrypted,
-with a key derived from this machine's install, and is only decrypted in
-memory at the moment of auto-login; the API never returns it to the
-frontend. Because a machine has exactly one Yuehulian account, this
-credential is machine-level and shared by all Yuehulian stores. For the
-encryption details see the [developer guide](dev-guide.md).
+Thông tin đăng nhập team (tên team / sub-account / mật khẩu) được lưu trong
+`~/.vibe-seller/data/vibe_seller.db` (SQLite) cục bộ. Mật khẩu được mã hóa,
+với key dẫn xuất từ bản cài của máy này, và chỉ được giải mã trong
+bộ nhớ ngay lúc tự đăng nhập; API không bao giờ trả nó về
+frontend. Vì một máy có đúng một tài khoản Yuehulian,
+thông tin này ở cấp máy và được chia sẻ bởi mọi gian hàng Yuehulian. Chi
+tiết mã hóa xem trong [hướng dẫn developer](dev-guide.md).

@@ -1,164 +1,161 @@
 ---
-description: Let the AI use WeCom / Feishu / DingTalk — click Connect in Vibe Seller, sign in by QR code or link, and the AI can write docs and sheets, send messages, schedule events and create to-dos. It uses each vendor's official program and official skills; no Node.js, no terminal.
+description: Cho AI dùng WeCom / Feishu / DingTalk — nhấp Kết nối trong Vibe Seller, đăng nhập bằng QR code hoặc link, và AI có thể viết docs và sheets, gửi tin nhắn, đặt lịch và tạo to-do. Nó dùng chương trình và skill chính thức của từng hãng; không cần Node.js, không cần terminal.
 ---
 
 # WeCom / Feishu / DingTalk
 
-Once connected, the AI can work in WeCom (企业微信), Feishu / Lark (飞书)
-and DingTalk (钉钉) for you: write docs and sheets, send messages,
-schedule events, create to-dos. For example, it can put a store's
-sales numbers into a WeCom document and send you the link.
+Khi đã kết nối, AI có thể làm việc trong WeCom (企业微信), Feishu / Lark (飞书)
+và DingTalk (钉钉) thay bạn: viết docs và sheets, gửi tin nhắn,
+đặt lịch, tạo to-do. Ví dụ, nó có thể đưa số liệu
+doanh số của gian hàng vào tài liệu WeCom và gửi bạn link.
 
-The AI uses each platform's **official** command-line program and
-official skills. Vibe Seller downloads, signs in and updates them every
-day: **no Node.js, no terminal**. Windows, macOS and Linux are
-supported.
+AI dùng chương trình dòng lệnh **chính thức** và skill chính thức của từng nền tảng.
+Vibe Seller tải về, đăng nhập và cập nhật chúng mỗi
+ngày: **không cần Node.js, không cần terminal**. Hỗ trợ Windows, macOS và Linux.
 
-| Platform | Official program | What the AI can do (excerpt) | Setup |
+| Nền tảng | Chương trình chính thức | AI làm được gì (trích) | Cài đặt |
 |---|---|---|---|
-| WeCom (企业微信) | `wecom-cli` ([WecomTeam/wecom-cli](https://github.com/WecomTeam/wecom-cli)) | Docs, sheets, smart sheets, mail, calendar, meetings, to-dos, drive, contacts; messages to the person who scanned, or to chats the bot has talked in recently | [WeCom](workplace-cli-wecom.en.md) |
-| Feishu / Lark (飞书) | `lark-cli` ([larksuite/cli](https://github.com/larksuite/cli)) | Messages and chats, docs, sheets, Base, drive, wiki, calendar, meetings and minutes, tasks, mail, approvals, contacts | [Feishu](workplace-cli-feishu.en.md) |
-| DingTalk (钉钉) | `dws` ([DingTalk-Real-AI/dingtalk-workspace-cli](https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli)) | Direct, group and robot messages, AI tables, docs, drive, wiki, calendar, to-dos, mail, minutes, contacts, DING | [DingTalk](workplace-cli-dingtalk.en.md) |
+| WeCom (企业微信) | `wecom-cli` ([WecomTeam/wecom-cli](https://github.com/WecomTeam/wecom-cli)) | Docs, sheets, smart sheet, mail, calendar, meeting, to-do, drive, danh bạ; tin nhắn cho người đã quét, hoặc các chat bot từng trò chuyện gần đây | [WeCom](workplace-cli-wecom.md) |
+| Feishu / Lark (飞书) | `lark-cli` ([larksuite/cli](https://github.com/larksuite/cli)) | Tin nhắn và chat, docs, sheets, Base, drive, wiki, calendar, meeting và biên bản, task, mail, phê duyệt, danh bạ | [Feishu](workplace-cli-feishu.md) |
+| DingTalk (钉钉) | `dws` ([DingTalk-Real-AI/dingtalk-workspace-cli](https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli)) | Tin nhắn trực tiếp, nhóm và robot, AI table, docs, drive, wiki, calendar, to-do, mail, biên bản, danh bạ, DING | [DingTalk](workplace-cli-dingtalk.md) |
 
-Compared with [chat bots](chat-bots.md): a chat bot only pushes
-messages into a group; this connects the whole office suite, read and
-write. You can use both.
+So với [chat bot](chat-bots.md): chat bot chỉ đẩy
+tin nhắn vào nhóm; còn đây là kết nối cả bộ office, đọc và
+ghi. Bạn dùng được cả hai.
 
-## See it work
+## Xem nó hoạt động
 
-In the demo store, create a task: "Check the store's units and revenue
-per SKU for the last 7 days, put them in a table in a new WeCom
-document, and send me the link on WeCom." The AI reads the store's
-back office, creates the WeCom document and sends the link to your
-WeCom (a fake back office with demo data; waits are sped up):
+Trong gian hàng demo, tạo tác vụ: "Kiểm tra số lượng bán và doanh thu
+theo SKU của gian hàng 7 ngày qua, đưa vào bảng trong tài liệu WeCom
+mới, và gửi tôi link qua WeCom." AI đọc hậu đài của
+gian hàng, tạo tài liệu WeCom và gửi link tới
+WeCom của bạn (hậu đài giả với dữ liệu demo; đã tua nhanh lúc chờ):
 
-![Demo: the AI reads the store's sales, writes a WeCom document and sends it to you (sped up)](images/workplace_demo_en.gif)
+![Demo: AI đọc doanh số gian hàng, viết tài liệu WeCom và gửi cho bạn (đã tua nhanh)](images/workplace_demo_en.gif)
 
-Open the link the AI sends you in WeCom, and this is the document it made:
+Mở link AI gửi bạn trong WeCom, và đây là tài liệu nó tạo:
 
-![The document the AI made, opened in WeCom: overview, per-SKU table and key points (demo data, in Chinese)](images/workplace_demo_doc.png)
+![Tài liệu AI tạo, mở trong WeCom: tổng quan, bảng theo SKU và các điểm chính (dữ liệu demo, tiếng Trung)](images/workplace_demo_doc.png)
 
-## Connect
+## Kết nối
 
-Only Vibe Seller **admins** can connect, sign in again and disable.
+Chỉ **admin** Vibe Seller được kết nối, đăng nhập lại và tắt.
 
-1. Open **Settings → Integrations**, find **WeCom / Feishu / DingTalk** and click **Connect** on the platform's row:
+1. Mở **Cài đặt → Tích hợp**, tìm **WeCom / Feishu / DingTalk** và nhấp **Kết nối** trên hàng của nền tảng:
 
-    ![Before connecting: one row per platform, each with a Connect button](images/workplace_card_off_en.png)
+    ![Trước khi kết nối: một hàng mỗi nền tảng, mỗi hàng một nút Kết nối](images/workplace_card_off_en.png)
 
-2. Vibe Seller downloads the platform's latest official program
-   (4–25 MB), checks the file is complete and runs on this computer,
-   then shows the sign-in steps on that row. Each platform signs in
-   differently; follow its page:
-    - **WeCom**: scan with the WeCom app and create a smart bot. See
-      [WeCom](workplace-cli-wecom.en.md).
-    - **Feishu**: two steps — create a Feishu app (once), then
-      authorize with your Feishu account. See
-      [Feishu](workplace-cli-feishu.en.md).
-    - **DingTalk**: open the link, pick your organization and authorize.
-      The first time, an admin of your DingTalk organization has to
-      allow it in the DingTalk console. See
-      [DingTalk](workplace-cli-dingtalk.en.md).
-3. Once signed in, the row shows "Signed in. Finishing the setup…",
-   then "The AI can use it" a few seconds later. Done:
+2. Vibe Seller tải chương trình chính thức mới nhất của nền tảng
+   (4–25 MB), kiểm tra file đầy đủ và chạy được trên máy này,
+   rồi hiện các bước đăng nhập trên hàng đó. Mỗi nền tảng đăng nhập
+   khác nhau; làm theo trang của nó:
+    - **WeCom**: quét bằng app WeCom và tạo smart bot. Xem
+      [WeCom](workplace-cli-wecom.md).
+    - **Feishu**: hai bước — tạo app Feishu (một lần), rồi
+      ủy quyền bằng tài khoản Feishu của bạn. Xem
+      [Feishu](workplace-cli-feishu.md).
+    - **DingTalk**: mở link, chọn tổ chức của bạn và ủy quyền.
+      Lần đầu, admin của tổ chức DingTalk phải
+      cho phép trong console DingTalk. Xem
+      [DingTalk](workplace-cli-dingtalk.md).
+3. Khi đã đăng nhập, hàng hiện "Đã đăng nhập. Đang hoàn tất cài đặt…",
+   rồi "AI có thể dùng" vài giây sau. Xong:
 
-    ![Connected: the signed-in account and "The AI can use it", with Sign in again and Disable (accounts blurred)](images/workplace_card_on_en.png)
+    ![Đã kết nối: tài khoản đã đăng nhập và "AI có thể dùng", với Đăng nhập lại và Tắt (tài khoản đã làm mờ)](images/workplace_card_on_en.png)
 
-You can close the page during sign-in — Vibe Seller finishes the setup
-when the sign-in completes.
+Bạn có thể đóng trang trong lúc đăng nhập — Vibe Seller hoàn tất cài đặt
+khi việc đăng nhập xong.
 
-## Whose identity
+## Danh tính của ai
 
-- Each platform is connected **once** on this Vibe Seller, and every
-  teammate's tasks use that connection: Feishu and DingTalk use the
-  account that authorized; WeCom uses the bot created when scanning,
-  acting on the scanner's behalf.
-- Whoever scans or authorizes is the account this Vibe Seller uses.
-  **Use a dedicated work account**, not the owner's personal account.
-- The sign-in is stored only in Vibe Seller's own data directory; it
-  never reads or changes a copy you installed yourself on this
-  computer.
+- Mỗi nền tảng được kết nối **một lần** trên Vibe Seller này, và mọi
+  tác vụ của đồng đội dùng kết nối đó: Feishu và DingTalk dùng
+  tài khoản đã ủy quyền; WeCom dùng bot tạo khi quét,
+  hành động thay mặt người quét.
+- Ai quét hay ủy quyền thì tài khoản đó là cái Vibe Seller này dùng.
+  **Hãy dùng tài khoản công việc riêng**, không phải tài khoản cá nhân của chủ.
+- Đăng nhập chỉ được lưu trong thư mục dữ liệu riêng của Vibe Seller; nó
+  không bao giờ đọc hay thay đổi bản sao bạn tự cài trên máy này.
 
-## Who the AI can message
+## AI nhắn được cho ai {#who-the-ai-can-message}
 
-The platforms differ. This is what we saw when testing:
+Các nền tảng khác nhau. Đây là những gì chúng tôi thấy khi thử:
 
-| Platform | Messages are sent as | Who it can message directly |
+| Nền tảng | Tin nhắn gửi dưới danh | Nhắn trực tiếp được cho ai |
 |---|---|---|
-| WeCom | The bot created when scanning | The person who scanned, and people and groups that talked with the bot recently. To have the AI message a colleague, ask them to send the bot one message first; to post in a group, add the bot to it and @-mention it once |
-| Feishu | The authorized account, or the Feishu app (bot) | Messaging someone as you needs the app's "send messages as user" permission; without it, messages go as the app, into the app's chat with you |
-| DingTalk | The authorized account | People found in your DingTalk organization's contacts (by name); people outside it, not in the contacts, can't be messaged |
+| WeCom | Bot tạo khi quét | Người đã quét, và người cùng nhóm đã trò chuyện với bot gần đây. Để AI nhắn một đồng nghiệp, nhờ họ gửi bot một tin nhắn trước; để đăng vào nhóm, thêm bot vào và @-mention nó một lần |
+| Feishu | Tài khoản đã ủy quyền, hoặc app Feishu (bot) | Nhắn ai đó dưới danh bạn cần quyền "gửi tin nhắn như user" của app; không có nó, tin nhắn đi dưới danh app, vào chat của app với bạn |
+| DingTalk | Tài khoản đã ủy quyền | Người tìm thấy trong danh bạ tổ chức DingTalk của bạn (theo tên); người ngoài, không có trong danh bạ, không nhắn được |
 
-## Enable only what you need
+## Chỉ bật những gì bạn cần
 
-The three platforms are independent: connect one, two or all three. The
-AI sees **only enabled** platforms; for one that is not connected or
-was disabled, the AI neither knows how to use it nor can find its
-program.
+Ba nền tảng độc lập: kết nối một, hai hoặc cả ba. AI
+chỉ thấy nền tảng **đã bật**; với nền tảng chưa kết nối hoặc
+đã tắt, AI không biết cách dùng cũng không tìm thấy chương trình của nó.
 
-## Updates, signing in again, disabling
+## Cập nhật, đăng nhập lại, tắt
 
-- **Updates**: nothing to do. Vibe Seller checks for the official
-  latest version once a day, downloads it, and updates the official
-  skills the AI uses with it. Running tasks keep the old version; new
-  tasks use the new one. If a download fails, the current version stays
-  and it tries again the next day. A platform that was never connected
-  is never downloaded.
-- **Sign in again**: switch accounts, or re-authorize after the
-  sign-in expired. Only an enabled platform shows it.
-- **Disable**: the AI stops using the platform immediately. The program
-  and the sign-in are kept, so **Connect** later works without signing
-  in again. Disabling deletes nothing on the platform.
+- **Cập nhật**: không cần làm gì. Vibe Seller kiểm tra
+  phiên bản chính thức mới nhất mỗi ngày một lần, tải về, và cập nhật skill chính thức
+  AI dùng theo nó. Tác vụ đang chạy giữ phiên bản cũ; tác vụ
+  mới dùng phiên bản mới. Nếu tải thất bại, phiên bản hiện tại giữ nguyên
+  và nó thử lại ngày hôm sau. Nền tảng chưa từng kết nối
+  không bao giờ được tải.
+- **Đăng nhập lại**: đổi tài khoản, hoặc ủy quyền lại sau khi
+  đăng nhập hết hạn. Chỉ nền tảng đang bật mới hiện nó.
+- **Tắt**: AI ngừng dùng nền tảng ngay lập tức. Chương trình
+  và đăng nhập được giữ lại, nên **Kết nối** sau đó hoạt động mà không cần đăng
+  nhập lại. Tắt không xóa gì trên nền tảng.
 
-## Rules the AI follows
+## Quy tắc AI tuân theo
 
-Vibe Seller adds a few rules to each platform's official skills; they
-win over the official text:
+Vibe Seller thêm vài quy tắc vào skill chính thức của mỗi nền tảng; chúng
+thắng văn bản chính thức:
 
-- The AI never signs in, signs out or updates these programs itself,
-  and never installs other skills;
-- If the sign-in is missing or expired, the AI stops and tells you to
-  ask an admin to click **Sign in again** in Settings;
-- If a permission is missing (signing in again does not help), the AI
-  stops and tells you which permission, to be granted by that
-  platform's admin;
-- The AI sends messages or mail, invites people, or changes or deletes
-  documents only when the task asks for it.
+- AI không bao giờ tự đăng nhập, đăng xuất hay cập nhật các chương trình này,
+  và không bao giờ cài skill khác;
+- Nếu đăng nhập thiếu hoặc hết hạn, AI dừng và bảo bạn
+  nhờ admin nhấp **Đăng nhập lại** trong Cài đặt;
+- Nếu thiếu quyền (đăng nhập lại không giúp), AI
+  dừng và nêu quyền nào, để admin của
+  nền tảng đó cấp;
+- AI chỉ gửi tin nhắn hay mail, mời người, hoặc thay đổi hay xóa
+  tài liệu khi tác vụ yêu cầu.
 
 ## FAQ
 
-<details markdown="1"><summary><b>How is a chat bot different from connecting WeCom / Feishu / DingTalk?</b></summary>
+<details markdown="1"><summary><b>Chat bot khác kết nối WeCom / Feishu / DingTalk thế nào?</b></summary>
 
-|  | Chat bot | Connecting WeCom / Feishu / DingTalk |
+|  | Chat bot | Kết nối WeCom / Feishu / DingTalk |
 |---|---|---|
-| How you set it up | Paste the group bot's webhook URL — no sign-in, no authorization | An admin scans a QR code or opens a link and authorizes once |
-| What the AI can do | Only post messages to the one group the bot is in (WeCom bots can also send files) | Work fully within the authorized account's permissions: read and write docs, sheets, calendars, to-dos and mail, and send messages |
-| Can it read anything? | No, it only posts | Yes — what the authorized account can see |
-| Good for | Pushing task results, daily reports and reminders into a fixed group | Having the AI actually work on the platform: write docs, tidy sheets, schedule events, message people |
+| Cách cài đặt | Dán webhook URL của bot nhóm — không đăng nhập, không ủy quyền | Admin quét QR code hoặc mở link và ủy quyền một lần |
+| AI làm được gì | Chỉ đăng tin nhắn vào đúng nhóm bot ở trong (bot WeCom cũng gửi được file) | Làm việc đầy đủ trong quyền của tài khoản đã ủy quyền: đọc ghi docs, sheets, calendar, to-do và mail, và gửi tin nhắn |
+| Đọc được gì không? | Không, chỉ đăng | Có — những gì tài khoản đã ủy quyền thấy được |
+| Phù hợp cho | Đẩy kết quả tác vụ, báo cáo ngày và nhắc nhở vào nhóm cố định | Để AI thực sự làm việc trên nền tảng: viết docs, dọn sheets, đặt lịch, nhắn người |
 
-Who it can message directly: see [Who the AI can message](#who-the-ai-can-message). You can use both: for example, the AI writes a document in WeCom, then the chat bot posts its link to your operations group.
+Nhắn trực tiếp được cho ai: xem [AI nhắn được cho ai](#who-the-ai-can-message). Bạn dùng được cả hai: ví dụ AI viết tài liệu trong WeCom, rồi chat bot đăng link của nó vào nhóm vận hành.
 </details>
 
-<details markdown="1" id="download-failed"><summary><b>The download failed?</b></summary>
+<details markdown="1" id="download-failed"><summary><b>Tải về thất bại?</b></summary>
 
-The Settings page says what to do next; open **Details** to see why
-each address failed. Vibe Seller tries the official address first,
-then mirrors in China, and picks whichever proxy or direct connection
-works. The addresses each platform uses:
+Trang Cài đặt nói cần làm gì tiếp; mở **Chi tiết** để xem tại sao
+từng địa chỉ thất bại. Vibe Seller thử địa chỉ chính thức trước,
+rồi mirror ở Trung Quốc, và chọn proxy hay kết nối trực tiếp nào
+hoạt động. Các địa chỉ mỗi nền tảng dùng:
 
-| Platform | Version and program | Official skills |
+| Nền tảng | Phiên bản và chương trình | Skill chính thức |
 |---|---|---|
-| WeCom | `registry.npmjs.org`, mirror `registry.npmmirror.com` | GitHub only (`codeload.github.com`), no mirror |
-| Feishu | Version: `registry.npmjs.org`, mirror `registry.npmmirror.com`; program: `github.com`, mirror `registry.npmmirror.com` | GitHub (`codeload.github.com`), then Feishu's own `open.feishu.cn` |
-| DingTalk | Version: `registry.npmjs.org`, then `api.github.com`, `gitee.com`; program: `github.com`, mirror `gitee.com` | `github.com`, mirror `gitee.com` |
+| WeCom | `registry.npmjs.org`, mirror `registry.npmmirror.com` | Chỉ GitHub (`codeload.github.com`), không mirror |
+| Feishu | Phiên bản: `registry.npmjs.org`, mirror `registry.npmmirror.com`; chương trình: `github.com`, mirror `registry.npmmirror.com` | GitHub (`codeload.github.com`), rồi `open.feishu.cn` của chính Feishu |
+| DingTalk | Phiên bản: `registry.npmjs.org`, rồi `api.github.com`, `gitee.com`; chương trình: `github.com`, mirror `gitee.com` | `github.com`, mirror `gitee.com` |
 
-Make sure this computer can reach at least one address in each cell,
-then try again.
+Đảm bảo máy này chạm được ít nhất một địa chỉ trong mỗi ô,
+rồi thử lại.
 </details>
 
-<details markdown="1"><summary><b>I already installed and signed in to the official program on my computer. Do I sign in again?</b></summary>
+<details markdown="1"><summary><b>Tôi đã cài và đăng nhập chương trình chính thức trên máy. Có cần đăng nhập lại không?</b></summary>
 
-Yes. Vibe Seller uses its own download with its own sign-in, separate
-from yours. That way, switching organizations on your personal account
-does not change what the team's tasks use.
+Có. Vibe Seller dùng bản tải riêng với đăng nhập riêng, tách biệt
+với của bạn. Như vậy, việc chuyển tổ chức trên tài khoản cá nhân
+không đổi thứ tác vụ của team đang dùng.
 </details>

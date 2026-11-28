@@ -1,116 +1,115 @@
 ---
-description: Let the AI use Feishu / Lark — click Connect in Vibe Seller, create a Feishu app (once), then authorize with your Feishu account. The AI can then read and write Feishu docs, sheets and Base, schedule events and send messages. Covers user vs app identity and the FAQ.
+description: Cho AI dùng Feishu / Lark — nhấp Kết nối trong Vibe Seller, tạo app Feishu (một lần), rồi ủy quyền bằng tài khoản Feishu. AI khi đó đọc ghi được docs, sheets và Base Feishu, đặt lịch và gửi tin nhắn. Bao gồm danh tính user vs app và FAQ.
 ---
 
 # Feishu / Lark (飞书)
 
-Once connected, the AI can use Feishu: messages and chats, docs, sheets,
-Base, drive, wiki, calendar, meetings and minutes, tasks, mail,
-approvals, contacts. The overview is at
-[WeCom / Feishu / DingTalk](workplace-cli.en.md).
+Khi đã kết nối, AI có thể dùng Feishu: tin nhắn và chat, docs, sheets,
+Base, drive, wiki, calendar, meeting và biên bản, task, mail,
+phê duyệt, danh bạ. Tổng quan ở
+[WeCom / Feishu / DingTalk](workplace-cli.md).
 
-## Steps
+## Các bước
 
-Two steps; the first is needed only once.
+Hai bước; bước đầu chỉ cần một lần.
 
-1. Open Vibe Seller **Settings → Integrations** and, under **WeCom / Feishu / DingTalk**, click **Connect** on the Feishu row.
-   The first time it downloads Feishu's official program (about 14 MB).
-2. **Step 1 of 2: create a Feishu app.** A link appears; open it, sign
-   in to Feishu and follow the prompts to create the app. The AI
-   connects to Feishu through it:
+1. Mở **Cài đặt → Tích hợp** của Vibe Seller và, dưới **WeCom / Feishu / DingTalk**, nhấp **Kết nối** trên hàng Feishu.
+   Lần đầu nó tải chương trình chính thức của Feishu (khoảng 14 MB).
+2. **Bước 1/2: tạo app Feishu.** Một link xuất hiện; mở nó, đăng
+   nhập Feishu và làm theo hướng dẫn để tạo app. AI
+   kết nối Feishu thông qua nó:
 
-    ![Feishu step 1 of 2: open the link and create a Feishu app (the code in the link blurred)](images/workplace_feishu_step1_en.png)
+    ![Feishu bước 1/2: mở link và tạo app Feishu (code trong link đã làm mờ)](images/workplace_feishu_step1_en.png)
 
-3. **Step 2 of 2: authorize with your Feishu account.** Once the app
-   exists, the page shows a second link and a code. Open the link,
-   check the code matches, and approve:
+3. **Bước 2/2: ủy quyền bằng tài khoản Feishu.** Khi app
+   đã tồn tại, trang hiện link thứ hai và một code. Mở link,
+   kiểm tra code khớp, và duyệt:
 
-    ![Authorize with your Feishu account: open the link and check the code matches (shown here from Sign in again; the first time it is labelled step 2 of 2; code blurred)](images/workplace_feishu_auth_en.png)
+    ![Ủy quyền bằng tài khoản Feishu: mở link và kiểm tra code khớp (ảnh chụp từ Đăng nhập lại; lần đầu nó ghi bước 2/2; code đã làm mờ)](images/workplace_feishu_auth_en.png)
 
-4. Back in Settings, the Feishu row shows "Signed in. Finishing the
-   setup…", then "The AI can use it" a few seconds later. Done.
+4. Quay lại Cài đặt, hàng Feishu hiện "Đã đăng nhập. Đang hoàn tất
+   cài đặt…", rồi "AI có thể dùng" vài giây sau. Xong.
 
-## Two identities
+## Hai danh tính
 
-- **User identity**: acts as the Feishu account that authorized. Your
-  own calendar, mail and documents need it.
-- **App identity**: acts as the Feishu app (bot) created in step 1.
+- **Danh tính user**: hành động như tài khoản Feishu đã ủy quyền.
+  Calendar, mail và tài liệu của chính bạn cần nó.
+- **Danh tính app**: hành động như app Feishu (bot) tạo ở bước 1.
 
-The AI picks the identity as the official skills describe; you don't
-choose.
+AI chọn danh tính theo mô tả của skill chính thức; bạn không
+chọn.
 
-**Messages**: whether the AI can message people as you depends on the
-Feishu app's "send messages as user" permission
+**Tin nhắn**: việc AI nhắn được cho người khác dưới danh bạn phụ thuộc
+quyền "gửi tin nhắn như user" của app Feishu
 (`im:message.send_as_user`):
 
-- **Granted**: the AI sends messages as you; people see you as the
-  sender.
-- **Not granted**: the AI cannot send as you. It sends as the Feishu
-  app (bot) instead, into the app's chat with you.
+- **Được cấp**: AI gửi tin nhắn dưới danh bạn; người ta thấy bạn là
+  người gửi.
+- **Không được cấp**: AI không gửi được dưới danh bạn. Nó gửi dưới danh app
+  Feishu (bot) thay thế, vào chat của app với bạn.
 
-To let the AI message people as you, the Feishu app's admin turns it on:
+Để AI nhắn người dưới danh bạn, admin của app Feishu bật nó:
 
-1. Open the [Feishu developer console](https://open.feishu.cn/app) and
-   open the app created in step 1.
-2. Under 开发配置 → 权限管理 (Development → Permissions), click 开通权限
-   (Add permissions), switch to the user-identity permissions, search for
-   `im:message.send_as_user`, tick it and click 确认开通权限 (Confirm).
-3. This permission needs review: under 应用发布 → 版本管理与发布 (App
-   release → Version management), click 创建版本 (Create version), save,
-   then 申请线上发布 (Submit for release), and wait for your Feishu
-   organization's admin to approve.
-4. Once approved, click **Sign in again** on the Feishu row in Vibe
-   Seller's Settings.
+1. Mở [console developer Feishu](https://open.feishu.cn/app) và
+   mở app đã tạo ở bước 1.
+2. Dưới 开发配置 → 权限管理 (Development → Permissions), nhấp 开通权限
+   (Add permissions), chuyển sang quyền danh-tính-user, tìm
+   `im:message.send_as_user`, tick và nhấp 确认开通权限 (Confirm).
+3. Quyền này cần review: dưới 应用发布 → 版本管理与发布 (App
+   release → Version management), nhấp 创建版本 (Create version), lưu,
+   rồi 申请线上发布 (Submit for release), và chờ admin tổ chức Feishu
+   của bạn duyệt.
+4. Khi được duyệt, nhấp **Đăng nhập lại** trên hàng Feishu trong Cài
+   đặt của Vibe Seller.
 
-Feishu's official guide: [Apply for API permissions](https://open.feishu.cn/document/server-docs/application-scope/introduction)
-(in Chinese).
+Hướng dẫn chính thức của Feishu: [Apply for API permissions](https://open.feishu.cn/document/server-docs/application-scope/introduction)
+(tiếng Trung).
 
 ## FAQ
 
 <details markdown="1" id="admin-restricted-permissions"><summary><b>"Your Feishu admin has restricted these permissions"?</b></summary>
 
-The sign-in worked and Feishu is enabled; nothing else is affected.
+Đăng nhập đã thành công và Feishu đang bật; không gì khác bị ảnh hưởng.
 
-Many organizations see this message the first time they connect, and the
-permission listed is usually `vc:meeting.realtime:read`. It is used for
-one thing only: **taking a screenshot of a Feishu video meeting in
-progress**. Feishu has removed that feature from its official skills, so
-the AI doesn't use it and you can ignore the message.
+Nhiều tổ chức thấy thông báo này lần đầu kết nối, và
+quyền được liệt kê thường là `vc:meeting.realtime:read`. Nó chỉ dùng cho
+một việc: **chụp màn hình cuộc họp video Feishu đang diễn ra**. Feishu đã
+gỡ tính năng đó khỏi skill chính thức, nên AI không dùng nó và bạn có thể bỏ qua thông báo.
 
-If you do need it, the Feishu app's admin turns it on:
+Nếu bạn thực sự cần, admin của app Feishu bật nó:
 
-1. Open the [Feishu developer console](https://open.feishu.cn/app) and
-   open the app created in step 1.
-2. Under 开发配置 → 权限管理 (Development → Permissions), click 开通权限
-   (Add permissions), search for the permission the message lists (for
-   example `vc:meeting.realtime:read`), tick it and click 确认开通权限
-   (Confirm). If it is already in the list, go to the next step.
-3. Under 应用发布 → 版本管理与发布 (App release → Version management),
-   click 创建版本 (Create version), save, then 申请线上发布 (Submit for
-   release), and wait for your Feishu organization's admin to approve.
-4. Once approved, click **Sign in again** on the Feishu row in Vibe
-   Seller's Settings.
+1. Mở [console developer Feishu](https://open.feishu.cn/app) và
+   mở app đã tạo ở bước 1.
+2. Dưới 开发配置 → 权限管理 (Development → Permissions), nhấp 开通权限
+   (Add permissions), tìm quyền thông báo liệt kê (ví
+   dụ `vc:meeting.realtime:read`), tick và nhấp 确认开通权限
+   (Confirm). Nếu nó đã có trong danh sách, sang bước tiếp.
+3. Dưới 应用发布 → 版本管理与发布 (App release → Version management),
+   nhấp 创建版本 (Create version), lưu, rồi 申请线上发布 (Submit for
+   release), và chờ admin tổ chức Feishu của bạn duyệt.
+4. Khi được duyệt, nhấp **Đăng nhập lại** trên hàng Feishu trong Cài
+   đặt của Vibe Seller.
 
-If the message lists a different permission, the steps are the same.
+Nếu thông báo liệt kê quyền khác, các bước giống nhau.
 </details>
 
 <details markdown="1" id="no-refresh-token"><summary><b>"This sign-in can't renew itself"?</b></summary>
 
-The sign-in worked, but Feishu did not issue the credential used to
-renew it: what the AI does as your Feishu account stops working at the
-time shown (about 2 hours after signing in), and you have to sign in
-again; what it does as the Feishu app is not affected. The reason is
-that the Feishu app has not turned on "Refresh user_access_token" under
-its security settings in the developer console, or has not published a
-version since.
+Đăng nhập đã thành công, nhưng Feishu không cấp credential dùng để
+gia hạn: việc AI làm dưới danh tài khoản Feishu của bạn ngừng hoạt động vào
+thời điểm hiển thị (khoảng 2 giờ sau khi đăng nhập), và bạn phải đăng nhập
+lại; việc nó làm dưới danh app Feishu không bị ảnh hưởng. Nguyên nhân là
+app Feishu chưa bật "Refresh user_access_token" trong
+security settings của console developer, hoặc chưa publish
+phiên bản nào kể từ đó.
 
-To fix it, ask the admin of the Feishu app to open the link in the
-notice, turn on "Refresh user_access_token", create and publish a new
-version, then click **Sign in again**.
+Để sửa, nhờ admin của app Feishu mở link trong
+thông báo, bật "Refresh user_access_token", tạo và publish
+phiên bản mới, rồi nhấp **Đăng nhập lại**.
 </details>
 
-<details markdown="1"><summary><b>The link asks me to sign in to Feishu?</b></summary>
+<details markdown="1"><summary><b>Link yêu cầu tôi đăng nhập Feishu?</b></summary>
 
-That's expected. Both steps happen on Feishu's web pages: sign in by
-scanning or with your password first, then follow the prompts.
+Điều đó là bình thường. Cả hai bước xảy ra trên trang web của Feishu: đăng nhập bằng
+quét hoặc mật khẩu trước, rồi làm theo hướng dẫn.
 </details>

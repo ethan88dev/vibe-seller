@@ -1,97 +1,97 @@
 ---
-description: Let the AI use DingTalk — click Connect in Vibe Seller, open the link, pick your organization and authorize. The first time, an admin of your DingTalk organization turns on "Other channels" under CLI settings in the DingTalk developer console. Includes screenshots of the admin step and the FAQ.
+description: Cho AI dùng DingTalk — nhấp Kết nối trong Vibe Seller, mở link, chọn tổ chức và ủy quyền. Lần đầu, admin của tổ chức DingTalk bật "其他渠道" trong phần CLI settings của console developer DingTalk. Kèm ảnh chụp bước admin và FAQ.
 ---
 
 # DingTalk (钉钉)
 
-Once connected, the AI uses DingTalk as the account that authorized:
-direct and group chats, AI tables, docs, drive, wiki, calendar, to-dos,
-mail, minutes, contacts, DING. The overview is at
-[WeCom / Feishu / DingTalk](workplace-cli.en.md).
+Khi đã kết nối, AI dùng DingTalk dưới danh tài khoản đã ủy quyền:
+chat trực tiếp và nhóm, AI table, docs, drive, wiki, calendar, to-do,
+mail, biên bản, danh bạ, DING. Tổng quan ở
+[WeCom / Feishu / DingTalk](workplace-cli.md).
 
-DingTalk needs **an admin of your organization to allow it first**,
-otherwise authorizing fails. Before connecting the first time, go
-through [Admin: allow it in the DingTalk console](#admin).
+DingTalk cần **admin của tổ chức bạn cho phép trước**,
+nếu không việc ủy quyền thất bại. Trước khi kết nối lần đầu, hãy
+xem [Admin: cho phép trong console DingTalk](#admin).
 
-## Steps
+## Các bước
 
-1. Open Vibe Seller **Settings → Integrations** and, under **WeCom / Feishu / DingTalk**, click **Connect** on the DingTalk
-   row. The first time it downloads DingTalk's official program (about
+1. Mở **Cài đặt → Tích hợp** của Vibe Seller và, dưới **WeCom / Feishu / DingTalk**, nhấp **Kết nối** trên hàng DingTalk.
+   Lần đầu nó tải chương trình chính thức của DingTalk (khoảng
    20 MB).
-2. A link and a code appear:
+2. Một link và một code xuất hiện:
 
-    ![The DingTalk row shows an authorization link and a code (code blurred)](images/workplace_dingtalk_link_en.png)
+    ![Hàng DingTalk hiện link ủy quyền và code (code đã làm mờ)](images/workplace_dingtalk_link_en.png)
 
-3. Open the link, click 「登录钉钉账号」 (sign in to DingTalk), sign in by
-   scanning with DingTalk, pick your organization and confirm. The code
-   on the page matches the one Vibe Seller shows:
+3. Mở link, nhấp 「登录钉钉账号」 (đăng nhập DingTalk), đăng nhập bằng
+   cách quét với DingTalk, chọn tổ chức và xác nhận. Code
+   trên trang khớp với code Vibe Seller hiển thị:
 
-    ![DingTalk's device authorization page: the app and the code, with the sign-in button below (code blurred)](images/workplace_dingtalk_auth.png)
+    ![Trang ủy quyền thiết bị của DingTalk: app và code, với nút đăng nhập bên dưới (code đã làm mờ)](images/workplace_dingtalk_auth.png)
 
-4. Back in Settings, the DingTalk row shows "Signed in. Finishing the
-   setup…", then "The AI can use it" a few seconds later. Done.
+4. Quay lại Cài đặt, hàng DingTalk hiện "Đã đăng nhập. Đang hoàn tất
+   cài đặt…", rồi "AI có thể dùng" vài giây sau. Xong.
 
-## Admin: allow it in the DingTalk console {#admin}
+## Admin: cho phép trong console DingTalk {#admin}
 
-Per DingTalk's
-[permission guide](https://open.dingtalk.com/document/development/dws-permission-management-guide)
-(in Chinese), its command-line program is controlled at three levels:
-the organization switch, the agent channel, and each permission. All
-three must allow it. Vibe Seller counts as 「**其他渠道**」 (Other
-channels), which DingTalk keeps off by default.
+Theo
+[hướng dẫn quyền](https://open.dingtalk.com/document/development/dws-permission-management-guide)
+của DingTalk (tiếng Trung), chương trình dòng lệnh của nó được kiểm soát ở ba tầng:
+công tắc tổ chức, kênh agent, và từng quyền. Cả ba
+đều phải cho phép. Vibe Seller được tính là 「**其他渠道**」 (Other
+channels), thứ DingTalk mặc định tắt.
 
-Ask an admin of your DingTalk organization to:
+Nhờ admin của tổ chức DingTalk:
 
-1. Open the [「CLI设置」 (CLI settings) page of the DingTalk developer console](https://open-dev.dingtalk.com/fe/old#/developerSettings)
-   and sign in by scanning with DingTalk (in the console: 「更多」 (More)
-   → 「基本信息」 (Basic info) → 「CLI设置」 on the left);
-2. Check that the switch at the top right of 「DWS CLI管理」 (DWS CLI
-   management) says 「已开启」 (On) — it is on by default;
-3. Under 「Agent管理」 (Agent management), turn on the 「**其他渠道**」
-   (Other channels) row;
-4. If that row's 「生效范围」 (Scope) is not 「全员可用」 (Everyone),
-   click 「设置」 (Settings) and add the DingTalk account used to sign in;
-5. 「CLI管控配置」 (CLI permissions) below lists each capability (such as
-   「以个人身份发消息」, sending messages as yourself) and who may use it;
-   tighten it per business area if you like.
+1. Mở [trang 「CLI设置」 (CLI settings) của console developer DingTalk](https://open-dev.dingtalk.com/fe/old#/developerSettings)
+   và đăng nhập bằng quét DingTalk (trong console: 「更多」 (More)
+   → 「基本信息」 (Basic info) → 「CLI设置」 bên trái);
+2. Kiểm tra công tắc ở trên bên phải của 「DWS CLI管理」 (DWS CLI
+   management) hiện 「已开启」 (On) — mặc định bật;
+3. Dưới 「Agent管理」 (Agent management), bật hàng 「**其他渠道**」
+   (Other channels);
+4. Nếu 「生效范围」 (Scope) của hàng đó không phải 「全员可用」 (Everyone),
+   nhấp 「设置」 (Settings) và thêm tài khoản DingTalk dùng để đăng nhập;
+5. 「CLI管控配置」 (CLI permissions) bên dưới liệt kê từng khả năng (như
+   「以个人身份发消息」, gửi tin nhắn dưới danh bạn) và ai được dùng;
+   siết chặt theo mảng nghiệp vụ nếu muốn.
 
-![DingTalk console 「CLI设置」: the organization switch at the top right; turn on 「其他渠道」 under 「Agent管理」](images/workplace_dingtalk_admin.png)
+![Console DingTalk 「CLI设置」: công tắc tổ chức ở trên bên phải; bật 「其他渠道」 dưới 「Agent管理」](images/workplace_dingtalk_admin.png)
 
-DingTalk takes a few minutes to apply it. Then click **Connect** on the
-DingTalk row in Vibe Seller again and authorize once more.
+DingTalk mất vài phút để áp dụng. Rồi nhấp **Kết nối** trên
+hàng DingTalk trong Vibe Seller lần nữa và ủy quyền lại.
 
 ## FAQ
 
 <details markdown="1"><summary><b>"You do not have CLI data access" (「您暂无 CLI 数据访问权限」)?</b></summary>
 
-Your organization hasn't allowed it yet; clicking **Connect** again
-won't fix it. The Settings page lists the organization's primary admins
-and the steps; ask an admin to turn on 「其他渠道」 as
-[above](#admin), wait a few minutes, then click **Connect**.
+Tổ chức của bạn chưa cho phép; nhấp **Kết nối** lần nữa
+không sửa được. Trang Cài đặt liệt kê các admin chính của tổ chức
+và các bước; nhờ admin bật 「其他渠道」 như
+[trên](#admin), chờ vài phút, rồi nhấp **Kết nối**.
 </details>
 
-<details markdown="1"><summary><b>Does 「立即申请」 (Apply now) on DingTalk's authorization page work?</b></summary>
+<details markdown="1"><summary><b>Nút 「立即申请」 (Apply now) trên trang ủy quyền DingTalk có dùng được không?</b></summary>
 
-Not by default. An admin first has to turn on member applications
-(「组织成员权限申请」) in the channel's 「设置」 before members can apply
-and admins can approve. Until then, applying says the organization
-doesn't accept applications. Asking an admin to follow the
-[steps above](#admin) is quicker.
+Mặc định không. Admin trước tiên phải bật đơn xin của thành viên
+(「组织成员权限申请」) trong 「设置」 của kênh thì thành viên mới xin được
+và admin mới duyệt được. Trước lúc đó, xin sẽ báo tổ chức
+không nhận đơn. Nhờ admin làm theo
+[các bước trên](#admin) thì nhanh hơn.
 </details>
 
-<details markdown="1"><summary><b>Who can the AI message on DingTalk?</b></summary>
+<details markdown="1"><summary><b>AI nhắn được cho ai trên DingTalk?</b></summary>
 
-It sends as the account that authorized and finds people by name in
-your organization's contacts. People not in the contacts (for example,
-outside your organization) can't be messaged.
+Nó gửi dưới danh tài khoản đã ủy quyền và tìm người theo tên trong
+danh bạ tổ chức của bạn. Người không có trong danh bạ (ví dụ
+ngoài tổ chức) không nhắn được.
 </details>
 
-<details markdown="1"><summary><b>The AI says it sent the message, but I don't see it in DingTalk?</b></summary>
+<details markdown="1"><summary><b>AI nói đã gửi tin nhắn, nhưng tôi không thấy trong DingTalk?</b></summary>
 
-If the recipient is the account DingTalk was authorized with, the
-message is from you to yourself: it lands in your chat with yourself,
-with no notification and without moving to the top of your chat list.
-Search your own name in DingTalk and open the chat with yourself. For
-the AI to message you like a colleague would, authorize DingTalk with a
-dedicated work account.
+Nếu người nhận là tài khoản DingTalk đã ủy quyền,
+tin nhắn là từ bạn gửi chính mình: nó rơi vào chat với chính mình,
+không thông báo và không nổi lên đầu danh sách chat.
+Tìm tên bạn trong DingTalk và mở chat với chính mình. Để
+AI nhắn bạn như đồng nghiệp, hãy ủy quyền DingTalk bằng
+tài khoản công việc riêng.
 </details>
