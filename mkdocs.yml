@@ -155,6 +155,58 @@ plugins:
         - locale: en
           name: English
           build: true
+        - locale: vi
+          name: Tiếng Việt
+          build: true
+          nav_translations:
+            Docs: Tài liệu
+            Home: Trang chủ
+            Getting Started: Bắt đầu
+            Installation: Cài đặt
+            Quickstart: Bắt đầu nhanh
+            Keep It Running 24/7: Chạy 24/7
+            Configure AI Models: Cấu hình model AI
+            Core Concepts: Khái niệm cốt lõi
+            Browsers: Trình duyệt
+            Browsers Overview: Tổng quan trình duyệt
+            Store Browser & Auxiliary Browser: Trình duyệt gian hàng & trình duyệt phụ
+            Examples: Ví dụ sử dụng
+            All Examples: Tất cả ví dụ
+            Daily Email Digest to WeCom: Gửi email quan trọng vào WeCom mỗi ngày
+            Analyse Ad ACOS and Apply Fixes: Phân tích ACOS quảng cáo và tối ưu
+            Weekly Listing Check: Kiểm tra listing hàng tuần
+            Monthly Sales Report: Xuất báo cáo doanh số hàng tháng
+            Ziniao Finances with Codex: Xuất dữ liệu tài chính gian hàng Ziniao bằng Codex
+            User Guide: Hướng dẫn sử dụng
+            Stores & Browsers: Gian hàng & trình duyệt
+            Tasks: Tác vụ
+            Schedules: Tác vụ lên lịch
+            Knowledge & Skills: Tri thức & Skill
+            FAQ: Câu hỏi thường gặp
+            "Ziniao: Setup & Common Errors": "Ziniao: Thiết lập & lỗi thường gặp"
+            "Yuehulian: Setup Guide": "Yuehulian: Hướng dẫn thiết lập"
+            Cost & Model Choice: Chi phí & chọn model
+            Login & Accounts: Đăng nhập & tài khoản
+            Deployment & Data: Triển khai & dữ liệu
+            All Questions: Tất cả câu hỏi
+            Community & Feedback: Cộng đồng & phản hồi
+            Integrations: Tích hợp
+            Overview: Tổng quan tích hợp
+            MCP Setup: Thiết lập MCP
+            Custom MCP Servers: Thêm MCP tùy chỉnh
+            Amazon Ads API: Kết nối Ads API
+            Email: Email
+            Chat Bots: Bot nhóm chat
+            WeCom / Feishu / DingTalk: WeCom / Feishu / DingTalk
+            MCP Overview: Tổng quan MCP
+            Chat Bot Overview: Tổng quan bot nhóm chat
+            WeCom / Feishu / DingTalk Overview: Tổng quan WeCom / Feishu / DingTalk
+            WeCom: WeCom
+            DingTalk: DingTalk
+            "Feishu / Lark": Feishu
+            Slack: Slack
+            TickTick / Dida365: TickTick / Dida365
+            Developer (English): Tài liệu nhà phát triển (tiếng Anh)
 
 markdown_extensions:
   - abbr

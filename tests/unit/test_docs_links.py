@@ -76,10 +76,12 @@ def _source(url: str) -> tuple[Path, str]:
     path, _, anchor = url[len(SITE) :].partition('#')
     path = path.strip('/')
     lang = 'zh'
-    if path == 'en' or path.startswith('en/'):
-        lang, path = 'en', path[3:]
+    for locale in ('en', 'vi'):
+        if path == locale or path.startswith(f'{locale}/'):
+            lang, path = locale, path[len(locale) + 1 :]
+            break
     page = path or 'index'
-    suffix = '.en.md' if lang == 'en' else '.md'
+    suffix = '.md' if lang == 'zh' else f'.{lang}.md'
     return DOCS / f'{page}{suffix}', unquote(anchor)
 
 

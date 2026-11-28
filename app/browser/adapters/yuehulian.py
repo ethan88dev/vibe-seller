@@ -89,6 +89,10 @@ YUEHULIAN_VENDOR = BrowserVendorSpec(
                 'https://docs.vibe-sellers.com/en/yuehulian/'
                 '#common-statuses--errors'
             ),
+            vi=(
+                'https://docs.vibe-sellers.com/vi/yuehulian/'
+                '#trạng-thái--lỗi-thường-gặp'
+            ),
         ),
         'one_account': VendorDocsLink(
             topic='yuehulianOneAccount',
@@ -99,6 +103,10 @@ YUEHULIAN_VENDOR = BrowserVendorSpec(
             en=(
                 'https://docs.vibe-sellers.com/en/yuehulian/'
                 '#one-account-per-machine'
+            ),
+            vi=(
+                'https://docs.vibe-sellers.com/vi/yuehulian/'
+                '#một-tài-khoản-mỗi-máy'
             ),
         ),
     },

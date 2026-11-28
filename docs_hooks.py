@@ -71,8 +71,11 @@ log = get_plugin_logger(__name__)
 # Prefix added to English-only pages on the Chinese build.
 ZH_ONLY_NOTE = '!!! note "本页暂时只有英文版"'
 
+# Prefix added to English-only pages on the Vietnamese build.
+VI_ONLY_NOTE = '!!! note "Trang này hiện chỉ có bản tiếng Anh"'
+
 # Sources that render as the site homepage, one per locale.
-HOME_SRCS = frozenset({'index.md', 'index.en.md'})
+HOME_SRCS = frozenset({'index.md', 'index.en.md', 'index.vi.md'})
 
 # The "watch the full video" line under the demo GIF — the landing's
 # quick-start cards go right after it (same line scripts/gen_readme.py
@@ -107,6 +110,7 @@ _LANDING_CARDS = (
         {
             'zh': 'Windows 安装包 / macOS / Linux 一行命令',
             'en': 'Windows installer, or one line on macOS / Linux',
+            'vi': 'Gói cài Windows, hoặc một dòng lệnh trên macOS / Linux',
         },
     ),
     (
@@ -115,6 +119,7 @@ _LANDING_CARDS = (
         {
             'zh': '配置模型、绑定店铺、完成第一个任务',
             'en': 'Set up a model, connect a store, run your first task',
+            'vi': 'Cài model, kết nối gian hàng, chạy tác vụ đầu tiên',
         },
     ),
     (
@@ -123,6 +128,7 @@ _LANDING_CARDS = (
         {
             'zh': 'DeepSeek、Claude、Kimi 等去哪拿 Key、选哪个预设',
             'en': 'Where to get a key for DeepSeek, Claude, Kimi…',
+            'vi': 'Lấy key DeepSeek, Claude, Kimi… ở đâu',
         },
     ),
     (
@@ -131,6 +137,7 @@ _LANDING_CARDS = (
         {
             'zh': '店铺、任务、定时、集成之间的关系',
             'en': 'How stores, tasks, schedules and integrations fit',
+            'vi': 'Gian hàng, tác vụ, lịch trình và tích hợp liên hệ nhau thế nào',
         },
     ),
     (
@@ -139,6 +146,7 @@ _LANDING_CARDS = (
         {
             'zh': '邮件、群机器人、MCP、广告 API……',
             'en': 'Email, chat bots, MCP, Ads API…',
+            'vi': 'Email, chat bot, MCP, Ads API…',
         },
     ),
     (
@@ -147,6 +155,7 @@ _LANDING_CARDS = (
         {
             'zh': '邮件发企业微信、广告 ACOS 巡检等分步教程',
             'en': 'Step-by-step: email digest to WeCom, ACOS review…',
+            'vi': 'Từng bước: bản tin email gửi WeCom, kiểm tra ACOS…',
         },
     ),
 )
@@ -213,8 +222,9 @@ def _table_links(
             if not label or not target:
                 continue
             stem = Path(target).stem
-            if stem.endswith('.en'):
-                stem = stem[: -len('.en')]
+            for suffix in ('.en', '.vi'):
+                if stem.endswith(suffix):
+                    stem = stem[: -len(suffix)]
             links.setdefault(stem, (label, target))
     return links
 
@@ -230,7 +240,7 @@ def _cards(links: dict[str, tuple[str, str]], locale: str | None) -> list[str]:
             )
             continue
         label, target = found
-        blurb = blurbs.get(locale or 'zh', blurbs['zh'])
+        blurb = blurbs.get(locale or 'zh', blurbs.get('en', blurbs['zh']))
         items.append(f'-   [:{icon}: __{label}__]({target})\n\n    {blurb}')
     if not items:
         return []
@@ -295,11 +305,14 @@ def on_page_markdown(
     locale = _current_language(config)
     if locale == 'zh' and not _has_chinese_version(page, config):
         markdown = f'{ZH_ONLY_NOTE}\n\n{markdown}'
+    if locale == 'vi' and not page.file.src_path.endswith('.vi.md'):
+        markdown = f'{VI_ONLY_NOTE}\n\n{markdown}'
     if _is_home(page):
         markdown = _landing(markdown, locale)
     markdown = _MEDIA_SRC.sub('src="/images/', markdown)
     markdown = markdown.replace('](../README.md)', '](index.md)')
-    return markdown.replace('](index.en.md)', '](/en/)')
+    markdown = markdown.replace('](index.en.md)', '](/en/)')
+    return markdown.replace('](index.vi.md)', '](/vi/)')
 
 
 def on_post_page(template: str, *, page: Page, config: MkDocsConfig) -> str:

@@ -2,6 +2,13 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import enTranslation from './locales/en/translation.json';
 import zhTranslation from './locales/zh/translation.json';
+import viTranslation from './locales/vi/translation.json';
+
+// Vietnam OS time zones (Asia/Saigon is the legacy alias).
+const VN_TIMEZONES = new Set([
+  'Asia/Ho_Chi_Minh',
+  'Asia/Saigon',
+]);
 
 // Mainland-China OS time zones. `PRC` is what some Windows builds
 // report instead of Asia/Shanghai.
@@ -33,9 +40,12 @@ export function detectLanguage(opts: {
   saved: string | null;
   languages: readonly string[];
   timeZone: string;
-}): 'en' | 'zh' {
-  if (opts.saved === 'en' || opts.saved === 'zh') {
+}): 'en' | 'zh' | 'vi' {
+  if (opts.saved === 'en' || opts.saved === 'zh' || opts.saved === 'vi') {
     return opts.saved;
+  }
+  if (opts.languages.some((l) => l.toLowerCase().startsWith('vi'))) {
+    return 'vi';
   }
   if (opts.languages.some((l) => l.toLowerCase().startsWith('zh'))) {
     return 'zh';
@@ -43,10 +53,13 @@ export function detectLanguage(opts: {
   if (CN_TIMEZONES.has(opts.timeZone)) {
     return 'zh';
   }
+  if (VN_TIMEZONES.has(opts.timeZone)) {
+    return 'vi';
+  }
   return 'en';
 }
 
-const getInitialLanguage = (): 'en' | 'zh' => {
+const getInitialLanguage = (): 'en' | 'zh' | 'vi' => {
   let saved: string | null = null;
   let languages: readonly string[] = [];
   let timeZone = '';
@@ -68,6 +81,9 @@ const resources = {
   },
   zh: {
     translation: zhTranslation,
+  },
+  vi: {
+    translation: viTranslation,
   },
 };
 

@@ -305,11 +305,11 @@ def _validate_models(entries: object, default_id: str) -> list | None:
     return out
 
 
-_GUIDE_LANGS = ('zh', 'en')
+_GUIDE_LANGS = ('zh', 'en', 'vi')
 
 #: UI languages a catalog entry may carry translations for (English is
 #: the entry's own text).
-_I18N_LANGS = ('zh',)
+_I18N_LANGS = ('zh', 'vi')
 
 
 def _validate_i18n(value: object, fields: tuple[str, ...]) -> dict | None:

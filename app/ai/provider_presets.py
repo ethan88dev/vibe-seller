@@ -39,6 +39,7 @@ PROVIDER_PRESETS = {
         'guide_url': {
             'zh': 'https://docs.vibe-sellers.com/llm-keys/#kimi',
             'en': 'https://docs.vibe-sellers.com/en/llm-keys/#kimi',
+            'vi': 'https://docs.vibe-sellers.com/vi/llm-keys/#kimi',
         },
         'i18n': {
             'zh': {
@@ -87,6 +88,7 @@ PROVIDER_PRESETS = {
         'guide_url': {
             'zh': 'https://docs.vibe-sellers.com/llm-keys/#kimi',
             'en': 'https://docs.vibe-sellers.com/en/llm-keys/#kimi',
+            'vi': 'https://docs.vibe-sellers.com/vi/llm-keys/#kimi',
         },
         'i18n': {
             'zh': {
@@ -121,6 +123,7 @@ PROVIDER_PRESETS = {
         'guide_url': {
             'zh': 'https://docs.vibe-sellers.com/llm-keys/#kimi',
             'en': 'https://docs.vibe-sellers.com/en/llm-keys/#kimi',
+            'vi': 'https://docs.vibe-sellers.com/vi/llm-keys/#kimi',
         },
         'i18n': {
             'zh': {
@@ -164,6 +167,7 @@ PROVIDER_PRESETS = {
         'guide_url': {
             'zh': 'https://docs.vibe-sellers.com/llm-keys/#minimax',
             'en': 'https://docs.vibe-sellers.com/en/llm-keys/#minimax',
+            'vi': 'https://docs.vibe-sellers.com/vi/llm-keys/#minimax',
         },
         'i18n': {
             'zh': {
@@ -199,6 +203,7 @@ PROVIDER_PRESETS = {
         'guide_url': {
             'zh': 'https://docs.vibe-sellers.com/llm-keys/#minimax',
             'en': 'https://docs.vibe-sellers.com/en/llm-keys/#minimax',
+            'vi': 'https://docs.vibe-sellers.com/vi/llm-keys/#minimax',
         },
         'i18n': {
             'zh': {
@@ -238,6 +243,7 @@ PROVIDER_PRESETS = {
         'guide_url': {
             'zh': 'https://docs.vibe-sellers.com/llm-keys/#国内智谱开放平台',
             'en': 'https://docs.vibe-sellers.com/en/llm-keys/#china-zhipu-bigmodel',
+            'vi': 'https://docs.vibe-sellers.com/vi/llm-keys/#china-zhipu-bigmodel',
         },
         'i18n': {
             'zh': {
@@ -270,6 +276,7 @@ PROVIDER_PRESETS = {
         'guide_url': {
             'zh': 'https://docs.vibe-sellers.com/llm-keys/#海外zai',
             'en': 'https://docs.vibe-sellers.com/en/llm-keys/#international-zai',
+            'vi': 'https://docs.vibe-sellers.com/vi/llm-keys/#quốc-tế-zai',
         },
         'i18n': {
             'zh': {
@@ -306,6 +313,7 @@ PROVIDER_PRESETS = {
         'guide_url': {
             'zh': 'https://docs.vibe-sellers.com/llm-keys/#deepseek',
             'en': 'https://docs.vibe-sellers.com/en/llm-keys/#deepseek',
+            'vi': 'https://docs.vibe-sellers.com/vi/llm-keys/#deepseek',
         },
         'i18n': {
             'zh': {
@@ -347,6 +355,7 @@ PROVIDER_PRESETS = {
         'guide_url': {
             'zh': 'https://docs.vibe-sellers.com/llm-keys/#通义千问阿里云百炼',
             'en': 'https://docs.vibe-sellers.com/en/llm-keys/#qwen-alibaba-cloud-model-studio',
+            'vi': 'https://docs.vibe-sellers.com/vi/llm-keys/#qwen-alibaba-cloud-model-studio',
         },
         'i18n': {
             'zh': {
@@ -392,6 +401,7 @@ PROVIDER_PRESETS = {
         'guide_url': {
             'zh': 'https://docs.vibe-sellers.com/llm-keys/#通义千问阿里云百炼',
             'en': 'https://docs.vibe-sellers.com/en/llm-keys/#qwen-alibaba-cloud-model-studio',
+            'vi': 'https://docs.vibe-sellers.com/vi/llm-keys/#qwen-alibaba-cloud-model-studio',
         },
         'i18n': {
             'zh': {
@@ -437,6 +447,7 @@ PROVIDER_PRESETS = {
         'guide_url': {
             'zh': 'https://docs.vibe-sellers.com/llm-keys/#通义千问阿里云百炼',
             'en': 'https://docs.vibe-sellers.com/en/llm-keys/#qwen-alibaba-cloud-model-studio',
+            'vi': 'https://docs.vibe-sellers.com/vi/llm-keys/#qwen-alibaba-cloud-model-studio',
         },
         'i18n': {
             'zh': {
@@ -476,6 +487,7 @@ PROVIDER_PRESETS = {
         'guide_url': {
             'zh': 'https://docs.vibe-sellers.com/llm-keys/#通义千问阿里云百炼',
             'en': 'https://docs.vibe-sellers.com/en/llm-keys/#qwen-alibaba-cloud-model-studio',
+            'vi': 'https://docs.vibe-sellers.com/vi/llm-keys/#qwen-alibaba-cloud-model-studio',
         },
         'i18n': {
             'zh': {
@@ -518,6 +530,7 @@ PROVIDER_PRESETS = {
         'guide_url': {
             'zh': 'https://docs.vibe-sellers.com/llm-keys/#通义千问阿里云百炼',
             'en': 'https://docs.vibe-sellers.com/en/llm-keys/#qwen-alibaba-cloud-model-studio',
+            'vi': 'https://docs.vibe-sellers.com/vi/llm-keys/#qwen-alibaba-cloud-model-studio',
         },
         'i18n': {
             'zh': {
@@ -559,6 +572,7 @@ PROVIDER_PRESETS = {
         'guide_url': {
             'zh': 'https://docs.vibe-sellers.com/llm-keys/#通义千问阿里云百炼',
             'en': 'https://docs.vibe-sellers.com/en/llm-keys/#qwen-alibaba-cloud-model-studio',
+            'vi': 'https://docs.vibe-sellers.com/vi/llm-keys/#qwen-alibaba-cloud-model-studio',
         },
         'i18n': {
             'zh': {
@@ -608,6 +622,7 @@ PROVIDER_PRESETS = {
         'guide_url': {
             'zh': 'https://docs.vibe-sellers.com/llm-keys/#小米-mimo',
             'en': 'https://docs.vibe-sellers.com/en/llm-keys/#xiaomi-mimo',
+            'vi': 'https://docs.vibe-sellers.com/vi/llm-keys/#xiaomi-mimo',
         },
         'i18n': {
             'zh': {
@@ -646,6 +661,7 @@ PROVIDER_PRESETS = {
         'guide_url': {
             'zh': 'https://docs.vibe-sellers.com/llm-keys/#小米-mimo',
             'en': 'https://docs.vibe-sellers.com/en/llm-keys/#xiaomi-mimo',
+            'vi': 'https://docs.vibe-sellers.com/vi/llm-keys/#xiaomi-mimo',
         },
         'i18n': {
             'zh': {
@@ -681,6 +697,7 @@ PROVIDER_PRESETS = {
         'guide_url': {
             'zh': 'https://docs.vibe-sellers.com/llm-keys/#小米-mimo',
             'en': 'https://docs.vibe-sellers.com/en/llm-keys/#xiaomi-mimo',
+            'vi': 'https://docs.vibe-sellers.com/vi/llm-keys/#xiaomi-mimo',
         },
         'i18n': {
             'zh': {
@@ -716,6 +733,7 @@ PROVIDER_PRESETS = {
         'guide_url': {
             'zh': 'https://docs.vibe-sellers.com/llm-keys/#小米-mimo',
             'en': 'https://docs.vibe-sellers.com/en/llm-keys/#xiaomi-mimo',
+            'vi': 'https://docs.vibe-sellers.com/vi/llm-keys/#xiaomi-mimo',
         },
         'i18n': {
             'zh': {

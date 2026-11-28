@@ -38,11 +38,13 @@ const YUEHULIAN_COMPAT_VENDOR: BrowserVendor = {
       topic: 'yuehulianErrors',
       zh: 'https://docs.vibe-sellers.com/yuehulian/#常见提示--报错',
       en: 'https://docs.vibe-sellers.com/en/yuehulian/#common-statuses--errors',
+      vi: 'https://docs.vibe-sellers.com/vi/yuehulian/#trạng-thái--lỗi-thường-gặp',
     },
     one_account: {
       topic: 'yuehulianOneAccount',
       zh: 'https://docs.vibe-sellers.com/yuehulian/#一台机器只支持一个账号',
       en: 'https://docs.vibe-sellers.com/en/yuehulian/#one-account-per-machine',
+      vi: 'https://docs.vibe-sellers.com/vi/yuehulian/#một-tài-khoản-mỗi-máy',
     },
   },
 }

@@ -11,7 +11,8 @@ description: 跨境卖家的 AI 自动化框架——本地部署，AI 通过 CD
 
 <p align="center">
   <a href="/en/">English</a> ·
-  <a href="/">中文</a>
+  <a href="/">中文</a> ·
+  <a href="/vi/">Tiếng Việt</a>
 </p>
 
 <p align="center">

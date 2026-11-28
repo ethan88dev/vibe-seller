@@ -949,4 +949,4 @@ def test_every_bundled_preset_links_somewhere_valid():
     presets, models = sync._bundled()
     for pid, preset in presets.items():
         assert sync._valid_link(preset.get('purchase_url')), pid
-        assert set(preset.get('guide_url', {})) == {'zh', 'en'}, pid
+        assert set(preset.get('guide_url', {})) == {'zh', 'en', 'vi'}, pid

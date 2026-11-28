@@ -128,6 +128,7 @@ class VendorDocsLink:
     topic: str
     zh: str
     en: str
+    vi: str = ''
 
 
 @dataclass(frozen=True)
@@ -222,6 +223,7 @@ class BrowserVendorSpec:
                     'topic': link.topic,
                     'zh': link.zh,
                     'en': link.en,
+                    'vi': link.vi,
                 }
                 for name, link in self.docs.items()
             },

@@ -11,11 +11,13 @@ export interface AiReadiness {
 }
 
 /** The docs page for setting up AI, in the UI's language. Same pages the
- *  provider presets link to (mkdocs i18n: zh at the root, en under /en/). */
+ *  provider presets link to (mkdocs i18n: zh at the root, en under /en/,
+ *  vi under /vi/). */
 export function aiDocsUrl(language: string | undefined): string {
-  return (language || 'en').startsWith('zh')
-    ? 'https://docs.vibe-sellers.com/llm-keys/'
-    : 'https://docs.vibe-sellers.com/en/llm-keys/'
+  const lang = language || 'en'
+  if (lang.startsWith('zh')) return 'https://docs.vibe-sellers.com/llm-keys/'
+  if (lang.startsWith('vi')) return 'https://docs.vibe-sellers.com/vi/llm-keys/'
+  return 'https://docs.vibe-sellers.com/en/llm-keys/'
 }
 
 /** Ask the server. `null` when it could not answer: callers treat that

@@ -75,6 +75,7 @@ _ui_chips = importlib.import_module('docs_ui_chips')
 PAIRS = {
     'zh': ('index.md', 'README.md'),
     'en': ('index.en.md', 'README_en.md'),
+    'vi': ('index.vi.md', 'README_vi.md'),
 }
 
 # Site-only content: a full line that is a markdown link to a video file.
@@ -124,7 +125,7 @@ def generate(text: str, source_name: str, locale: str) -> str:
     # file, so ``](images/`` is right in BOTH locales. Raw HTML is copied
     # verbatim and resolved against the served URL, which is under
     # ``/en/`` for English — hence ``src="../images/`` there only.
-    if locale == 'en':
+    if locale in ('en', 'vi'):
         text = text.replace('src="../images/', 'src="docs/images/')
         text = text.replace('](../images/', '](docs/images/')
     else:
@@ -144,10 +145,18 @@ def generate(text: str, source_name: str, locale: str) -> str:
         name, anchor = match.group(1), match.group(2) or ''
         if f'{name}.md' not in pages:
             return match.group(0)
-        stem, is_en = (
-            (name[:-3], True) if name.endswith('.en') else (name, False)
-        )
-        prefix = 'en/' if (is_en or locale == 'en') else ''
+        if name.endswith('.en'):
+            stem, suffix_locale = name[:-3], 'en'
+        elif name.endswith('.vi'):
+            stem, suffix_locale = name[:-3], 'vi'
+        else:
+            stem, suffix_locale = name, None
+        if suffix_locale:
+            prefix = f'{suffix_locale}/'
+        elif locale in ('en', 'vi'):
+            prefix = 'en/'
+        else:
+            prefix = ''
         path = '' if stem == 'index' else f'{stem}/'
         return f']({SITE_URL}{prefix}{path}{anchor})'
 
