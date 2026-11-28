@@ -27,7 +27,7 @@ Một gian hàng = một trình duyệt đã đăng nhập + một bộ nhớ. �
 
 Agent làm việc bên trong trình duyệt của chính gian hàng nó và không bao giờ mượn đăng nhập của gian hàng khác, và các thao tác ghi rõ ràng thuộc về gian hàng khác đều bị từ chối — nên kinh nghiệm khó khăn có được của gian hàng A không rò rỉ vào ghi chú của gian hàng B. Ba gian hàng có thể chạy cùng lúc mà không ảnh hưởng nhau.
 
-Chọn giữa hai backend: [Chọn browser backend nào](browsers.en.md#which-browser-backend); Ziniao cần thông tin đăng nhập nào và chúng nằm ở đâu: [Ziniao: Thiết lập & lỗi thường gặp](ziniao.en.md); cách sắp xếp các gian hàng chạy song song: [Chạy nhiều gian hàng cùng lúc](stores.en.md#running-several-stores-at-once).
+Chọn giữa hai backend: [Chọn browser backend nào](browsers.vi.md#backend-trình-duyệt-nào); Ziniao cần thông tin đăng nhập nào và chúng nằm ở đâu: [Ziniao: Thiết lập & lỗi thường gặp](ziniao.vi.md); cách sắp xếp các gian hàng chạy song song: [Chạy nhiều gian hàng cùng lúc](stores.vi.md#chạy-nhiều-gian-hàng-cùng-lúc).
 
 ## Tác vụ
 
@@ -51,7 +51,7 @@ Một **tác vụ cha và các tác vụ con** tạo thành một cây: cha quy�
 
 Số tác vụ chạy cùng lúc được đặt trong **Cài đặt → Chung → Số tác vụ chạy đồng thời** (mặc định 2). Các tác vụ cùng nền tảng ở các quốc gia khác nhau chạy lần lượt để tránh xung đột; mọi thứ khác chạy song song trong các tab mới.
 
-Sử dụng hàng ngày: [Tác vụ](using-tasks.en.md#two-scopes-where-you-create-a-task-decides-what-it-can-do).
+Sử dụng hàng ngày: [Tác vụ](using-tasks.vi.md#hai-phạm-vi-nơi-tạo-tác-vụ-quyết-định-nó-làm-được-gì).
 
 ## Lịch trình
 
@@ -61,7 +61,7 @@ Lịch trình liên kết gian hàng kích hoạt đúng một tác vụ. Lịch
 
 Lịch trình bạn tự tạo **mặc định chạy tự động**: đến giờ, chúng chạy trực tiếp chỉ dẫn của bạn. Tick **Cho tôi duyệt kế hoạch trước khi chạy** và AI viết kế hoạch trước; nó chỉ chạy sau khi bạn nhấn **Duyệt** (trong thanh ở đầu ứng dụng hoặc trên trang của lịch trình), và mọi lần kích hoạt sau đều theo kế hoạch đó. Việc duyệt không bao giờ hết hạn.
 
-Việc gì phù hợp với lịch trình và cách duyệt hay sửa kế hoạch: [Lịch trình](schedules.en.md#review-the-plan-first-optional).
+Việc gì phù hợp với lịch trình và cách duyệt hay sửa kế hoạch: [Lịch trình](schedules.vi.md#duyệt-kế-hoạch-trước-tùy-chọn).
 
 ## Tri thức & Skill
 
@@ -72,13 +72,13 @@ Bộ nhớ của agent là markdown thuần trên ổ đĩa của bạn — đ�
 - **một thư mục mỗi gian hàng** — cơ chế trang của shop đó, các ngõ cụt nó đã gặp, yêu cầu riêng của bạn;
 - **Skill** — sổ tay hướng dẫn thao tác viết cho agent. Amazon, Noon và các nền tảng khác có sẵn bản tích hợp (chỉ đọc); bản bạn viết hoặc import là của bạn để chỉnh sửa.
 
-File agent tải xuống khi làm việc (báo cáo, sao kê) nằm trong **Tệp tác vụ**, sắp xếp theo gian hàng và tháng, thay vì trộn vào tri thức. Sau một lần chạy agent cập nhật điều nó học được, nên lần sau khởi đầu thông minh hơn. File nằm ở đâu và cách viết Skill: [Tri thức & Skill](knowledge.en.md#three-layers-of-knowledge).
+File agent tải xuống khi làm việc (báo cáo, sao kê) nằm trong **Tệp tác vụ**, sắp xếp theo gian hàng và tháng, thay vì trộn vào tri thức. Sau một lần chạy agent cập nhật điều nó học được, nên lần sau khởi đầu thông minh hơn. File nằm ở đâu và cách viết Skill: [Tri thức & Skill](knowledge.vi.md#ba-tầng-tri-thức).
 
 ## Tích hợp
 
 Bên cạnh điều khiển trình duyệt, agent có thể gọi trực tiếp các dịch vụ bên ngoài: **Email** (đọc hộp thư gian hàng, soạn thảo trả lời), **Bot nhóm chat** (WeCom / DingTalk / Feishu / Slack), **Dida365 / TickTick**, **Google Workspace**, **Amazon Ads API** (tác vụ quảng cáo gọi API thay vì nhấp chuột qua console) — và theo chiều ngược lại, **MCP**, cho phép Claude, Codex và các công cụ tương tự điều khiển Vibe Seller.
 
-Một tác vụ có thể kết hợp chúng: lấy tồn kho trong trình duyệt → tạo Google Sheet → đăng tóm tắt vào nhóm chat → thả một việc cần làm vào TickTick. Mọi thứ được kết nối trong **Cài đặt → Tích hợp**, không cần code. Xem [Nhiều tích hợp trong một tác vụ](integrations.en.md#several-integrations-in-one-task) trong [Tổng quan tích hợp](integrations.en.md).
+Một tác vụ có thể kết hợp chúng: lấy tồn kho trong trình duyệt → tạo Google Sheet → đăng tóm tắt vào nhóm chat → thả một việc cần làm vào TickTick. Mọi thứ được kết nối trong **Cài đặt → Tích hợp**, không cần code. Xem [Nhiều tích hợp trong một tác vụ](integrations.vi.md#nhiều-tích-hợp-trong-một-tác-vụ) trong [Tổng quan tích hợp](integrations.vi.md).
 
 ## AI Profile
 

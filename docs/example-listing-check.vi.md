@@ -49,7 +49,7 @@ với một gian hàng, nên đó là gian hàng AI sẽ đọc.
 
 Nhấp **Tạo**. Mỗi lần chạy thực hiện chỉ dẫn của bạn trực tiếp; để duyệt plan
 trước, tick **Cho tôi duyệt plan trước khi chạy** — xem
-[Duyệt plan trước](schedules.md#review-the-plan-first-optional).
+[Duyệt plan trước](schedules.vi.md#duyệt-kế-hoạch-trước-tùy-chọn).
 
 ## 2. Tick "Chạy gian hàng lần lượt" khi mọi gian hàng đăng nhập cùng portal
 
@@ -62,7 +62,7 @@ gian hàng có trình duyệt riêng, chạy song song không đẩy nhau ra và
 bạn có thể bỏ qua.
 
 So sánh đầy đủ các scope và chế độ:
-[Hai scope và các chế độ thực thi](schedules.md#two-scopes-and-the-execution-modes).
+[Hai scope và các chế độ thực thi](schedules.vi.md#hai-phạm-vi-và-các-chế-độ-thực-thi).
 
 ## 3. Bạn không cần tự sắp xếp danh sách xuyên-gian-hàng
 

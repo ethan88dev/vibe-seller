@@ -6,7 +6,7 @@ description: Gian hàng và trình duyệt — gian hàng là gì, cách tạo, 
 
 Gian hàng là đơn vị công việc nhỏ nhất của Vibe Seller: **một shop trên một nền tảng**. Mỗi gian hàng mang theo trình duyệt riêng, bộ nhớ riêng và liên kết hộp thư riêng — AI làm việc trong gian hàng A không thấy bất cứ thứ gì của gian hàng B, và không bao giờ dùng chung đăng nhập giữa chúng.
 
-Dùng Ziniao? Đọc [Ziniao: Thiết lập & lỗi thường gặp](ziniao.en.md) trước. Dùng Yuehulian? Đọc [Yuehulian: Hướng dẫn thiết lập](yuehulian.en.md) trước.
+Dùng Ziniao? Đọc [Ziniao: Thiết lập & lỗi thường gặp](ziniao.vi.md) trước. Dùng Yuehulian? Đọc [Yuehulian: Hướng dẫn thiết lập](yuehulian.vi.md) trước.
 
 ## Những gì thuộc về một gian hàng
 
@@ -23,14 +23,14 @@ Dùng Ziniao? Đọc [Ziniao: Thiết lập & lỗi thường gặp](ziniao.en.m
 Nhấp "**+ Gian hàng mới**" trong thanh bên trái của trang chủ. Nhập "**Tên gian hàng**" trước — không có kiểm tra trùng khi tạo, nhưng tên này là cách thanh bên, thẻ gian hàng và danh sách tác vụ nhận diện gian hàng, nên chọn tên dễ phân biệt. Sau đó chọn một trong các tùy chọn dưới "**Browser Backend**":
 
 - "**Chrome**" — không cần phần mềm thêm. Để chạy qua proxy, tick "**Dùng proxy**" và điền "**Máy chủ proxy**" (vd `http://127.0.0.1:7890`) và "**Bỏ qua proxy**" (vd `.amazon.com,.google.com`); gợi ý ghi "Định tuyến lưu lượng trình duyệt qua proxy". Proxy cần đăng nhập viết dạng `http://user:password@host:port`; `socks5://host:port` cũng được. Không điền proxy thì trình duyệt theo proxy hệ thống của máy này.
-- "**Ziniao (Browser Backend)**" — liên kết phía Ziniao ngay trong form: nhấp "**+**" để mở "**Thêm tài khoản Ziniao**", điền "**Công ty**", "**Tên đăng nhập**" và "**Mật khẩu**" rồi lưu. Sau đó chọn tài khoản trong "**Chọn tài khoản Ziniao...**" — các profile của tài khoản đó tự tải ("Đang tải hồ sơ gian hàng...") — và chọn profile gian hàng này dùng trong "**Chọn hồ sơ gian hàng...**". Lần đầu dùng Ziniao? Phía quản trị phải bật một lần — xem [Ziniao: Thiết lập & lỗi thường gặp](ziniao.en.md).
-- "**Yuehulian (Browser Backend)**" — chỉ Windows. Liên kết trong cùng form: nhấp "**+**", điền "**Tên nhóm**", "**Đăng nhập tài khoản phụ**" và "**Mật khẩu**" rồi lưu; Vibe Seller đăng nhập client bằng nó và tự tải các gian hàng, rồi chọn gian hàng này trong "**Chọn một gian hàng...**". Yuehulian chỉ giữ một tài khoản mỗi máy (hàng tài khoản có một dấu "+" duy nhất; điền lại sẽ ghi đè). Tải xuống, tạo tài khoản nhóm, đổi tài khoản và các lỗi: [Yuehulian: Hướng dẫn thiết lập](yuehulian.en.md).
+- "**Ziniao (Browser Backend)**" — liên kết phía Ziniao ngay trong form: nhấp "**+**" để mở "**Thêm tài khoản Ziniao**", điền "**Công ty**", "**Tên đăng nhập**" và "**Mật khẩu**" rồi lưu. Sau đó chọn tài khoản trong "**Chọn tài khoản Ziniao...**" — các profile của tài khoản đó tự tải ("Đang tải hồ sơ gian hàng...") — và chọn profile gian hàng này dùng trong "**Chọn hồ sơ gian hàng...**". Lần đầu dùng Ziniao? Phía quản trị phải bật một lần — xem [Ziniao: Thiết lập & lỗi thường gặp](ziniao.vi.md).
+- "**Yuehulian (Browser Backend)**" — chỉ Windows. Liên kết trong cùng form: nhấp "**+**", điền "**Tên nhóm**", "**Đăng nhập tài khoản phụ**" và "**Mật khẩu**" rồi lưu; Vibe Seller đăng nhập client bằng nó và tự tải các gian hàng, rồi chọn gian hàng này trong "**Chọn một gian hàng...**". Yuehulian chỉ giữ một tài khoản mỗi máy (hàng tài khoản có một dấu "+" duy nhất; điền lại sẽ ghi đè). Tải xuống, tạo tài khoản nhóm, đổi tài khoản và các lỗi: [Yuehulian: Hướng dẫn thiết lập](yuehulian.vi.md).
 
 ![Form gian hàng mới](images/setup_store_en.png)
 
 ![Demo: liên kết gian hàng](images/setup_store_en.gif)
 
-Mật khẩu Ziniao được mã hóa trước khi lưu, và chỉ quản trị viên lấy lại được qua "**Sửa tài khoản Ziniao**". Thông tin đăng nhập nằm ở đâu, ai xem được, và xử lý thế nào với "Không đọc được mật khẩu đã lưu trên máy này…": [Nơi lưu thông tin đăng nhập](ziniao.en.md#where-the-credentials-are-stored).
+Mật khẩu Ziniao được mã hóa trước khi lưu, và chỉ quản trị viên lấy lại được qua "**Sửa tài khoản Ziniao**". Thông tin đăng nhập nằm ở đâu, ai xem được, và xử lý thế nào với "Không đọc được mật khẩu đã lưu trên máy này…": [Nơi lưu thông tin đăng nhập](ziniao.vi.md#thông-tin-đăng-nhập-được-lưu-ở-đâu).
 
 Sau đó nhấp "**Tạo**". Từ đây, trình duyệt của gian hàng tự mở khi AI chạy tác vụ cho nó — bạn không bao giờ phải khởi động nó.
 
@@ -46,10 +46,10 @@ Sau đó nhấp "**Tạo**". Từ đây, trình duyệt của gian hàng tự m�
 
 Hỗ trợ những trình duyệt nào, link tải chính thức + tài khoản nhóm của từng cái,
 cách chọn, và thiết kế "trình duyệt gian hàng + trình duyệt phụ" đều
-nằm trong chương [Trình duyệt](browsers.en.md):
+nằm trong chương [Trình duyệt](browsers.vi.md):
 
-- [Các trình duyệt được hỗ trợ](browsers.en.md#supported-browsers)
-- [Chọn browser backend nào?](browsers.en.md#which-browser-backend)
+- [Các trình duyệt được hỗ trợ](browsers.vi.md#các-trình-duyệt-được-hỗ-trợ)
+- [Chọn browser backend nào?](browsers.vi.md#backend-trình-duyệt-nào)
 - [Trình duyệt gian hàng và trình duyệt phụ](store-and-aux-browser.vi.md)
 
 ## Đăng nhập được giữ lại
@@ -64,7 +64,7 @@ Trình duyệt của gian hàng không phải cửa sổ incognito mới mỗi t
 
 Tác vụ của các gian hàng khác nhau mặc định chạy song song, mỗi cái trong phiên trình duyệt riêng; nhiều tác vụ trên một gian hàng mở cạnh nhau trong các tab riêng. Hai trường hợp phải xếp hàng: tác vụ trên **cùng nền tảng nhưng khác quốc gia** (Ziniao phải mở lại phiên để đổi quốc gia), và lịch trình bạn đặt "từng gian hàng một". Ziniao thêm một giới hạn cứng: một máy chỉ kết nối được một tài khoản Ziniao tại một thời điểm — khởi động gian hàng liên kết tài khoản thứ hai sẽ lỗi với thông báo yêu cầu dừng phiên trình duyệt của gian hàng đầu tiên trước. Các Ziniao profile khác nhau *dưới cùng một tài khoản* chạy song song bình thường. Cơ chế và xử lý sự cố nằm trong [Ziniao concurrency](ziniao-concurrency.md).
 
-Yuehulian chặt hơn: một máy chỉ hỗ trợ một tài khoản Yuehulian — tài khoản thứ hai thậm chí không thêm được. Để đổi tài khoản, xóa mọi gian hàng Yuehulian trong `Cài đặt → Gian hàng` trước, rồi thêm cái mới. Mọi gian hàng Yuehulian dùng chung đăng nhập duy nhất này, nên không có xung đột tài khoản lúc chạy. Xem [Yuehulian: một tài khoản mỗi máy](yuehulian.en.md#one-account-per-machine).
+Yuehulian chặt hơn: một máy chỉ hỗ trợ một tài khoản Yuehulian — tài khoản thứ hai thậm chí không thêm được. Để đổi tài khoản, xóa mọi gian hàng Yuehulian trong `Cài đặt → Gian hàng` trước, rồi thêm cái mới. Mọi gian hàng Yuehulian dùng chung đăng nhập duy nhất này, nên không có xung đột tài khoản lúc chạy. Xem [Yuehulian: một tài khoản mỗi máy](yuehulian.vi.md#một-tài-khoản-mỗi-máy).
 
 ---
 
@@ -72,4 +72,4 @@ Yuehulian chặt hơn: một máy chỉ hỗ trợ một tài khoản Yuehulian 
 
 Ziniao cần thiết lập quản trị một lần — tài khoản BOSS bật developer mode và tick WebDriver login cho tài khoản phụ. Điền gì khi liên kết, hai lỗi thường gặp ("无权限通过 webdriver 登录", "检测到您在新终端登录"), bước `ziniao_webdriver.bat` trên WSL và nơi lưu thông tin đăng nhập đều có trang riêng:
 
-**[Ziniao: Thiết lập & lỗi thường gặp →](ziniao.en.md)**
+**[Ziniao: Thiết lập & lỗi thường gặp →](ziniao.vi.md)**

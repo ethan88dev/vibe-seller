@@ -9,7 +9,7 @@ tiến độ và trả lời câu hỏi của chúng.
 
 Hai thứ cần chuẩn bị trước:
 
-1. Một API key — xem [Trước tiên: tạo API key](mcp.md#first-create-an-api-key).
+1. Một API key — xem [Trước tiên: tạo API key](mcp.vi.md#trước-tiên-tạo-api-key).
    Ngay sau khi tạo, hộp thoại hiện địa chỉ server và
    lệnh Pi làm sẵn;
 2. Bản thân Pi, cài theo hướng dẫn trên
@@ -42,5 +42,5 @@ một lần trong mọi phiên bạn đang mở.
 
 ## Tiếp theo
 
-Xem [Bạn có thể yêu cầu gì](mcp.md#what-you-can-ask) để biết nói gì khi đã
+Xem [Bạn có thể yêu cầu gì](mcp.vi.md#bạn-có-thể-yêu-cầu-gì) để biết nói gì khi đã
 kết nối, và [Ví dụ](examples.md) cho các hướng dẫn đầy đủ.

@@ -223,13 +223,13 @@ Cho cài đặt WSL2 xem [Hướng dẫn triển khai Windows + WSL2](windows-se
   làm được lúc 3 giờ sáng. Xem
   ["检测到您在新终端登录" khi liên kết gian hàng](ziniao.md#检测到您在新终端登录-when-binding-a-store).
 - **Gian hàng Chrome:** nếu seller center yêu cầu kéo slider hoặc xác minh SMS lần đầu,
-  bạn cần đăng nhập bằng tay một lần — xem [Đăng nhập được giữ lại](stores.md#logins-stick-around).
+  bạn cần đăng nhập bằng tay một lần — xem [Đăng nhập được giữ lại](stores.vi.md#đăng-nhập-được-giữ-lại).
 
 ## Kiểm tra một lần {#test-it-once}
 
 1. Khởi động lại máy tính và không chạm vào nó.
 2. Vài phút sau, mở `http://<IP của máy này>:7777` từ thiết bị khác (xem
-   [Truy cập từ mạng nội bộ](install.md#access-from-the-local-network)). Nếu nó tải được,
+   [Truy cập từ mạng nội bộ](install.vi.md#truy-cập-từ-mạng-nội-bộ)). Nếu nó tải được,
    tự đăng nhập và tự khởi động đều hoạt động. Từ bên ngoài, dùng VPN hoặc Tailscale; không bao giờ
    expose cổng ra internet công cộng.
 3. Tạo một lịch trình kích hoạt sau vài phút nữa (xem [Tác vụ lên lịch](schedules.md))

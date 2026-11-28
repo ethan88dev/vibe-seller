@@ -55,7 +55,7 @@ Mọi thứ khác tự điền. Key của bạn chỉ được lưu trên máy c
 Với Chrome, lần đầu AI mở seller center bạn có thể cần đăng nhập một lần trong cửa sổ trình duyệt hiện ra; sau đó nó giữ đăng nhập.
 
 !!! warning "Dùng Ziniao? Bật quyền truy cập trước"
-    Tài khoản chính (BOSS) của Ziniao phải cấp hai quyền trên trang web Ziniao trước, nếu không việc liên kết thất bại. Cách làm: [Ziniao: Điều kiện tiên quyết](ziniao.en.md#prerequisites-developer-mode-and-webdriver-login).
+    Tài khoản chính (BOSS) của Ziniao phải cấp hai quyền trên trang web Ziniao trước, nếu không việc liên kết thất bại. Cách làm: [Ziniao: Điều kiện tiên quyết](ziniao.vi.md#prerequisites-developer-mode-and-webdriver-login).
 
 Mỗi trình duyệt cần gì và khác nhau thế nào: [Trình duyệt](browsers.md).
 

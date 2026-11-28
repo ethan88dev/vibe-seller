@@ -30,4 +30,4 @@ hơn mặc định.
 Gian hàng Chrome là Chrome thường không có các giới hạn này, nên nó dùng
 một trình duyệt duy nhất.
 
-Hỗ trợ những trình duyệt nào và cách chọn: [Tổng quan trình duyệt](browsers.en.md).
+Hỗ trợ những trình duyệt nào và cách chọn: [Tổng quan trình duyệt](browsers.vi.md).

@@ -21,7 +21,7 @@ tạo quyết định phạm vi của nó** — [Tác vụ](using-tasks.md) gi�
   lựa chọn **Chế độ**, trình bày ở phần tiếp theo.
 
 Viết việc AI cần làm mỗi lần định kỳ (phụ đề hỏi "AI cần làm gì định kỳ?" — diễn đạt như một
-[mô tả tác vụ](using-tasks.md#creating-a-task)), chọn tần suất và giờ,
+[mô tả tác vụ](using-tasks.vi.md#tạo-tác-vụ)), chọn tần suất và giờ,
 gửi.
 
 ![Form lịch trình mới: tần suất, giờ chạy, múi giờ, và — trong phạm vi Tất cả gian hàng — chế độ thực thi với "Chạy các gian hàng lần lượt"](images/schedules-app-new-modal_en.png)

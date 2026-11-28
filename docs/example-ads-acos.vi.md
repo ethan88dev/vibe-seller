@@ -60,7 +60,7 @@ không có chế độ thực thi để chọn.
 Nhấp **Tạo & Chạy** và tác vụ bắt đầu ngay. Tác vụ gian hàng mặc định
 **chế độ auto**: nó lên plan và thực thi không cần bước duyệt riêng (để xem
 plan trước, gạt công tắc **Auto / Review** ở đáy chi tiết tác vụ —
-xem [Chế độ Auto vs Review](using-tasks.md#auto-mode-vs-review-mode)).
+xem [Chế độ Auto vs Review](using-tasks.vi.md#chế-độ-tự-động-vs-duyệt)).
 
 Nó bắt đầu bằng đọc dữ liệu quảng cáo của gian hàng: qua API khi gian hàng đã
 ủy quyền, qua trình duyệt của gian hàng khi chưa. Cửa sổ phân tích mặc định là
@@ -89,7 +89,7 @@ mặc định tích hợp mà server kiểm tra theo gian hàng. Hai key bạn d
 
 Những dòng đó phải nằm trong **`notes.md` cấp cao nhất** của gian hàng, một mục mỗi
 dòng — key chôn trong câu văn không được tính. Mọi key và quy tắc của chúng:
-[Store notes và ghi đè tham số](knowledge.md#store-notes-and-parameter-overrides).
+[Store notes và ghi đè tham số](knowledge.vi.md#ghi-chú-gian-hàng-và-ghi-đè-tham-số).
 Chỗ nào notes và mô tả của tác vụ này bất đồng, mô tả thắng.
 
 ## Bạn nhận được gì khi nó xong
@@ -126,14 +126,14 @@ Chi phí tăng theo số campaign và search term. Gian hàng hơn 20
 campaign và khoảng 450 search term, qua Ads API, khoảng 0,45 USD
 một lần chạy; gian hàng thông thường 10 campaign trở xuống khoảng
 0,20 USD. Cùng tác vụ không có API, điều khiển trình duyệt thay thế, tốn
-gấp vài lần — xem [So sánh đo lường](ads-api.md#measured-comparison).
+gấp vài lần — xem [So sánh đo lường](ads-api.vi.md#so-sánh-đo-lường).
 
 **Kết quả có được giữ không?**
 Bảng và file dữ liệu nằm trong thư mục làm việc của tác vụ này và tải được
 từ bảng ở đáy tác vụ; kết luận đáng giữ xuyên tác vụ đi
 vào knowledge của gian hàng. Hỏi "chạy thêm 90 ngày qua nữa" và nó tiếp tục trong
 cùng tác vụ — trạng thái và Tiếp tục vs Chạy lại có trong
-[Tiếp tục, retry, dừng, xóa](using-tasks.md#continue-retry-stop-delete).
+[Tiếp tục, retry, dừng, xóa](using-tasks.vi.md#tiếp-tục-thử-lại-dừng-xóa).
 
 ---
 

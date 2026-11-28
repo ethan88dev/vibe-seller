@@ -21,7 +21,7 @@ nhà cung cấp:
 
 | Backend | Là gì | Phù hợp cho | Nền tảng | Trang / tải về | Tạo tài khoản team | Hướng dẫn cài đặt |
 |---|---|---|---|---|---|---|
-| Chrome | Chrome / Chromium của chính hệ thống (khởi chạy bởi Playwright) | Tự chạy một gian hàng; việc trên web công khai | macOS / Linux / WSLg | Có sẵn, không cần cài | — | [Gian hàng & Trình duyệt → Tạo gian hàng](stores.md#creating-a-store) |
+| Chrome | Chrome / Chromium của chính hệ thống (khởi chạy bởi Playwright) | Tự chạy một gian hàng; việc trên web công khai | macOS / Linux / WSLg | Có sẵn, không cần cài | — | [Gian hàng & Trình duyệt → Tạo gian hàng](stores.vi.md#tạo-gian-hàng) |
 | Ziniao | Trình duyệt anti-detect bên thứ ba (chế độ developer / WebDriver, điều khiển qua CDP) | Một team quản lý nhiều tài khoản; kiểm soát rủi ro nghiêm ngặt | Windows / macOS / Linux, cộng WSL | [ziniao.com](https://www.ziniao.com) · [tải về](https://www.ziniao.com/download) | Đăng ký tài khoản doanh nghiệp → BOSS bật developer mode trên [Open Platform](https://open.ziniao.com/docSupport?docId=99) và tick WebDriver login cho sub-account | [Cài đặt Ziniao](ziniao.md) |
 | Yuehulian | Trình duyệt anti-detect thương mại điện tử của Trung Quốc | Một team quản lý nhiều tài khoản | Windows / macOS / WSL | [kj.chinafic.com](https://kj.chinafic.com/) · tải client trên trang | Đăng ký tài khoản doanh nghiệp → tạo sub-account và cấp quyền gian hàng trong console (đăng nhập team = tên team + sub-account + mật khẩu) | [Cài đặt Yuehulian](yuehulian.md) |
 
@@ -141,4 +141,4 @@ nếu không, xóa gian hàng trong Vibe Seller và liên kết lại.
   team, liên kết, một tài khoản mỗi máy, tự đăng nhập, Windows và
   macOS cộng WSL.
 - Chrome — không cần cài đặt thêm; chọn "Chrome" làm backend khi tạo
-  gian hàng, xem [Gian hàng & Trình duyệt → Tạo gian hàng](stores.md#creating-a-store).
+  gian hàng, xem [Gian hàng & Trình duyệt → Tạo gian hàng](stores.vi.md#tạo-gian-hàng).

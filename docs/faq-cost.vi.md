@@ -26,7 +26,7 @@ Bảng dưới là mức sử dụng thật từ hai máy tính chạy tác vụ
 
 **Chỉ để tham khảo.** Mức sử dụng thực tế thay đổi theo thời gian, theo khả năng model và giá của từng nhà cung cấp, và tăng theo quy mô gian hàng: nhiều quảng cáo hơn nghĩa là nhiều token hơn — chỉ với 10 chiến dịch, một lần chạy khoảng một phần mười con số trên.
 
-Cách tiết kiệm lớn nhất là dùng API chính thức thay vì để AI nhấp qua từng trang seller center: với Amazon Ads kết nối qua API chính thức, cùng tác vụ quảng cáo giảm từ 147 phút xuống 11 — xem [Thiết lập Amazon Ads API](ads-api.en.md).
+Cách tiết kiệm lớn nhất là dùng API chính thức thay vì để AI nhấp qua từng trang seller center: với Amazon Ads kết nối qua API chính thức, cùng tác vụ quảng cáo giảm từ 147 phút xuống 11 — xem [Thiết lập Amazon Ads API](ads-api.vi.md).
 
 ## Nên chọn LLM nào?
 

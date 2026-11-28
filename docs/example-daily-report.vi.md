@@ -49,7 +49,7 @@ luôn bao phủ **tháng dương lịch trước**, nên vài ngày đầu thán
 Nhấp **Tạo**. Từ đó nó chạy chỉ dẫn này ngày 1 mỗi
 tháng lúc 09:30 (xuất dòng đơn hàng → tóm tắt theo SKU → đăng vào nhóm). Để
 đọc plan của AI trước khi nó bắt đầu, tick **Cho tôi duyệt plan trước khi
-chạy** — xem [Duyệt plan trước](schedules.md#review-the-plan-first-optional).
+chạy** — xem [Duyệt plan trước](schedules.vi.md#duyệt-kế-hoạch-trước-tùy-chọn).
 
 Bạn không cần nhắc lại "tháng trước" mỗi lần: mỗi lần chạy nó tự tính tháng
 dương lịch trước từ ngày hiện tại. Xuất báo cáo Amazon là việc skill báo cáo
@@ -64,7 +64,7 @@ số tháng" dưới mỗi gian hàng và mỗi cái đăng file của nó vào 
 Fan out** cũng bao phủ mọi gian hàng trong một lịch, nhưng tác vụ của mỗi gian hàng gửi
 file riêng của nó, nên nhóm nhận N tin nhắn — với nhiều gian hàng, lịch riêng
 đọc dễ hơn. So sánh scope trong
-[Hai scope và các chế độ thực thi](schedules.md#two-scopes-and-the-execution-modes).
+[Hai scope và các chế độ thực thi](schedules.vi.md#hai-phạm-vi-và-các-chế-độ-thực-thi).
 
 ## Bạn nhận được gì sau khi chạy
 
@@ -85,7 +85,7 @@ hoặc nhấp **Tải tất cả (ZIP)**.
   chia nhóm theo tháng — mở trang **Knowledge**, chọn gian hàng, và duyệt hoặc
   tải từ đó. Khi lần chạy sau cần cùng dữ liệu, nó đọc file
   đã có sẵn thay vì cào lại từng trang; đó là lý do tác vụ báo cáo
-  nhanh dần theo thời gian, xem [Run Data](knowledge.md#run-data).
+  nhanh dần theo thời gian, xem [Run Data](knowledge.vi.md#dữ-liệu-chạy).
 
 ## Câu hỏi ví dụ này hay gặp
 
@@ -101,7 +101,7 @@ mô tả ("tuần dương lịch trước"). Để bù một tháng bạn bỏ l
 lặp lại cùng công thức cho tháng đó. Giữa các lần chạy của cùng lịch, AI
 giữ con trỏ riêng — báo cáo đã đến ngày nào — và tiếp tục từ chỗ nó
 dừng, không có gì bạn phải cấu hình: xem
-[Bộ nhớ xuyên các lần chạy](schedules.md#memory-across-runs).
+[Bộ nhớ xuyên các lần chạy](schedules.vi.md#bộ-nhớ-giữa-các-lần-chạy).
 
 **Dữ liệu có đầy đủ ngày 1 không?**
 Không phải mọi thứ Amazon xuất bản đều có ngay lúc đó: một số báo cáo (phí lưu kho
@@ -113,7 +113,7 @@ hoặc follow-up bù vào.
 Có. **Chạy lại** xóa hội thoại và thư mục làm việc của tác vụ này, và các
 file nó tạo ra đi cùng. Để xây trên kết quả cuối, dùng **Tiếp tục** hoặc
 cứ gửi follow-up, vd "tóm tắt lại file US theo SKU".
-[Tiếp tục, retry, dừng, xóa](using-tasks.md#continue-retry-stop-delete) nói rõ
+[Tiếp tục, retry, dừng, xóa](using-tasks.vi.md#tiếp-tục-thử-lại-dừng-xóa) nói rõ
 sự khác biệt.
 
 **Báo cáo không xuất được, hoặc số liệu trông sai?**

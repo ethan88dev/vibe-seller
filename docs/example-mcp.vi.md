@@ -79,4 +79,4 @@ khác y hệt như trong web UI.
 
 **Không kết nối được, hoặc bị 401?**
 
-Xem [Cài đặt MCP · Xử lý sự cố](mcp.md#troubleshooting).
+Xem [Cài đặt MCP · Xử lý sự cố](mcp.vi.md#xử-lý-sự-cố).

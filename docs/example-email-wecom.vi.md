@@ -41,7 +41,7 @@ Nhấp **Lưu**, rồi **Test** trên bot đó. Nhóm nhận
 
 Form DingTalk và Feishu cũng hiện cài đặt bảo mật riêng của nền tảng đó —
 DingTalk bắt buộc ít nhất một trong số đó, của Feishu thì tất cả tùy chọn; xem
-[Thêm bot trong Vibe Seller](chat-bots.md#add-the-bot-in-vibe-seller).
+[Thêm bot trong Vibe Seller](chat-bots.vi.md#thêm-bot-trong-vibe-seller).
 
 ## 2. Thêm hộp thư
 
@@ -88,7 +88,7 @@ gian hàng và đọc cùng thư nhiều lần.
 Nhấp **Tạo**. Từ đó nó chạy chỉ dẫn này mỗi ngày lúc 09:00 —
 không cần xác nhận gì. Để đọc và duyệt plan trước, tick **Cho tôi duyệt
 plan trước khi chạy** — xem
-[Duyệt plan trước](schedules.md#review-the-plan-first-optional).
+[Duyệt plan trước](schedules.vi.md#duyệt-kế-hoạch-trước-tùy-chọn).
 
 ## Bạn nhận được gì sau khi chạy
 

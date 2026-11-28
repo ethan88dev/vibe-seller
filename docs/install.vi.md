@@ -104,7 +104,7 @@ Gỡ cài đặt giữ lại dữ liệu của bạn. Gian hàng, ảnh chụp m
 
 ## Cài đặt thất bại?
 
-Dán URL repo <https://github.com/zpoint/vibe-seller> vào bất kỳ coding agent nào bạn có và nói "đọc README và cài đặt cái này". Nó sẽ đi qua tài liệu và các lệnh để giúp bạn xử lý sự cố. Bạn cũng có thể hỏi trong [cộng đồng](community.en.md).
+Dán URL repo <https://github.com/zpoint/vibe-seller> vào bất kỳ coding agent nào bạn có và nói "đọc README và cài đặt cái này". Nó sẽ đi qua tài liệu và các lệnh để giúp bạn xử lý sự cố. Bạn cũng có thể hỏi trong [cộng đồng](community.vi.md).
 
 ## Nâng cao
 
@@ -156,7 +156,7 @@ Kiểm tra engine cũng tự chạy mỗi lần server khởi động, nên bạ
 
 !!! warning "Mặc định không có đăng nhập"
     Bất kỳ ai truy cập được cổng đều đang hành động với quyền quản trị viên mặc định. Điều đó ổn trên mạng LAN tin cậy — **đừng expose ra internet công cộng.** Để truy cập từ xa hãy dùng VPN / Tailscale; xem phần Tailscale của [Hướng dẫn triển khai Windows + WSL2](windows-setup.md).
-    Để bắt đồng nghiệp đăng nhập trước, bật **Yêu cầu đăng nhập** trong **Cài đặt → Tài khoản** — xem [Làm sao để thiết lập hoặc khôi phục mật khẩu đăng nhập?](faq-login.en.md#how-do-i-set-up-or-recover-the-login-password).
+    Để bắt đồng nghiệp đăng nhập trước, bật **Yêu cầu đăng nhập** trong **Cài đặt → Tài khoản** — xem [Làm sao để thiết lập hoặc khôi phục mật khẩu đăng nhập?](faq-login.vi.md#cài-đặt-hoặc-khôi-phục-mật-khẩu-đăng-nhập-thế-nào).
 
 ### Chạy liên tục 24/7
 

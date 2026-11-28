@@ -9,7 +9,7 @@ tiến độ và trả lời câu hỏi của chúng.
 
 Hai thứ cần chuẩn bị trước:
 
-1. Một API key — xem [Trước tiên: tạo API key](mcp.md#first-create-an-api-key).
+1. Một API key — xem [Trước tiên: tạo API key](mcp.vi.md#trước-tiên-tạo-api-key).
    Ngay sau khi tạo, hộp thoại hiện địa chỉ server và
    config Codex làm sẵn;
 2. Bản thân Codex, cài từ [chatgpt.com/codex](https://chatgpt.com/codex).
@@ -94,7 +94,7 @@ dưới **Settings → Plugins** và sửa URL hoặc header trên trang đó.
 
 ## Tiếp theo
 
-Xem [Bạn có thể yêu cầu gì](mcp.md#what-you-can-ask) để biết nói gì khi đã
+Xem [Bạn có thể yêu cầu gì](mcp.vi.md#bạn-có-thể-yêu-cầu-gì) để biết nói gì khi đã
 kết nối, và [Ví dụ](examples.md) cho các hướng dẫn đầy đủ.
 
 ![Demo: điều khiển Vibe Seller từ Codex — đã tua nhanh lúc chờ](images/mcp_codex_demo_en.gif)
