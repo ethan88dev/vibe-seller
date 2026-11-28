@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { docsHelpUrl, type DocsHelpTopic } from '../../lib/docsHelp'
+import { docsHelpUrl, pickDocsUrl, type DocsHelpTopic } from '../../lib/docsHelp'
 import type { VendorDocsLink } from '../../types'
 
 /**
@@ -16,8 +16,7 @@ export function DocsHelpLink({ topic, urls, className = '' }: {
   className?: string
 }) {
   const { t, i18n } = useTranslation()
-  const zh = (i18n.language || 'en').startsWith('zh')
-  const href = urls ? (zh ? urls.zh : urls.en)
+  const href = urls ? pickDocsUrl(urls, i18n.language)
     : topic ? docsHelpUrl(topic, i18n.language)
     : ''
   if (!href) return null

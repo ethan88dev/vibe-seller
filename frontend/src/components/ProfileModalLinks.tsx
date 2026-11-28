@@ -12,7 +12,8 @@ export function ProfileModalLinks({
   guideUrl?: Record<string, string>
 }) {
   const { t, i18n } = useTranslation()
-  const lang = (i18n.language || 'en').startsWith('zh') ? 'zh' : 'en'
+  const lang = (i18n.language || 'en').startsWith('zh') ? 'zh'
+    : (i18n.language || '').startsWith('vi') ? 'vi' : 'en'
   const guide = guideUrl?.[lang] ?? guideUrl?.en
   if (!purchaseUrl && !guide) return null
 

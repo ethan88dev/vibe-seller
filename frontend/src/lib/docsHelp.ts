@@ -14,6 +14,20 @@
 export interface DocsHelp {
   zh: string
   en: string
+  vi: string
+}
+
+/** The docs URL for the UI language: zh at the site root, vi under /vi/,
+ * en under /en/ — with en as the fallback for anything else, and for a
+ * vendor link an older server sends without a vi URL. */
+export function pickDocsUrl(
+  urls: { zh: string; en: string; vi?: string },
+  language: string | undefined
+): string {
+  const lang = language || 'en'
+  if (lang.startsWith('zh')) return urls.zh
+  if (lang.startsWith('vi') && urls.vi) return urls.vi
+  return urls.en
 }
 
 export const DOCS_HELP = {
@@ -21,29 +35,35 @@ export const DOCS_HELP = {
   ziniaoNoPermission: {
     zh: 'https://docs.vibe-sellers.com/ziniao/#报错无权限通过-webdriver-登录',
     en: 'https://docs.vibe-sellers.com/en/ziniao/#无权限通过-webdriver-登录-when-binding-a-store',
+    vi: 'https://docs.vibe-sellers.com/vi/ziniao/#无权限通过-webdriver-登录-when-binding-a-store',
   },
   ziniaoNewTerminal: {
     zh: 'https://docs.vibe-sellers.com/ziniao/#报错检测到您在新终端登录',
     en: 'https://docs.vibe-sellers.com/en/ziniao/#检测到您在新终端登录-when-binding-a-store',
+    vi: 'https://docs.vibe-sellers.com/vi/ziniao/#检测到您在新终端登录-when-binding-a-store',
   },
   ziniaoCredentials: {
     zh: 'https://docs.vibe-sellers.com/ziniao/#凭据存在哪里',
     en: 'https://docs.vibe-sellers.com/en/ziniao/#where-the-credentials-are-stored',
+    vi: 'https://docs.vibe-sellers.com/vi/ziniao/#thông-tin-đăng-nhập-được-lưu-ở-đâu',
   },
   /** WSL: Ziniao is started on the Windows side by ziniao_webdriver.bat. */
   ziniaoWslLauncher: {
     zh: 'https://docs.vibe-sellers.com/ziniao/#windowswsl让紫鸟进入开发者模式ziniao_webdriverbat',
     en: 'https://docs.vibe-sellers.com/en/ziniao/#windows-wsl-getting-ziniao-into-developer-mode-ziniao_webdriverbat',
+    vi: 'https://docs.vibe-sellers.com/vi/ziniao/#windows-wsl-getting-ziniao-into-developer-mode-ziniao_webdriverbat',
   },
   /** Developer mode, and how Vibe Seller restarts Ziniao into it. */
   ziniaoDeveloperMode: {
     zh: 'https://docs.vibe-sellers.com/ziniao/#开通前提开发者模式与-webdriver-登录',
     en: 'https://docs.vibe-sellers.com/en/ziniao/#prerequisites-developer-mode-and-webdriver-login',
+    vi: 'https://docs.vibe-sellers.com/vi/ziniao/#prerequisites-developer-mode-and-webdriver-login',
   },
   /** Any other Ziniao failure: the page of Ziniao setup and errors. */
   ziniaoPage: {
     zh: 'https://docs.vibe-sellers.com/ziniao/',
     en: 'https://docs.vibe-sellers.com/en/ziniao/',
+    vi: 'https://docs.vibe-sellers.com/vi/ziniao/',
   },
 
   // Browser-vendor links (store setup) do NOT live here: each vendor's
@@ -57,151 +77,184 @@ export const DOCS_HELP = {
   browserKernel: {
     zh: 'https://docs.vibe-sellers.com/browsers/#店铺要用-chrome-内核',
     en: 'https://docs.vibe-sellers.com/en/browsers/#stores-must-use-a-chrome-kernel',
+    vi: 'https://docs.vibe-sellers.com/vi/browsers/#gian-hàng-phải-dùng-nhân-chrome',
   },
   /** A store-browser start failure the operator must fix (browsers page). */
   browserLoginRequired: {
     zh: 'https://docs.vibe-sellers.com/browsers/#error-login-required',
     en: 'https://docs.vibe-sellers.com/en/browsers/#error-login-required',
+    vi: 'https://docs.vibe-sellers.com/vi/browsers/#error-login-required',
   },
   browserClientNotRunning: {
     zh: 'https://docs.vibe-sellers.com/browsers/#error-client-not-running',
     en: 'https://docs.vibe-sellers.com/en/browsers/#error-client-not-running',
+    vi: 'https://docs.vibe-sellers.com/vi/browsers/#error-client-not-running',
   },
   browserAccountMismatch: {
     zh: 'https://docs.vibe-sellers.com/browsers/#error-account-mismatch',
     en: 'https://docs.vibe-sellers.com/en/browsers/#error-account-mismatch',
+    vi: 'https://docs.vibe-sellers.com/vi/browsers/#error-account-mismatch',
   },
   browserApiNotEnabled: {
     zh: 'https://docs.vibe-sellers.com/browsers/#error-api-not-enabled',
     en: 'https://docs.vibe-sellers.com/en/browsers/#error-api-not-enabled',
+    vi: 'https://docs.vibe-sellers.com/vi/browsers/#error-api-not-enabled',
   },
   browserPlanRequired: {
     zh: 'https://docs.vibe-sellers.com/browsers/#error-plan-required',
     en: 'https://docs.vibe-sellers.com/en/browsers/#error-plan-required',
+    vi: 'https://docs.vibe-sellers.com/vi/browsers/#error-plan-required',
   },
   browserStoreUnavailable: {
     zh: 'https://docs.vibe-sellers.com/browsers/#error-store-unavailable',
     en: 'https://docs.vibe-sellers.com/en/browsers/#error-store-unavailable',
+    vi: 'https://docs.vibe-sellers.com/vi/browsers/#error-store-unavailable',
   },
   browserStoreNotFound: {
     zh: 'https://docs.vibe-sellers.com/browsers/#error-store-not-found',
     en: 'https://docs.vibe-sellers.com/en/browsers/#error-store-not-found',
+    vi: 'https://docs.vibe-sellers.com/vi/browsers/#error-store-not-found',
   },
 
   // ── AI models (task errors) ──
   aiAuthFailed: {
     zh: 'https://docs.vibe-sellers.com/llm-keys/#auth-failed',
     en: 'https://docs.vibe-sellers.com/en/llm-keys/#auth-failed',
+    vi: 'https://docs.vibe-sellers.com/vi/llm-keys/#auth-failed',
   },
   aiBalanceOrQuota: {
     zh: 'https://docs.vibe-sellers.com/llm-keys/#balance-or-quota',
     en: 'https://docs.vibe-sellers.com/en/llm-keys/#balance-or-quota',
+    vi: 'https://docs.vibe-sellers.com/vi/llm-keys/#balance-or-quota',
   },
   aiFaq: {
     zh: 'https://docs.vibe-sellers.com/llm-keys/#常见问题',
     en: 'https://docs.vibe-sellers.com/en/llm-keys/#faq',
+    vi: 'https://docs.vibe-sellers.com/vi/llm-keys/#faq',
   },
 
   // ── Email ──
   emailLoginFailed: {
     zh: 'https://docs.vibe-sellers.com/email/#test-connection-failed',
     en: 'https://docs.vibe-sellers.com/en/email/#test-connection-failed',
+    vi: 'https://docs.vibe-sellers.com/vi/email/#test-connection-failed',
   },
   emailAlreadyAdded: {
     zh: 'https://docs.vibe-sellers.com/email/#already-added',
     en: 'https://docs.vibe-sellers.com/en/email/#already-added',
+    vi: 'https://docs.vibe-sellers.com/vi/email/#already-added',
   },
   emailServersNotDetected: {
     zh: 'https://docs.vibe-sellers.com/email/#servers-not-detected',
     en: 'https://docs.vibe-sellers.com/en/email/#servers-not-detected',
+    vi: 'https://docs.vibe-sellers.com/vi/email/#servers-not-detected',
   },
 
   // ── Amazon Ads API ──
   adsServiceUnreachable: {
     zh: 'https://docs.vibe-sellers.com/ads-api/#ads-service-unreachable',
     en: 'https://docs.vibe-sellers.com/en/ads-api/#ads-service-unreachable',
+    vi: 'https://docs.vibe-sellers.com/vi/ads-api/#ads-service-unreachable',
   },
   adsNotYetAuthorized: {
     zh: 'https://docs.vibe-sellers.com/ads-api/#not-yet-authorized',
     en: 'https://docs.vibe-sellers.com/en/ads-api/#not-yet-authorized',
+    vi: 'https://docs.vibe-sellers.com/vi/ads-api/#not-yet-authorized',
   },
   /** Ziniao refuses to show the consent page until its domain is allowlisted. */
   adsZiniaoBlocked: {
     zh: 'https://docs.vibe-sellers.com/ads-api/#ziniao-blocked',
     en: 'https://docs.vibe-sellers.com/en/ads-api/#ziniao-blocked',
+    vi: 'https://docs.vibe-sellers.com/vi/ads-api/#ziniao-blocked',
   },
 
   // ── WeCom / Feishu / DingTalk / Google Workspace ──
   cliDownloadFailed: {
     zh: 'https://docs.vibe-sellers.com/workplace-cli/#download-failed',
     en: 'https://docs.vibe-sellers.com/en/workplace-cli/#download-failed',
+    vi: 'https://docs.vibe-sellers.com/vi/workplace-cli/#download-failed',
   },
   /** WeCom grants each permission for 7 days; renewing it. */
   wecomPermissionExpired: {
     zh: 'https://docs.vibe-sellers.com/workplace-cli-wecom/#permission-expired',
     en: 'https://docs.vibe-sellers.com/en/workplace-cli-wecom/#permission-expired',
+    vi: 'https://docs.vibe-sellers.com/vi/workplace-cli-wecom/#permission-expired',
   },
   cliDoesNotRun: {
     zh: 'https://docs.vibe-sellers.com/workplace-cli-wecom/#does-not-run',
     en: 'https://docs.vibe-sellers.com/en/workplace-cli-wecom/#does-not-run',
+    vi: 'https://docs.vibe-sellers.com/vi/workplace-cli-wecom/#does-not-run',
   },
   feishuMissingScopes: {
     zh: 'https://docs.vibe-sellers.com/workplace-cli-feishu/#admin-restricted-permissions',
     en: 'https://docs.vibe-sellers.com/en/workplace-cli-feishu/#admin-restricted-permissions',
+    vi: 'https://docs.vibe-sellers.com/vi/workplace-cli-feishu/#admin-restricted-permissions',
   },
   feishuNoRefreshToken: {
     zh: 'https://docs.vibe-sellers.com/workplace-cli-feishu/#no-refresh-token',
     en: 'https://docs.vibe-sellers.com/en/workplace-cli-feishu/#no-refresh-token',
+    vi: 'https://docs.vibe-sellers.com/vi/workplace-cli-feishu/#no-refresh-token',
   },
   dingtalkCliAccess: {
     zh: 'https://docs.vibe-sellers.com/workplace-cli-dingtalk/#admin',
     en: 'https://docs.vibe-sellers.com/en/workplace-cli-dingtalk/#admin',
+    vi: 'https://docs.vibe-sellers.com/vi/workplace-cli-dingtalk/#admin',
   },
   googleAccessBlocked: {
     zh: 'https://docs.vibe-sellers.com/google-workspace/#access-blocked',
     en: 'https://docs.vibe-sellers.com/en/google-workspace/#access-blocked',
+    vi: 'https://docs.vibe-sellers.com/vi/google-workspace/#access-blocked',
   },
   googleSignInExpired: {
     zh: 'https://docs.vibe-sellers.com/google-workspace/#sign-in-expired',
     en: 'https://docs.vibe-sellers.com/en/google-workspace/#sign-in-expired',
+    vi: 'https://docs.vibe-sellers.com/vi/google-workspace/#sign-in-expired',
   },
   googleWebClient: {
     zh: 'https://docs.vibe-sellers.com/google-workspace/#key-for-a-website',
     en: 'https://docs.vibe-sellers.com/en/google-workspace/#key-for-a-website',
+    vi: 'https://docs.vibe-sellers.com/vi/google-workspace/#key-for-a-website',
   },
   googleSignInKey: {
     zh: 'https://docs.vibe-sellers.com/google-workspace/#2-创建你的-google-登录密钥只做一次',
     en: 'https://docs.vibe-sellers.com/en/google-workspace/#2-create-your-google-sign-in-key-once',
+    vi: 'https://docs.vibe-sellers.com/vi/google-workspace/#2-tạo-key-đăng-nhập-google-của-bạn-một-lần',
   },
 
   // ── Custom MCP servers ──
   mcpTokenInvalid: {
     zh: 'https://docs.vibe-sellers.com/mcp-custom/#token-invalid',
     en: 'https://docs.vibe-sellers.com/en/mcp-custom/#token-invalid',
+    vi: 'https://docs.vibe-sellers.com/vi/mcp-custom/#token-invalid',
   },
   mcpSampleHeader: {
     zh: 'https://docs.vibe-sellers.com/mcp-custom/#sample-header',
     en: 'https://docs.vibe-sellers.com/en/mcp-custom/#sample-header',
+    vi: 'https://docs.vibe-sellers.com/vi/mcp-custom/#sample-header',
   },
   mcpOauth: {
     zh: 'https://docs.vibe-sellers.com/mcp-custom/#oauth-sign-in',
     en: 'https://docs.vibe-sellers.com/en/mcp-custom/#oauth-sign-in',
+    vi: 'https://docs.vibe-sellers.com/vi/mcp-custom/#oauth-sign-in',
   },
   mcpVariable: {
     zh: 'https://docs.vibe-sellers.com/mcp-custom/#config-variable',
     en: 'https://docs.vibe-sellers.com/en/mcp-custom/#config-variable',
+    vi: 'https://docs.vibe-sellers.com/vi/mcp-custom/#config-variable',
   },
 
   // ── Chat bots ──
   chatBotTestFailed: {
     zh: 'https://docs.vibe-sellers.com/chat-bots/#test-errors',
     en: 'https://docs.vibe-sellers.com/en/chat-bots/#test-errors',
+    vi: 'https://docs.vibe-sellers.com/vi/chat-bots/#test-errors',
   },
 
   // ── Sign-in ──
   loginPassword: {
     zh: 'https://docs.vibe-sellers.com/faq-login/#登录密码怎么设置和找回',
     en: 'https://docs.vibe-sellers.com/en/faq-login/#how-do-i-set-up-or-recover-the-login-password',
+    vi: 'https://docs.vibe-sellers.com/vi/faq-login/#cài-đặt-hoặc-khôi-phục-mật-khẩu-đăng-nhập-thế-nào',
   },
 } as const satisfies Record<string, DocsHelp>
 
@@ -210,8 +263,7 @@ export type DocsHelpTopic = keyof typeof DOCS_HELP
 /** The docs link for *topic*, in the UI's language (English unless the
  *  UI is Chinese — the same rule as the AI setup guide's link). */
 export function docsHelpUrl(topic: DocsHelpTopic, language: string | undefined): string {
-  const entry: DocsHelp = DOCS_HELP[topic]
-  return (language || 'en').startsWith('zh') ? entry.zh : entry.en
+  return pickDocsUrl(DOCS_HELP[topic], language)
 }
 
 // Which failure is which topic, per screen. A failure missing here has

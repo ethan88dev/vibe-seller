@@ -3,7 +3,7 @@ import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { api } from '../../api'
 import { LONG_TIMEOUT_MS } from '../../lib/requestDeadline'
-import { CLI_ERROR_HELP, CLI_NOTICE_HELP, DOCS_HELP } from '../../lib/docsHelp'
+import { pickDocsUrl, CLI_ERROR_HELP, CLI_NOTICE_HELP, DOCS_HELP } from '../../lib/docsHelp'
 import { DocsHelpLink } from '../ui/DocsHelpLink'
 import type { CliCard, LoginView, Notice } from './cliTypes'
 import { useCliExpiry } from '../../hooks/useCliExpiry'
@@ -711,7 +711,7 @@ function noticeDetail(n: Notice, lang: string, t: TFunction): string {
 function NoticeBlock({ notice, cardKey, button }: { notice: Notice; cardKey: string; button: string }) {
   const { t, i18n } = useTranslation()
   const guide = NOTICE_GUIDES[notice.key]
-  const guideUrl = guide && (i18n.language?.startsWith('zh') ? guide.zh : guide.en)
+  const guideUrl = guide && pickDocsUrl(guide, i18n.language)
   const help = CLI_NOTICE_HELP[notice.key]
   // What the person (often someone else: an admin) does, step by step.
   const stepsKey = `integrations.cli.noticeSteps.${notice.key}`

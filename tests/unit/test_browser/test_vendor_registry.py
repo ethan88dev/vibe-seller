@@ -218,6 +218,7 @@ def test_public_metadata_hides_wiring(fake_vendor):
         'topic': 'fakeErrors',
         'zh': 'zh-u',
         'en': 'en-u',
+        'vi': '',
     }
     # Wiring callables never cross the API boundary.
     assert 'client_factory' not in meta

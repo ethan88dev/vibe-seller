@@ -260,6 +260,7 @@ export interface VendorDocsLink {
   topic: string;
   zh: string;
   en: string;
+  vi?: string;
 }
 /**
  * A browser vendor's metadata, from GET /api/browser-vendors (the backend
