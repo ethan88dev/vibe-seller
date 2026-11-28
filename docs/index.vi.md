@@ -25,7 +25,7 @@ description: Nền tảng tự động hóa AI cho nhà bán xuyên biên giới
 
 [▶ Xem video đầy đủ](videos/demo_en.mp4)
 
-<img width="3200" height="1800" alt="1_combined" src="../images/1_combined_en.png" />
+<img width="3200" height="1800" alt="1_combined" src="../images/1_combined_vi.png" />
 
 <img width="1991" height="1552" alt="2_combined" src="../images/2_combined.png" />
 

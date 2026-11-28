@@ -21,7 +21,7 @@
 
 <img alt="Vibe Seller demo" src="docs/images/demo_en.gif" width="100%" />
 
-<img width="3200" height="1800" alt="1_combined" src="docs/images/1_combined_en.png" />
+<img width="3200" height="1800" alt="1_combined" src="docs/images/1_combined_vi.png" />
 
 <img width="1991" height="1552" alt="2_combined" src="docs/images/2_combined.png" />
 
